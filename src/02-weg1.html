@@ -1,0 +1,76 @@
+<!--titel: Weg 1: Mit Monitor, Tastatur und Maus|kurz: Weg 1-->
+<h1>Weg 1: Mit Monitor, Tastatur und Maus</h1>
+
+<p>Das ist der einfachste Weg. Am Ende steht dein Pi wie ein kleiner PC auf dem Tisch. Du brauchst alles aus der <a href="einkaufsliste.html">Einkaufsliste</a> unter „für alle“ und „für Weg 1“.</p>
+
+<div class="box info"><span class="titel">Das Prinzip in 3 Sätzen</span>
+<p>Der Pi hat keine Festplatte. Zuerst schreibst du an deinem normalen PC das Betriebssystem auf die microSD-Karte. Dann steckst du die Karte in den Pi, schließt Monitor, Tastatur und Maus an und gibst ihm Strom. Der Rest geht von allein.</p></div>
+
+<h2>Teil A: SD-Karte am PC vorbereiten</h2>
+<p>Dieser Teil passiert an deinem <strong>normalen PC oder Laptop</strong> (Windows, Mac oder Linux), noch nicht am Pi. Dauer: etwa 15 bis 25 Minuten (vor allem Warten).</p>
+
+<ol class="schritte">
+<li><strong>Raspberry Pi Imager herunterladen.</strong> Öffne im Browser <code>raspberrypi.com/software</code> und lade den „Raspberry Pi Imager“ für dein System herunter. Installiere ihn wie jedes andere Programm.
+<div class="box warnung"><p>Lade das Programm nur von der offiziellen Seite <code>raspberrypi.com</code>. Von anderen Seiten gibt es gefälschte Versionen.</p></div></li>
+<li><strong>microSD-Karte in den PC stecken.</strong> Mit Adapter oder Kartenleser. <strong>Alle Daten auf der Karte werden gelöscht.</strong> Wenn die Karte schon etwas Wichtiges enthält, sichere es vorher.</li>
+<li><strong>Imager starten.</strong> Das Programm führt dich durch mehrere Schritte:
+<ul>
+<li><strong>Raspberry-Pi-Gerät:</strong> „Raspberry Pi 4“ wählen.</li>
+<li><strong>Betriebssystem:</strong> „Raspberry Pi OS (64-bit)“ wählen. Es ist die Empfehlung mit Desktop und allen wichtigen Programmen. (Die Version mit „Lite“ im Namen hat keine Oberfläche, die brauchst du für Weg 1 nicht.)</li>
+<li><strong>Speicher:</strong> deine microSD-Karte auswählen. <strong>Achtung:</strong> Wähle nicht versehentlich ein anderes Laufwerk! Prüfe die Größe (z. B. 32 GB).</li>
+</ul></li>
+<li><strong>Einstellungen anpassen.</strong> Der Imager fragt, ob du Einstellungen („Anpassung“, „Customisation“) vornehmen möchtest. Sag <strong>ja</strong>, das spart später viel Arbeit. Trage ein:
+<ul>
+<li><strong>Hostname:</strong> der Name deines Pi im Netzwerk, z. B. <code>mein-pi</code> (nur Kleinbuchstaben, Zahlen, Bindestrich, keine Leerzeichen).</li>
+<li><strong>Benutzername und Passwort:</strong> Du denkst dir beides aus. Schreibe sie auf und bewahre den Zettel auf. Das Passwort sollte nicht nur „1234“ sein, vor allem wenn der Pi später im Internet erreichbar sein soll.</li>
+<li><strong>WLAN:</strong> Name (SSID) und Passwort deines WLAN. Prüfe die Schreibweise genau (Groß-/Kleinschreibung). Das Land stellst du auf <strong>DE</strong>.</li>
+<li><strong>Region/Sprache:</strong> Zeitzone <code>Europe/Berlin</code>, Tastaturlayout <code>de</code>.</li>
+<li><strong>SSH:</strong> kannst du jetzt schon aktivieren (Passwort-Anmeldung). Es schadet nicht und öffnet später Weg 2.</li>
+</ul></li>
+<li><strong>Schreiben.</strong> Bestätige „Schreiben“ und die Sicherheitsfrage („alle Daten werden gelöscht“). Der Imager schreibt und prüft die Karte (5 bis 15 Minuten). Warte, bis „Fertig“ erscheint.</li>
+<li><strong>Karte sicher entfernen.</strong> Der Imager wirft die Karte meist selbst aus. Wenn nicht: im Explorer rechts klicken auf „Auswerfen“. Erst dann herausziehen.</li>
+</ol>
+
+<h2>Teil B: Alles zusammenstecken</h2>
+<p>Wichtig: <strong>Das Netzteil kommt zuletzt.</strong> Der Pi hat keinen Ein-/Aus-Schalter. Sobald Strom anliegt, startet er.</p>
+
+{{svg:pi4}}
+
+<ol class="schritte">
+<li><strong>Pi auf eine freie, trockene, nicht-metallische Unterlage legen</strong> (Tisch, Holzbrett, Pappe). Kein Teppich, keine Metallplatte. Wenn du ein Gehäuse hast, baue den Pi jetzt ein (Anleitung liegt dem Gehäuse bei).</li>
+<li><strong>microSD-Karte einstecken.</strong> Der Schlitz ist auf der <strong>Unterseite</strong> der Platine an der kurzen Kante, gegenüber den USB-Anschlüssen. Die Karte kommt mit den goldenen Kontakten <strong>Richtung Platine</strong> hinein (das Etikett zeigt nach unten). Sanft einschieben, bis es klickt oder die Karte fast ganz drin ist. Nie mit Gewalt.</li>
+<li><strong>Maus und Tastatur</strong> in die USB-Buchsen stecken. Die blauen (USB 3) sind schneller, für Maus und Tastatur reichen auch die schwarzen.</li>
+<li><strong>Monitor anschließen.</strong> Das Micro-HDMI-Kabel in die Buchse <strong>„HDMI 0“</strong> stecken. Das ist die, die dem USB-C-Stromanschluss am nächsten liegt. Das andere Ende an den Monitor oder Fernseher. Dann den Monitor einschalten und die passende HDMI-Quelle wählen (am Fernseher mit der Taste „Input“ oder „Quelle“).
+<div class="box tipp"><p>Der Stecker sitzt oft strammer als gedacht. Achte auf die richtige Drehung: Er passt nur in einer Richtung (die Abschrägung beachten).</p></div></li>
+<li><strong>LAN-Kabel</strong> (falls du eins hast) in den Netzwerkanschluss und in den Router. Ohne Kabel nutzt der Pi das WLAN, das du im Imager eingetragen hast.</li>
+<li><strong>Zuletzt das Netzteil</strong> in den USB-C-Anschluss stecken und in die Steckdose. Der Pi startet jetzt.</li>
+</ol>
+
+<h2>Teil C: Der erste Start</h2>
+<ol class="schritte">
+<li>Auf dem Pi leuchtet eine <strong>rote LED</strong> dauerhaft (Strom) und eine <strong>grüne LED</strong> flackert (liest die SD-Karte).</li>
+<li>Auf dem Monitor siehst du erst kurz einen <strong>Regenbogen-Bildschirm</strong> (das ist normal), dann Text und den Desktop.</li>
+<li>Beim <strong>ersten Start</strong> kann es 1 bis 3 Minuten dauern, weil der Pi sich selbst einrichtet. Er startet eventuell einmal von selbst neu. Das ist normal, nicht eingreifen.</li>
+<li>Wenn du im Imager alles eingetragen hast, kommst du direkt zum <strong>Desktop</strong>. Wenn nicht, erscheint ein <strong>Willkommens-Assistent</strong>: Land, Sprache, Zeitzone, Benutzer, WLAN auswählen und die vorgeschlagenen <strong>Updates installieren lassen</strong> (dauert einige Minuten).</li>
+</ol>
+
+<div class="box tipp"><span class="titel">Geschafft!</span>
+<p>Wenn du den Desktop mit einer Leiste oben, einem Himbeer-Symbol links (das ist das Startmenü) und einem Papierkorb siehst, läuft dein Pi.</p></div>
+
+<h2>Teil D: Die ersten fünf Minuten</h2>
+<ul class="check">
+<li><strong>Internet testen:</strong> Klicke oben auf das Globus-Symbol (Browser „Chromium“) und öffne eine Seite.</li>
+<li><strong>WLAN prüfen:</strong> Oben rechts das WLAN-Symbol. Wenn dort ein Kreuz ist, wähle dein WLAN aus und gib das Passwort ein.</li>
+<li><strong>Updates installieren:</strong> Öffne das schwarze Fenster oben („Terminal“) und tippe die zwei Zeilen unten, jeweils mit <kbd>Enter</kbd>:
+<pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre>
+Das lädt Verbesserungen und Sicherheitsupdates. Es kann 5 bis 20 Minuten dauern. Beim Eintippen des Passworts erscheinen <em>keine Zeichen</em>: Das ist normal. Einfach eintippen und <kbd>Enter</kbd> drücken.</li>
+<li><strong>Neustarten:</strong> <code>sudo reboot</code></li>
+<li><strong>Einmal richtig ausschalten üben:</strong> Himbeer-Menü → Abmelden/Herunterfahren → „Herunterfahren“. Oder im Terminal <code>sudo shutdown now</code>. Warte, bis die grüne LED aufhört zu flackern, und erst dann den Strom trennen.</li>
+</ul>
+
+<div class="box stopp"><span class="titel">Nie einfach den Stecker ziehen</span>
+<p>Wenn du den Strom wegnimmst, während der Pi noch schreibt, kann die SD-Karte beschädigt werden. Dann startet der Pi nicht mehr. Immer erst herunterfahren.</p></div>
+
+<h2>Wie geht es weiter?</h2>
+<p>Lerne die wichtigsten <a href="grundlagen.html">Grundlagen und Befehle</a> kennen oder suche dir direkt ein <a href="projekte.html">Projekt</a> aus. Wenn etwas nicht klappt, hilft <a href="hilfe.html">Wenn etwas nicht klappt</a> weiter.</p>

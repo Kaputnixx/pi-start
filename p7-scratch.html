@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 7: Tischtennis-Spiel selber programmieren (Scratch) – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und sieben erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 7: Tischtennis-Spiel selber programmieren (Scratch)</h1>
+<p><span class="stufe">leicht</span> · Dauer: 45–60 Minuten · braucht: Pi mit Desktop (Weg 1) und Internet · keine Vorkenntnisse</p>
+
+<p>Mit <strong>Scratch</strong> programmierst du, indem du bunte Blöcke zusammensteckst. Kein Tippen, keine Fehler durch Tippfehler. Wir bauen ein kleines <strong>Tischtennis-Spiel</strong> („Pong“): Du bewegst den Schläger mit der Maus und musst den Ball abwehren. Je länger du durchhältst, desto mehr Punkte.</p>
+
+<h2>Scratch öffnen</h2>
+<ol class="schritte">
+<li>Öffne den Browser (Chromium) und gehe auf <code>scratch.mit.edu</code>. Klicke auf <strong>Erstellen</strong>. Ein Konto brauchst du zum Ausprobieren nicht.</li>
+<li>Oder nutze die Offline-Version: Startmenü → Einstellungen → <strong>Add/Remove Software</strong> → Suche „Scratch 3“ → installieren. Dann findest du sie unter „Programmierung“.</li>
+<li>Stelle oben die Sprache auf <strong>Deutsch</strong> (Weltkugel-Symbol).</li>
+</ol>
+
+<div class="box info"><span class="titel">Das Scratch-Fenster</span>
+<ul>
+<li><strong>Links</strong>: die Blockpaletten (Bewegung, Aussehen, Klang, Ereignisse, Steuerung, Fühlen, Operatoren, Variablen).</li>
+<li><strong>Mitte</strong>: der Bereich, in den du die Blöcke ziehst (das „Skript“).</li>
+<li><strong>Rechts oben</strong>: die Bühne, auf der das Spiel läuft, mit grüner Flagge zum Starten und rotem Knopf zum Stoppen.</li>
+<li><strong>Rechts unten</strong>: deine Figuren („Objekte“).</li>
+</ul></div>
+
+<h2>Schritt 1: Figuren und Hintergrund</h2>
+<ol class="schritte">
+<li>Klicke bei den Figuren auf das Symbol „Objekt wählen“ (Katzen-Symbol unten rechts) und suche <strong>„Ball“</strong>. Wähle ihn.</li>
+<li>Wähle ebenso <strong>„Paddle“</strong> als zweites Objekt. Die Katze kannst du löschen (rechts oben am Symbol auf das Mülleimer-Zeichen).</li>
+<li>Wähle einen <strong>Hintergrund</strong> (Symbol unten rechts), z. B. „Wall 1“ oder „Blue Sky“ in Sport/Weltraum.</li>
+<li>Stelle bei beiden Objekten die <strong>Größe</strong> auf etwa 50 % (Feld „Größe“ im Objektbereich). Der Ball ist sonst zu groß.</li>
+</ol>
+
+<h2>Schritt 2: Der Schläger folgt der Maus</h2>
+<p>Klicke auf das Objekt <strong>Paddle</strong> und setze dort diese Blöcke zusammen:</p>
+<pre><code>Wenn die grüne Flagge angeklickt                 [Ereignisse]
+gehe zu x: 0 y: -140                              [Bewegung]
+wiederhole fortlaufend                             [Steuerung]
+    setze x auf ( Maus x-Position )               [Bewegung / Fühlen]</code></pre>
+<p>Starte mit der grünen Flagge und bewege die Maus. Der Schläger sollte folgen.</p>
+
+<h2>Schritt 3: Punkte-Zähler</h2>
+<ol class="schritte">
+<li>Gehe zu <strong>Variablen</strong> → „Neue Variable“ → Name: <code>Punkte</code>, für alle Objekte.</li>
+</ol>
+
+<h2>Schritt 4: Der Ball fliegt und prallt ab</h2>
+<p>Klicke auf das Objekt <strong>Ball</strong> und baue:</p>
+<pre><code>Wenn die grüne Flagge angeklickt
+setze Punkte auf 0
+gehe zu x: 0 y: 60
+setze Richtung auf ( Zufallszahl von 135 bis 225 )     [zeigt nach unten]
+wiederhole fortlaufend
+    gehe 6er-Schritt
+    pralle vom Rand ab
+    falls &lt; Paddle wird berührt? &gt; dann
+        ändere Punkte um 1
+        setze Richtung auf ( ( 180 - Richtung ) + ( Zufallszahl von -10 bis 10 ) )
+        gehe 12er-Schritt
+    falls &lt; y-Position &lt; -158 &gt; dann
+        sage ( Verbinde "Game over! Punkte: " Punkte ) für 3 Sekunden
+        stoppe alle</code></pre>
+
+<div class="box info"><span class="titel">Was ist was?</span>
+<ul>
+<li><strong>Richtung 180°</strong> heißt in Scratch „nach unten“. Mit Zufall zwischen 135 und 225 fliegt der Ball also zufällig schräg abwärts.</li>
+<li><strong>180 − Richtung</strong> ist der Trick für das Abprallen von einer waagerechten Fläche (wie dem Schläger).</li>
+<li><strong>„falls … dann“</strong> findest du unter Steuerung, „Paddle wird berührt?“ unter Fühlen, „kleiner als“ unter Operatoren, „y-Position“ unter Bewegung. „Verbinde“ ist ein Operatoren-Block.</li>
+</ul></div>
+
+<h2>Schritt 5: Testen und feintunen</h2>
+<ul class="check">
+<li><strong>Ball zu langsam oder zu schnell?</strong> Ändere die Zahl bei „gehe 6er-Schritt“.</li>
+<li><strong>Ball bleibt im Schläger kleben?</strong> Erhöhe den Schritt beim Treffer (z. B. von 12 auf 20).</li>
+<li><strong>Ball fliegt unten durch, ohne „Game over“?</strong> Passe den Wert −158 an (beim Ball die y-Position beobachten und etwas darunter wählen).</li>
+<li><strong>Zu schwer?</strong> Mach den Schläger größer: Objekt Paddle → Größe 80 %.</li>
+</ul>
+
+<h2>Erweiterungen (zum selber Tüfteln)</h2>
+<ul class="check">
+<li><strong>Der Ball wird immer schneller.</strong> Lege eine Variable <code>Tempo</code> an (Start: 6). Bei jedem Treffer „ändere Tempo um 0,5“ und benutze „gehe ( Tempo ) er-Schritt“.</li>
+<li><strong>Sound.</strong> Beim Treffer „spiele Klang Pop“ (Klänge → Klang hinzufügen).</li>
+<li><strong>Zwei Spieler.</strong> Zweiter Schläger oben, gesteuert mit den Tasten <kbd>A</kbd> und <kbd>D</kbd> (Block „Wenn Taste a gedrückt“ → „ändere x um −10“). Der Ball wird dann von beiden abgewehrt.</li>
+<li><strong>Bestenliste.</strong> Eine zweite Variable <code>Rekord</code>, die nur steigt (falls Punkte &gt; Rekord, dann setze Rekord auf Punkte).</li>
+<li><strong>Eigenes Aussehen.</strong> Zeichne den Schläger im Mal-Editor als roten Tischtennisschläger und den Ball als kleinen weißen Zelluloidball.</li>
+</ul>
+
+<h2>Speichern</h2>
+<p>Im Menü <strong>Datei → Auf deinem Computer speichern</strong> bekommst du eine Datei (<code>.sb3</code>). Mit einem Scratch-Konto (kostenlos, mit Elternerlaubnis ab 13 Jahren, darunter nur mit Eltern) kannst du dein Spiel auch online speichern und mit Freunden teilen.</p>
+
+<div class="box tipp"><span class="titel">Und weiter?</span>
+<p>Wenn Scratch dir Spaß macht, probiere <a href="p3-reaktion.html">Projekt 3</a>: Dort baust du das gleiche Prinzip als echtes Spiel mit Lampen und Tastern und mit Python statt Blöcken.</p></div>
+
+<div class="nav-unten"><a href="p6-kodi.html">← Projekt 6</a><a href="hilfe.html">Hilfe →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

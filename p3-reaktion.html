@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 3: Reaktionsspiel mit Licht (für 2 Spieler) – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und sieben erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 3: Reaktionsspiel mit Licht (für 2 Spieler)</h1>
+<p><span class="stufe">mittel</span> · Dauer: 60–90 Minuten · braucht: Pi mit Terminal oder Thonny (Weg 1 oder 2), LED-Starterset mit <strong>2 Tastern</strong>, 3 LEDs</p>
+
+<p>Zwei Spieler sitzen jeweils an einem Taster. Eine LED in der Mitte leuchtet nach einer Zufallszeit auf. Wer zuerst drückt, gewinnt. Wer zu früh drückt, verliert. Die Siegerlampe blinkt. Ideal für Vereinsabende (Tischtennis-Reaktion!) und Familienspiele.</p>
+
+<div class="box info"><span class="titel">Vorher machen</span>
+<p>Mach zuerst <a href="p2-led.html">Projekt 2</a>. Dort lernst du Steckbrett, Widerstand und LED.</p></div>
+
+<h2>Das brauchst du</h2>
+<ul class="check">
+<li>3 LEDs: 1× <strong>Startlicht</strong> (z. B. grün), 1× für <strong>Spieler 1</strong> (z. B. rot), 1× für <strong>Spieler 2</strong> (z. B. blau oder gelb)</li>
+<li>3 Widerstände 330 Ω</li>
+<li>2 Taster (die kleinen mit 4 Beinen)</li>
+<li>Steckbrett und Jumper-Kabel</li>
+</ul>
+
+<h2>Wissen: Wie funktioniert ein Taster?</h2>
+<p>Ein Taster ist ein Schalter, der nur <strong>solange er gedrückt ist</strong> leitet. Wir verbinden ihn so, dass er beim Drücken einen GPIO-Pin mit GND verbindet. Das Programm erkennt dann „gedrückt“. Ein Widerstand ist hier nicht nötig, weil der Pi eingebaute Widerstände hat („Pull-up“), die gpiozero automatisch einschaltet.</p>
+<svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schaltplan: Taster zwischen GPIO und GND"><rect width="640" height="190" fill="#fff"/><polyline points="60,80 250,80" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="250" cy="80" r="5" fill="#222"/><circle cx="350" cy="80" r="5" fill="#222"/><line x1="250" y1="80" x2="340" y2="52" stroke="#222" stroke-width="3"/><rect x="285" y="26" width="30" height="16" rx="3" fill="#ddd" stroke="#222"/><line x1="300" y1="42" x2="300" y2="62" stroke="#222" stroke-width="2"/><polyline points="350,80 500,80 500,140 60,140" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="80" r="6" fill="#b3123f"/><circle cx="60" cy="140" r="6" fill="#222"/><text x="60" y="62" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">GPIO 23 (Pin 16)</text><text x="60" y="165" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">GND (Minus)</text><text x="300" y="108" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Taster</text><text x="420" y="165" font-size="11" text-anchor="middle" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Kein Widerstand nötig: der Pi hat einen eingebauten.</text></svg>
+
+<div class="box info"><span class="titel">So steckst du einen 4-Bein-Taster</span>
+<p>Stecke ihn <strong>über die Mittelrinne</strong> des Steckbretts (zwei Beine oben, zwei unten). Verbunden sind je zwei benachbarte Beine nach innen. Ein Kabel kommt auf ein <strong>oberes</strong> Bein, das andere auf das <strong>untere</strong> Bein <strong>diagonal gegenüber</strong>. <strong>Wenn der Taster immer „gedrückt“ erscheint oder nie reagiert: um 90° drehen.</strong></p></div>
+
+<h2>Pinbelegung</h2>
+<table>
+<tr><th>Bauteil</th><th>GPIO</th><th>Pin am Pi</th></tr>
+<tr><td>LED Start (Mitte)</td><td>GPIO 17</td><td>Pin 11</td></tr>
+<tr><td>LED Spieler 1 (links)</td><td>GPIO 27</td><td>Pin 13</td></tr>
+<tr><td>LED Spieler 2 (rechts)</td><td>GPIO 22</td><td>Pin 15</td></tr>
+<tr><td>Taster Spieler 1</td><td>GPIO 23</td><td>Pin 16</td></tr>
+<tr><td>Taster Spieler 2</td><td>GPIO 24</td><td>Pin 18</td></tr>
+<tr><td>GND (Minus)</td><td>–</td><td>Pin 9 → blaue Schiene</td></tr>
+</table>
+
+<h2>Aufbauen</h2>
+<div class="box stopp"><p>Pi herunterfahren und Netzteil abziehen!</p></div>
+<ol class="schritte">
+<li><strong>GND-Schiene:</strong> Kabel von Pin 9 zur blauen Schiene.</li>
+<li><strong>LEDs:</strong> Jede LED wie in Projekt 2: Pin → Widerstand → langes Bein, kurzes Bein → blaue Schiene. Drei Stück: Start (Pin 11), Spieler 1 (Pin 13), Spieler 2 (Pin 15).</li>
+<li><strong>Taster 1:</strong> Ein Bein per Kabel zu Pin 16, das diagonal gegenüberliegende zur blauen Schiene.</li>
+<li><strong>Taster 2:</strong> Ein Bein per Kabel zu Pin 18, das diagonal gegenüberliegende zur blauen Schiene.</li>
+<li><strong>Sortiere:</strong> Sitzt Taster 1 beim ersten Spieler (links), Taster 2 beim zweiten (rechts)? Beschrifte sie mit Klebestreifen.</li>
+<li>Alles gegen die Tabelle prüfen. Dann Netzteil anschließen.</li>
+</ol>
+
+<h2>Erst testen: Funktionieren die Taster?</h2>
+<pre><code>from gpiozero import Button
+from signal import pause
+
+b1 = Button(23)
+b2 = Button(24)
+
+b1.when_pressed = lambda: print("Spieler 1 gedrückt")
+b2.when_pressed = lambda: print("Spieler 2 gedrückt")
+pause()</code></pre>
+<p>Drücke die Taster: Im Terminal sollte jeweils der Text erscheinen. Beenden mit <kbd>Strg</kbd>+<kbd>C</kbd>.</p>
+
+<h2>Das Spiel</h2>
+<p>Speichere dies als <code>reaktion.py</code> und starte es mit <code>python3 reaktion.py</code>:</p>
+<pre><code>from gpiozero import LED, Button
+from time import sleep, time
+import random
+
+start = LED(17)
+led1 = LED(27)
+led2 = LED(22)
+knopf1 = Button(23)
+knopf2 = Button(24)
+
+punkte = [0, 0]
+
+def warten(sekunden):
+    """Wartet; gibt 1 oder 2 zurück, wenn jemand zu früh drückt."""
+    ende = time() + sekunden
+    while time() < ende:
+        if knopf1.is_pressed:
+            return 1
+        if knopf2.is_pressed:
+            return 2
+        sleep(0.01)
+    return 0
+
+def siegerlicht(nr):
+    led = led1 if nr == 1 else led2
+    for _ in range(8):
+        led.toggle()
+        sleep(0.15)
+    led.off()
+
+print("Reaktionsspiel! Wer zuerst nach dem grünen Licht drückt, gewinnt.")
+
+while True:
+    start.off()
+    input("Beide bereit? Enter drücken, dann Finger auf die Taster ... ")
+    zu_frueh = warten(random.uniform(2, 6))
+
+    if zu_frueh:
+        gewinner = 3 - zu_frueh
+        print(f"Spieler {zu_frueh} war zu früh!")
+    else:
+        start.on()
+        t0 = time()
+        gewinner = 0
+        while not gewinner:
+            if knopf1.is_pressed:
+                gewinner = 1
+            elif knopf2.is_pressed:
+                gewinner = 2
+            sleep(0.001)
+        zeit = (time() - t0) * 1000
+        print(f"Spieler {gewinner} gewinnt mit {zeit:.0f} Millisekunden!")
+        start.off()
+
+    punkte[gewinner - 1] += 1
+    print(f"Stand: Spieler 1 = {punkte[0]}, Spieler 2 = {punkte[1]}")
+    siegerlicht(gewinner)</code></pre>
+
+<h3>So läuft ein Spiel ab</h3>
+<ol class="schritte">
+<li>Beide Spieler legen den Finger <strong>auf</strong> den Taster, ohne zu drücken.</li>
+<li>Einer drückt <kbd>Enter</kbd> auf der Tastatur (oder ein Dritter).</li>
+<li>Nach 2 bis 6 Sekunden Zufallszeit leuchtet die <strong>mittlere LED</strong>. <strong>Sofort drücken!</strong></li>
+<li>Der Sieger bekommt einen Punkt, seine LED blinkt, die Reaktionszeit steht am Bildschirm.</li>
+<li>Wer <strong>vor</strong> dem Licht drückt, hat einen Fehlstart. Der andere gewinnt.</li>
+</ol>
+
+<div class="box tipp"><span class="titel">Wusstest du?</span>
+<p>Eine durchschnittliche Reaktionszeit liegt bei etwa 200 bis 250 Millisekunden. Wer unter 180 ms liegt, ist sehr gut. Mit etwas Übung wirst du schneller.</p></div>
+
+<h2>Ideen zum Weiterbauen</h2>
+<ul class="check">
+<li><strong>Best of 5:</strong> Das Spiel endet, wenn jemand 3 Punkte hat. Du brauchst eine Abfrage <code>if max(punkte) == 3: break</code>.</li>
+<li>Ein <strong>Summer (Buzzer)</strong> an GPIO 25 gibt zusätzlich einen Ton aus (<code>from gpiozero import Buzzer</code>). Aktive Buzzer haben zwei Beine und brauchen keinen Widerstand.</li>
+<li>Ersetze das Enter-Drücken durch einen <strong>dritten Taster</strong> als Startknopf.</li>
+<li>Speichere die <strong>Bestzeit</strong> in einer Datei.</li>
+<li>Baue alles in eine <strong>Pappschachtel</strong> mit Löchern für Taster und LEDs.</li>
+<li>Frag eine KI (<a href="weg3.html">Weg 3</a>), wie du eine <strong>Mehrspieler-Variante mit 4 Tastern</strong> baust.</li>
+</ul>
+
+<div class="box warnung"><span class="titel">Es klappt nicht?</span>
+<ul>
+<li><strong>Ein Taster löst von allein aus:</strong> Taster um 90° drehen (Beine gegenüber).</li>
+<li><strong>Nichts passiert beim Drücken:</strong> Kabel prüfen; macht der Testcode oben etwas?</li>
+<li><strong>LED bleibt dunkel:</strong> Siehe die Prüfliste in <a href="p2-led.html">Projekt 2</a>.</li>
+<li><strong>Fehler „GPIO busy“ / „already in use“:</strong> Ein altes Programm läuft noch. Beende alle Python-Fenster oder starte den Pi neu.</li>
+</ul></div>
+
+<div class="nav-unten"><a href="p2-led.html">← Projekt 2</a><a href="p4-retro.html">Projekt 4 →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

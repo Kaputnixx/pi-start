@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 2: LEDs blinken lassen (Ampel und Lauflicht) – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und sieben erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 2: LEDs blinken lassen (Ampel und Lauflicht)</h1>
+<p><span class="stufe">leicht</span> · Dauer: 45–60 Minuten · braucht: einen laufenden Pi (Weg 1 oder 2), LED-Starterset</p>
+
+<p>Das ist das „Hallo Welt“ der Elektronik. Du bringst eine LED zum Blinken und baust später eine Ampel und ein Lauflicht. Dabei lernst du alles Wichtige für Steuerung mit der GPIO-Leiste.</p>
+
+<h2>Das brauchst du</h2>
+<ul class="check">
+<li>1 bis 5 <strong>LEDs</strong> (rot, gelb, grün sind für die Ampel ideal)</li>
+<li>für jede LED einen <strong>Widerstand 330 Ω</strong> (Farbringe: <strong>orange – orange – braun</strong>). 220 Ω (rot–rot–braun) oder 470 Ω (gelb–violett–braun) gehen auch</li>
+<li>ein <strong>Steckbrett</strong> („Breadboard“)</li>
+<li><strong>Jumper-Kabel Stecker–Buchse</strong> (die Buchse kommt an den Pi, der Stecker ins Steckbrett)</li>
+</ul>
+
+<div class="box stopp"><span class="titel">Zuerst: Pi herunterfahren und Strom trennen</span>
+<p>Bevor du Kabel an die GPIO-Leiste steckst: <code>sudo shutdown now</code>, Netzteil abziehen. Erst dann bauen. Siehe die <a href="grundlagen.html">Goldenen Regeln</a>.</p></div>
+
+<h2>Wissen: Die LED</h2>
+<ul>
+<li>Eine LED ist eine <strong>Diode</strong>: Strom fließt nur in <strong>eine Richtung</strong>.</li>
+<li>Das <strong>lange Bein</strong> ist der Pluspol („Anode“, +). Das <strong>kurze Bein</strong> ist der Minuspol („Kathode“, −). Außerdem ist die Seite des Minus-Beins am Gehäuse abgeflacht.</li>
+<li>Ohne <strong>Widerstand</strong> fließt zu viel Strom: Die LED brennt durch und kann den Pi beschädigen. Darum <strong>immer</strong> einen Widerstand in Reihe schalten.</li>
+</ul>
+
+<h2>Wissen: Das Steckbrett</h2>
+<p>Auf dem Steckbrett musst du nichts löten. Die Löcher sind innen verbunden: Die <strong>fünf Löcher einer Spalte</strong> (a–e oder f–j) hängen zusammen. Die <strong>langen Streifen am Rand</strong> (rot und blau) sind Stromschienen. Wir nutzen den blauen als <strong>Minus (GND)</strong>.</p>
+<svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steckbrett: wie die Löcher verbunden sind"><rect width="640" height="310" fill="#fff"/><rect x="20" y="20" width="600" height="220" rx="10" fill="#efe8d8" stroke="#b9ad90" stroke-width="2"/><line x1="44" y1="34" x2="600" y2="34" stroke="#2a6fdb" stroke-width="2"/><line x1="44" y1="66" x2="600" y2="66" stroke="#d33" stroke-width="2"/><circle cx="50" cy="44" r="3.5" fill="#444"/><circle cx="50" cy="56" r="3.5" fill="#444"/><circle cx="72" cy="44" r="3.5" fill="#444"/><circle cx="72" cy="56" r="3.5" fill="#444"/><circle cx="94" cy="44" r="3.5" fill="#444"/><circle cx="94" cy="56" r="3.5" fill="#444"/><circle cx="116" cy="44" r="3.5" fill="#444"/><circle cx="116" cy="56" r="3.5" fill="#444"/><circle cx="138" cy="44" r="3.5" fill="#444"/><circle cx="138" cy="56" r="3.5" fill="#444"/><circle cx="160" cy="44" r="3.5" fill="#444"/><circle cx="160" cy="56" r="3.5" fill="#444"/><circle cx="182" cy="44" r="3.5" fill="#444"/><circle cx="182" cy="56" r="3.5" fill="#444"/><circle cx="204" cy="44" r="3.5" fill="#444"/><circle cx="204" cy="56" r="3.5" fill="#444"/><circle cx="226" cy="44" r="3.5" fill="#444"/><circle cx="226" cy="56" r="3.5" fill="#444"/><circle cx="248" cy="44" r="3.5" fill="#444"/><circle cx="248" cy="56" r="3.5" fill="#444"/><circle cx="270" cy="44" r="3.5" fill="#444"/><circle cx="270" cy="56" r="3.5" fill="#444"/><circle cx="292" cy="44" r="3.5" fill="#444"/><circle cx="292" cy="56" r="3.5" fill="#444"/><circle cx="314" cy="44" r="3.5" fill="#444"/><circle cx="314" cy="56" r="3.5" fill="#444"/><circle cx="336" cy="44" r="3.5" fill="#444"/><circle cx="336" cy="56" r="3.5" fill="#444"/><circle cx="358" cy="44" r="3.5" fill="#444"/><circle cx="358" cy="56" r="3.5" fill="#444"/><circle cx="380" cy="44" r="3.5" fill="#444"/><circle cx="380" cy="56" r="3.5" fill="#444"/><circle cx="402" cy="44" r="3.5" fill="#444"/><circle cx="402" cy="56" r="3.5" fill="#444"/><circle cx="424" cy="44" r="3.5" fill="#444"/><circle cx="424" cy="56" r="3.5" fill="#444"/><circle cx="446" cy="44" r="3.5" fill="#444"/><circle cx="446" cy="56" r="3.5" fill="#444"/><circle cx="468" cy="44" r="3.5" fill="#444"/><circle cx="468" cy="56" r="3.5" fill="#444"/><circle cx="490" cy="44" r="3.5" fill="#444"/><circle cx="490" cy="56" r="3.5" fill="#444"/><circle cx="512" cy="44" r="3.5" fill="#444"/><circle cx="512" cy="56" r="3.5" fill="#444"/><circle cx="534" cy="44" r="3.5" fill="#444"/><circle cx="534" cy="56" r="3.5" fill="#444"/><circle cx="556" cy="44" r="3.5" fill="#444"/><circle cx="556" cy="56" r="3.5" fill="#444"/><circle cx="578" cy="44" r="3.5" fill="#444"/><circle cx="578" cy="56" r="3.5" fill="#444"/><text x="34" y="48" font-size="14" text-anchor="middle" fill="#2a6fdb" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">−</text><text x="34" y="60" font-size="14" text-anchor="middle" fill="#d33" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">+</text><circle cx="50" cy="96" r="3.5" fill="#444"/><circle cx="50" cy="184" r="3.5" fill="#444"/><circle cx="50" cy="110" r="3.5" fill="#444"/><circle cx="50" cy="198" r="3.5" fill="#444"/><circle cx="50" cy="124" r="3.5" fill="#444"/><circle cx="50" cy="212" r="3.5" fill="#444"/><circle cx="50" cy="138" r="3.5" fill="#444"/><circle cx="50" cy="226" r="3.5" fill="#444"/><circle cx="50" cy="152" r="3.5" fill="#444"/><circle cx="50" cy="240" r="3.5" fill="#444"/><circle cx="72" cy="96" r="3.5" fill="#444"/><circle cx="72" cy="184" r="3.5" fill="#444"/><circle cx="72" cy="110" r="3.5" fill="#444"/><circle cx="72" cy="198" r="3.5" fill="#444"/><circle cx="72" cy="124" r="3.5" fill="#444"/><circle cx="72" cy="212" r="3.5" fill="#444"/><circle cx="72" cy="138" r="3.5" fill="#444"/><circle cx="72" cy="226" r="3.5" fill="#444"/><circle cx="72" cy="152" r="3.5" fill="#444"/><circle cx="72" cy="240" r="3.5" fill="#444"/><circle cx="94" cy="96" r="3.5" fill="#444"/><circle cx="94" cy="184" r="3.5" fill="#444"/><circle cx="94" cy="110" r="3.5" fill="#444"/><circle cx="94" cy="198" r="3.5" fill="#444"/><circle cx="94" cy="124" r="3.5" fill="#444"/><circle cx="94" cy="212" r="3.5" fill="#444"/><circle cx="94" cy="138" r="3.5" fill="#444"/><circle cx="94" cy="226" r="3.5" fill="#444"/><circle cx="94" cy="152" r="3.5" fill="#444"/><circle cx="94" cy="240" r="3.5" fill="#444"/><circle cx="116" cy="96" r="3.5" fill="#444"/><circle cx="116" cy="184" r="3.5" fill="#444"/><circle cx="116" cy="110" r="3.5" fill="#444"/><circle cx="116" cy="198" r="3.5" fill="#444"/><circle cx="116" cy="124" r="3.5" fill="#444"/><circle cx="116" cy="212" r="3.5" fill="#444"/><circle cx="116" cy="138" r="3.5" fill="#444"/><circle cx="116" cy="226" r="3.5" fill="#444"/><circle cx="116" cy="152" r="3.5" fill="#444"/><circle cx="116" cy="240" r="3.5" fill="#444"/><circle cx="138" cy="96" r="3.5" fill="#444"/><circle cx="138" cy="184" r="3.5" fill="#444"/><circle cx="138" cy="110" r="3.5" fill="#444"/><circle cx="138" cy="198" r="3.5" fill="#444"/><circle cx="138" cy="124" r="3.5" fill="#444"/><circle cx="138" cy="212" r="3.5" fill="#444"/><circle cx="138" cy="138" r="3.5" fill="#444"/><circle cx="138" cy="226" r="3.5" fill="#444"/><circle cx="138" cy="152" r="3.5" fill="#444"/><circle cx="138" cy="240" r="3.5" fill="#444"/><circle cx="160" cy="96" r="3.5" fill="#444"/><circle cx="160" cy="184" r="3.5" fill="#444"/><circle cx="160" cy="110" r="3.5" fill="#444"/><circle cx="160" cy="198" r="3.5" fill="#444"/><circle cx="160" cy="124" r="3.5" fill="#444"/><circle cx="160" cy="212" r="3.5" fill="#444"/><circle cx="160" cy="138" r="3.5" fill="#444"/><circle cx="160" cy="226" r="3.5" fill="#444"/><circle cx="160" cy="152" r="3.5" fill="#444"/><circle cx="160" cy="240" r="3.5" fill="#444"/><circle cx="182" cy="96" r="3.5" fill="#444"/><circle cx="182" cy="184" r="3.5" fill="#444"/><circle cx="182" cy="110" r="3.5" fill="#444"/><circle cx="182" cy="198" r="3.5" fill="#444"/><circle cx="182" cy="124" r="3.5" fill="#444"/><circle cx="182" cy="212" r="3.5" fill="#444"/><circle cx="182" cy="138" r="3.5" fill="#444"/><circle cx="182" cy="226" r="3.5" fill="#444"/><circle cx="182" cy="152" r="3.5" fill="#444"/><circle cx="182" cy="240" r="3.5" fill="#444"/><circle cx="204" cy="96" r="3.5" fill="#444"/><circle cx="204" cy="184" r="3.5" fill="#444"/><circle cx="204" cy="110" r="3.5" fill="#444"/><circle cx="204" cy="198" r="3.5" fill="#444"/><circle cx="204" cy="124" r="3.5" fill="#444"/><circle cx="204" cy="212" r="3.5" fill="#444"/><circle cx="204" cy="138" r="3.5" fill="#444"/><circle cx="204" cy="226" r="3.5" fill="#444"/><circle cx="204" cy="152" r="3.5" fill="#444"/><circle cx="204" cy="240" r="3.5" fill="#444"/><circle cx="226" cy="96" r="3.5" fill="#444"/><circle cx="226" cy="184" r="3.5" fill="#444"/><circle cx="226" cy="110" r="3.5" fill="#444"/><circle cx="226" cy="198" r="3.5" fill="#444"/><circle cx="226" cy="124" r="3.5" fill="#444"/><circle cx="226" cy="212" r="3.5" fill="#444"/><circle cx="226" cy="138" r="3.5" fill="#444"/><circle cx="226" cy="226" r="3.5" fill="#444"/><circle cx="226" cy="152" r="3.5" fill="#444"/><circle cx="226" cy="240" r="3.5" fill="#444"/><circle cx="248" cy="96" r="3.5" fill="#444"/><circle cx="248" cy="184" r="3.5" fill="#444"/><circle cx="248" cy="110" r="3.5" fill="#444"/><circle cx="248" cy="198" r="3.5" fill="#444"/><circle cx="248" cy="124" r="3.5" fill="#444"/><circle cx="248" cy="212" r="3.5" fill="#444"/><circle cx="248" cy="138" r="3.5" fill="#444"/><circle cx="248" cy="226" r="3.5" fill="#444"/><circle cx="248" cy="152" r="3.5" fill="#444"/><circle cx="248" cy="240" r="3.5" fill="#444"/><circle cx="270" cy="96" r="3.5" fill="#444"/><circle cx="270" cy="184" r="3.5" fill="#444"/><circle cx="270" cy="110" r="3.5" fill="#444"/><circle cx="270" cy="198" r="3.5" fill="#444"/><circle cx="270" cy="124" r="3.5" fill="#444"/><circle cx="270" cy="212" r="3.5" fill="#444"/><circle cx="270" cy="138" r="3.5" fill="#444"/><circle cx="270" cy="226" r="3.5" fill="#444"/><circle cx="270" cy="152" r="3.5" fill="#444"/><circle cx="270" cy="240" r="3.5" fill="#444"/><circle cx="292" cy="96" r="3.5" fill="#444"/><circle cx="292" cy="184" r="3.5" fill="#444"/><circle cx="292" cy="110" r="3.5" fill="#444"/><circle cx="292" cy="198" r="3.5" fill="#444"/><circle cx="292" cy="124" r="3.5" fill="#444"/><circle cx="292" cy="212" r="3.5" fill="#444"/><circle cx="292" cy="138" r="3.5" fill="#444"/><circle cx="292" cy="226" r="3.5" fill="#444"/><circle cx="292" cy="152" r="3.5" fill="#444"/><circle cx="292" cy="240" r="3.5" fill="#444"/><circle cx="314" cy="96" r="3.5" fill="#444"/><circle cx="314" cy="184" r="3.5" fill="#444"/><circle cx="314" cy="110" r="3.5" fill="#444"/><circle cx="314" cy="198" r="3.5" fill="#444"/><circle cx="314" cy="124" r="3.5" fill="#444"/><circle cx="314" cy="212" r="3.5" fill="#444"/><circle cx="314" cy="138" r="3.5" fill="#444"/><circle cx="314" cy="226" r="3.5" fill="#444"/><circle cx="314" cy="152" r="3.5" fill="#444"/><circle cx="314" cy="240" r="3.5" fill="#444"/><circle cx="336" cy="96" r="3.5" fill="#444"/><circle cx="336" cy="184" r="3.5" fill="#444"/><circle cx="336" cy="110" r="3.5" fill="#444"/><circle cx="336" cy="198" r="3.5" fill="#444"/><circle cx="336" cy="124" r="3.5" fill="#444"/><circle cx="336" cy="212" r="3.5" fill="#444"/><circle cx="336" cy="138" r="3.5" fill="#444"/><circle cx="336" cy="226" r="3.5" fill="#444"/><circle cx="336" cy="152" r="3.5" fill="#444"/><circle cx="336" cy="240" r="3.5" fill="#444"/><circle cx="358" cy="96" r="3.5" fill="#444"/><circle cx="358" cy="184" r="3.5" fill="#444"/><circle cx="358" cy="110" r="3.5" fill="#444"/><circle cx="358" cy="198" r="3.5" fill="#444"/><circle cx="358" cy="124" r="3.5" fill="#444"/><circle cx="358" cy="212" r="3.5" fill="#444"/><circle cx="358" cy="138" r="3.5" fill="#444"/><circle cx="358" cy="226" r="3.5" fill="#444"/><circle cx="358" cy="152" r="3.5" fill="#444"/><circle cx="358" cy="240" r="3.5" fill="#444"/><circle cx="380" cy="96" r="3.5" fill="#444"/><circle cx="380" cy="184" r="3.5" fill="#444"/><circle cx="380" cy="110" r="3.5" fill="#444"/><circle cx="380" cy="198" r="3.5" fill="#444"/><circle cx="380" cy="124" r="3.5" fill="#444"/><circle cx="380" cy="212" r="3.5" fill="#444"/><circle cx="380" cy="138" r="3.5" fill="#444"/><circle cx="380" cy="226" r="3.5" fill="#444"/><circle cx="380" cy="152" r="3.5" fill="#444"/><circle cx="380" cy="240" r="3.5" fill="#444"/><circle cx="402" cy="96" r="3.5" fill="#444"/><circle cx="402" cy="184" r="3.5" fill="#444"/><circle cx="402" cy="110" r="3.5" fill="#444"/><circle cx="402" cy="198" r="3.5" fill="#444"/><circle cx="402" cy="124" r="3.5" fill="#444"/><circle cx="402" cy="212" r="3.5" fill="#444"/><circle cx="402" cy="138" r="3.5" fill="#444"/><circle cx="402" cy="226" r="3.5" fill="#444"/><circle cx="402" cy="152" r="3.5" fill="#444"/><circle cx="402" cy="240" r="3.5" fill="#444"/><circle cx="424" cy="96" r="3.5" fill="#444"/><circle cx="424" cy="184" r="3.5" fill="#444"/><circle cx="424" cy="110" r="3.5" fill="#444"/><circle cx="424" cy="198" r="3.5" fill="#444"/><circle cx="424" cy="124" r="3.5" fill="#444"/><circle cx="424" cy="212" r="3.5" fill="#444"/><circle cx="424" cy="138" r="3.5" fill="#444"/><circle cx="424" cy="226" r="3.5" fill="#444"/><circle cx="424" cy="152" r="3.5" fill="#444"/><circle cx="424" cy="240" r="3.5" fill="#444"/><circle cx="446" cy="96" r="3.5" fill="#444"/><circle cx="446" cy="184" r="3.5" fill="#444"/><circle cx="446" cy="110" r="3.5" fill="#444"/><circle cx="446" cy="198" r="3.5" fill="#444"/><circle cx="446" cy="124" r="3.5" fill="#444"/><circle cx="446" cy="212" r="3.5" fill="#444"/><circle cx="446" cy="138" r="3.5" fill="#444"/><circle cx="446" cy="226" r="3.5" fill="#444"/><circle cx="446" cy="152" r="3.5" fill="#444"/><circle cx="446" cy="240" r="3.5" fill="#444"/><circle cx="468" cy="96" r="3.5" fill="#444"/><circle cx="468" cy="184" r="3.5" fill="#444"/><circle cx="468" cy="110" r="3.5" fill="#444"/><circle cx="468" cy="198" r="3.5" fill="#444"/><circle cx="468" cy="124" r="3.5" fill="#444"/><circle cx="468" cy="212" r="3.5" fill="#444"/><circle cx="468" cy="138" r="3.5" fill="#444"/><circle cx="468" cy="226" r="3.5" fill="#444"/><circle cx="468" cy="152" r="3.5" fill="#444"/><circle cx="468" cy="240" r="3.5" fill="#444"/><circle cx="490" cy="96" r="3.5" fill="#444"/><circle cx="490" cy="184" r="3.5" fill="#444"/><circle cx="490" cy="110" r="3.5" fill="#444"/><circle cx="490" cy="198" r="3.5" fill="#444"/><circle cx="490" cy="124" r="3.5" fill="#444"/><circle cx="490" cy="212" r="3.5" fill="#444"/><circle cx="490" cy="138" r="3.5" fill="#444"/><circle cx="490" cy="226" r="3.5" fill="#444"/><circle cx="490" cy="152" r="3.5" fill="#444"/><circle cx="490" cy="240" r="3.5" fill="#444"/><circle cx="512" cy="96" r="3.5" fill="#444"/><circle cx="512" cy="184" r="3.5" fill="#444"/><circle cx="512" cy="110" r="3.5" fill="#444"/><circle cx="512" cy="198" r="3.5" fill="#444"/><circle cx="512" cy="124" r="3.5" fill="#444"/><circle cx="512" cy="212" r="3.5" fill="#444"/><circle cx="512" cy="138" r="3.5" fill="#444"/><circle cx="512" cy="226" r="3.5" fill="#444"/><circle cx="512" cy="152" r="3.5" fill="#444"/><circle cx="512" cy="240" r="3.5" fill="#444"/><circle cx="534" cy="96" r="3.5" fill="#444"/><circle cx="534" cy="184" r="3.5" fill="#444"/><circle cx="534" cy="110" r="3.5" fill="#444"/><circle cx="534" cy="198" r="3.5" fill="#444"/><circle cx="534" cy="124" r="3.5" fill="#444"/><circle cx="534" cy="212" r="3.5" fill="#444"/><circle cx="534" cy="138" r="3.5" fill="#444"/><circle cx="534" cy="226" r="3.5" fill="#444"/><circle cx="534" cy="152" r="3.5" fill="#444"/><circle cx="534" cy="240" r="3.5" fill="#444"/><circle cx="556" cy="96" r="3.5" fill="#444"/><circle cx="556" cy="184" r="3.5" fill="#444"/><circle cx="556" cy="110" r="3.5" fill="#444"/><circle cx="556" cy="198" r="3.5" fill="#444"/><circle cx="556" cy="124" r="3.5" fill="#444"/><circle cx="556" cy="212" r="3.5" fill="#444"/><circle cx="556" cy="138" r="3.5" fill="#444"/><circle cx="556" cy="226" r="3.5" fill="#444"/><circle cx="556" cy="152" r="3.5" fill="#444"/><circle cx="556" cy="240" r="3.5" fill="#444"/><circle cx="578" cy="96" r="3.5" fill="#444"/><circle cx="578" cy="184" r="3.5" fill="#444"/><circle cx="578" cy="110" r="3.5" fill="#444"/><circle cx="578" cy="198" r="3.5" fill="#444"/><circle cx="578" cy="124" r="3.5" fill="#444"/><circle cx="578" cy="212" r="3.5" fill="#444"/><circle cx="578" cy="138" r="3.5" fill="#444"/><circle cx="578" cy="226" r="3.5" fill="#444"/><circle cx="578" cy="152" r="3.5" fill="#444"/><circle cx="578" cy="240" r="3.5" fill="#444"/><rect x="40" y="160" width="560" height="14" fill="#d9cfb6"/><text x="300" y="171" font-size="10" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Mittelrinne</text><text x="32" y="100" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">a</text><text x="32" y="114" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">b</text><text x="32" y="128" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">c</text><text x="32" y="142" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">d</text><text x="32" y="156" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">e</text><text x="32" y="188" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">f</text><text x="32" y="202" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">g</text><text x="32" y="216" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">h</text><text x="32" y="230" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">i</text><text x="32" y="244" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">j</text><rect x="195" y="88" width="18" height="76" rx="9" fill="none" stroke="#b3123f" stroke-width="2.5"/><text x="30" y="266" font-size="13" text-anchor="start" fill="#b3123f" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Rot umrandet: Diese 5 Löcher einer Spalte sind innen miteinander verbunden.</text><text x="30" y="286" font-size="13" text-anchor="start" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Oben (a–e) und unten (f–j) sind durch die Mittelrinne NICHT verbunden.</text><text x="30" y="304" font-size="13" text-anchor="start" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Die Spaltennummern 1 bis 25 sind auf dem Steckbrett aufgedruckt.</text></svg>
+
+<h2>Teil 1: Eine LED blinken lassen</h2>
+<h3>Der Schaltplan</h3>
+<svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schaltplan: GPIO 17, Widerstand, LED, GND"><rect width="640" height="190" fill="#fff"/><polyline points="60,80 190,80" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><rect x="190" y="65" width="80" height="30" fill="#f2d9b6" stroke="#222" stroke-width="2" rx="3"/><text x="230" y="85" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">330 Ω</text><polyline points="270,80 360,80" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><polygon points="360,58 360,102 400,80" fill="#fff" stroke="#c0392b" stroke-width="3"/><line x1="400" y1="56" x2="400" y2="104" stroke="#c0392b" stroke-width="3"/><path d="M385 52 l12 -14 m-4 0 l4 0 l0 4 M400 56 l12 -14 m-4 0 l4 0 l0 4" stroke="#c0392b" stroke-width="2" fill="none"/><polyline points="400,80 500,80 500,140 60,140" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="80" r="6" fill="#b3123f"/><circle cx="60" cy="140" r="6" fill="#222"/><text x="60" y="62" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Pin 11 (GPIO 17)</text><text x="60" y="165" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Pin 9 (GND, Minus)</text><text x="380" y="128" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">LED</text><text x="330" y="52" font-size="11" text-anchor="middle" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">langes Bein (+) vorn</text><text x="560" y="70" font-size="11" text-anchor="middle" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">kurzes Bein (−)</text></svg>
+<p>In Worten: Pin 11 (GPIO 17) → Widerstand → LED lang → LED kurz → GND.</p>
+
+<h3>Aufbauen</h3>
+<ol class="schritte">
+<li><strong>Pi aus und Netzteil abgesteckt?</strong> Dann weiter.</li>
+<li>Stecke ein Jumper-Kabel mit dem Stecker ins Steckbrett an <strong>Spalte 5, Reihe a</strong>. Die Buchse am anderen Ende kommt auf <strong>Pin 11</strong> der GPIO-Leiste (siehe Zeichnung bei den <a href="grundlagen.html">Grundlagen</a>).</li>
+<li>Stecke den <strong>Widerstand</strong> mit einem Bein in <strong>Spalte 5, Reihe b</strong> und dem anderen in <strong>Spalte 10, Reihe b</strong>. (Die Richtung ist egal.)</li>
+<li>Stecke die <strong>LED</strong> mit dem <strong>langen Bein in Spalte 10 (Reihe c)</strong> und dem <strong>kurzen Bein in Spalte 11 (Reihe c)</strong>.</li>
+<li>Stecke ein Kabel von <strong>Spalte 11 (Reihe d)</strong> in die <strong>blaue Minus-Schiene</strong>.</li>
+<li>Stecke ein weiteres Jumper-Kabel von der blauen Schiene auf <strong>Pin 9</strong> der GPIO-Leiste (das ist GND).</li>
+<li><strong>Kontrolle:</strong> Prüfe alles ein zweites Mal gegen die Zeichnung. Jetzt erst Netzteil anschließen.</li>
+</ol>
+
+<h3>Programmieren</h3>
+<ol class="schritte">
+<li>Öffne <strong>Thonny</strong> (Startmenü → Entwicklung) oder ein Terminal mit <code>nano led1.py</code>.</li>
+<li>Tippe diesen Code:
+<pre><code>from gpiozero import LED
+from time import sleep
+
+led = LED(17)          # LED hängt an GPIO 17 (= Pin 11)
+
+while True:            # Endlosschleife
+    led.on()           # LED an
+    sleep(1)           # 1 Sekunde warten
+    led.off()          # LED aus
+    sleep(1)</code></pre></li>
+<li>Starte ihn: In Thonny die grüne Taste „Run“, im Terminal <code>python3 led1.py</code>. Beenden: <kbd>Strg</kbd>+<kbd>C</kbd>.</li>
+</ol>
+
+<div class="box tipp"><span class="titel">Geschafft!</span>
+<p>Deine LED blinkt im Sekundentakt. Probier gleich zwei Varianten aus: Ändere <code>sleep(1)</code> in <code>sleep(0.1)</code> für schnelles Blinken. Oder ersetze die ganze Schleife durch diese Kurzform:</p>
+<pre><code>from gpiozero import LED
+from signal import pause
+
+led = LED(17)
+led.blink()    # blinkt von allein im Hintergrund
+pause()        # Programm am Leben halten</code></pre></div>
+
+<div class="box warnung"><span class="titel">LED leuchtet nicht? Prüfliste</span>
+<ol>
+<li>Pi herunterfahren, dann die LED <strong>umdrehen</strong> (häufigster Fehler: falsche Richtung).</li>
+<li>Sitzt das Kabel auf <strong>Pin 11</strong> (nicht auf Pin 12 oder 10)?</li>
+<li>Ist die <strong>GND-Verbindung</strong> (Pin 9 → blaue Schiene → Spalte 11) komplett?</li>
+<li>Stecken Widerstand und LED in <strong>unterschiedlichen Spalten</strong>, die sich nur über Bein oder Brücke verbinden?</li>
+<li>Steckbrett-Löcher manchmal locker? Bein ein Stück weiter hineindrücken.</li>
+<li>Steht im Programm wirklich <code>LED(17)</code> (GPIO-Nummer) und nicht <code>LED(11)</code> (Pin-Nummer)?</li>
+</ol></div>
+
+<h2>Teil 2: Ampel</h2>
+<p>Baue die Schaltung dreimal auf (rot, gelb, grün). Jede LED bekommt ihren <strong>eigenen Widerstand</strong>. Alle Minusseiten (kurze Beine) gehen auf die <strong>gemeinsame blaue Schiene</strong>.</p>
+<table>
+<tr><th>LED</th><th>GPIO</th><th>Pin am Pi</th></tr>
+<tr><td>Rot</td><td>GPIO 17</td><td>Pin 11</td></tr>
+<tr><td>Gelb</td><td>GPIO 27</td><td>Pin 13</td></tr>
+<tr><td>Grün</td><td>GPIO 22</td><td>Pin 15</td></tr>
+<tr><td>GND (Minus)</td><td></td><td>Pin 9 (zur blauen Schiene)</td></tr>
+</table>
+<pre><code>from gpiozero import LED
+from time import sleep
+
+rot = LED(17)
+gelb = LED(27)
+gruen = LED(22)
+
+while True:
+    rot.on()
+    sleep(4)             # Rot: stehen
+    gelb.on()
+    sleep(1)             # Rot und Gelb: gleich geht's los
+    rot.off()
+    gelb.off()
+    gruen.on()
+    sleep(4)             # Grün: fahren
+    gruen.off()
+    gelb.on()
+    sleep(1.5)           # Gelb: Achtung
+    gelb.off()</code></pre>
+<p>Das ist exakt der Ablauf einer echten deutschen Ampel.</p>
+
+<h2>Teil 3: Lauflicht (Knight Rider)</h2>
+<p>Verwende 5 LEDs an GPIO 17, 27, 22, 23 und 24 (Pins 11, 13, 15, 16, 18). Wieder jede LED mit eigenem Widerstand.</p>
+<pre><code>from gpiozero import LED
+from time import sleep
+
+pins = (17, 27, 22, 23, 24)
+leds = [LED(p) for p in pins]
+
+while True:
+    # vor und zurück, ohne die Endpunkte doppelt
+    for led in leds + leds[-2:0:-1]:
+        led.on()
+        sleep(0.1)
+        led.off()</code></pre>
+
+<h2>Mach es zu deinem Projekt: Aufgaben</h2>
+<ul class="check">
+<li>Lass die LED in <strong>Morsezeichen</strong> „SOS“ blinken (kurz-kurz-kurz, lang-lang-lang, kurz-kurz-kurz).</li>
+<li>Lass eine LED <strong>sanft pulsieren</strong>. Tausche <code>LED</code> gegen <code>PWMLED</code> und rufe <code>led.pulse()</code> auf (statt <code>blink</code>).</li>
+<li>Baue eine <strong>Fußgängerampel</strong> mit zwei Lichtern (rot/grün).</li>
+<li>Füge einen Taster hinzu, der die Ampel auf Grün stellt. Die Taster-Anleitung steht in <a href="p3-reaktion.html">Projekt 3</a>.</li>
+<li>Lass eine <strong>Zufalls-Lichtshow</strong> laufen. Tipp: <code>import random</code> und <code>random.choice(leds)</code>.</li>
+</ul>
+
+<div class="box info"><span class="titel">Aufräumen</span>
+<p>Fahre den Pi herunter, bevor du die Schaltung wieder abbaust. LEDs und Kabel kannst du für das nächste Projekt wiederverwenden.</p></div>
+
+<div class="nav-unten"><a href="p1-minipc.html">← Projekt 1</a><a href="p3-reaktion.html">Projekt 3 →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

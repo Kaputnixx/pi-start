@@ -1,0 +1,58 @@
+<!--titel: Projekt 6: Mediacenter für den Fernseher (Kodi)|kurz: Projekt 6-->
+<h1>Projekt 6: Mediacenter für den Fernseher (Kodi)</h1>
+<p><span class="stufe">leicht</span> · Dauer: 45 Minuten · braucht: <strong>zweite SD-Karte</strong>, Fernseher mit HDMI, Micro-HDMI-Kabel, am besten LAN-Kabel oder WLAN, optional USB-Stick mit Filmen/Fotos/Musik</p>
+
+<p>Mit <strong>Kodi</strong> wird der Pi zur Schaltzentrale für den Fernseher: eigene Filme, Fotos und Musik abspielen, Mediatheken von ARD, ZDF und anderen, Radio. Das Betriebssystem dafür heißt <strong>LibreELEC</strong>. Es ist schlank und startet direkt in Kodi.</p>
+
+<h2>Schritt 1: LibreELEC auf die SD-Karte schreiben</h2>
+<ol class="schritte">
+<li>Starte den <strong>Raspberry Pi Imager</strong> am PC.</li>
+<li>Gerät: <strong>Raspberry Pi 4</strong>.</li>
+<li>Betriebssystem: <strong>Media player OS</strong> → <strong>LibreELEC</strong> → die Version für <strong>Raspberry Pi 4/400</strong>.</li>
+<li>SD-Karte wählen (<strong>alle Daten darauf werden gelöscht</strong>), schreiben, auswerfen.</li>
+</ol>
+
+<h2>Schritt 2: Starten</h2>
+<ol class="schritte">
+<li>Karte in den Pi. Micro-HDMI-Kabel in <strong>HDMI 0</strong>, anderes Ende in den Fernseher. Falls du ein LAN-Kabel hast: in Pi und Router.</li>
+<li>Netzteil zuletzt anschließen. Beim ersten Mal richtet LibreELEC sich ein (1 bis 3 Minuten, einmal Neustart).</li>
+<li>Ein <strong>Einrichtungsassistent</strong> fragt dich nach Sprache, Computername, Netzwerk (WLAN auswählen, Passwort eingeben) und ob SSH/Samba aktiviert werden sollen. Samba ist praktisch, um Dateien vom PC zu kopieren.</li>
+<li>Danach erscheint die Kodi-Oberfläche mit Menüs wie „Filme“, „Fernsehen“, „Musik“ und „Add-ons“.</li>
+</ol>
+
+<h2>Schritt 3: Bedienen</h2>
+<p>Es gibt mehrere Möglichkeiten:</p>
+<ul>
+<li><strong>Fernbedienung des Fernsehers</strong> (über HDMI-CEC): Bei den meisten Fernsehern funktioniert das automatisch. Teste einfach die Pfeiltasten und OK.</li>
+<li><strong>USB-Tastatur und -Maus:</strong> Pfeile, Enter, Backspace/Esc für zurück.</li>
+<li><strong>Handy als Fernbedienung:</strong> Aktiviere in Kodi <strong>Einstellungen (Zahnrad) → Dienste → Steuerung → „Fernsteuerung über HTTP zulassen“</strong>. Installiere am Handy die kostenlose <strong>„Kodi Remote“</strong>-App (die offizielle Fernbedienungs-App der Kodi-Stiftung) oder die App <strong>„Kore“</strong> und verbinde sie mit der IP des Pi.</li>
+</ul>
+
+<h2>Schritt 4: Eigene Filme und Fotos abspielen</h2>
+<ol class="schritte">
+<li><strong>USB-Stick</strong> mit Filmen oder Fotos in den Pi stecken.</li>
+<li>In Kodi: <strong>Videos → Dateien → Videos hinzufügen → Durchsuchen</strong> und den Stick wählen. Bei „Bilder“ und „Musik“ geht es genauso.</li>
+<li>Kodi fragt, was für Inhalte es sind (Filme, Serien oder „Keine“). Wähle „Keine“, wenn es nur ein Ordner mit Privatvideos ist.</li>
+</ol>
+<p>Alternativ kannst du am PC im Netzwerk auf <code>\\libreelec</code> zugreifen (wenn Samba an ist) und Dateien in die Ordner kopieren.</p>
+
+<h2>Schritt 5: Mediatheken und Add-ons</h2>
+<ol class="schritte">
+<li>Gehe zu <strong>Add-ons → Aus Repository installieren → Kodi-Add-on-Repository → Video-Add-ons</strong>.</li>
+<li>Suche nach Angeboten wie Mediatheken öffentlich-rechtlicher Sender oder nach Podcasts, Radio und Wetter.</li>
+<li>Tippe auf ein Add-on, dann <strong>Installieren</strong>.</li>
+</ol>
+
+<div class="box stopp"><span class="titel">Finger weg von Piraten-Add-ons</span>
+<p>Im Internet gibt es viele Anleitungen, die dazu raten, „Filme und Serien gratis“ per Add-on zu streamen. Das sind meist <strong>illegale Quellen</strong>, und die zugehörigen Repositories sind oft mit <strong>Schadsoftware</strong> verseucht. Bleib beim offiziellen Kodi-Add-on-Repository.</p></div>
+
+<h2>Schalten zwischen Projekten</h2>
+<p>LibreELEC startet immer nur Kodi. Wenn du wieder Raspberry Pi OS willst, tauschst du die SD-Karte.</p>
+
+<h2>Wenn es nicht klappt</h2>
+<ul>
+<li><strong>Kein Bild:</strong> Kabel an HDMI 0? Fernseher auf der richtigen Quelle? Der Pi sollte bei Neustart auch ein Startbild zeigen.</li>
+<li><strong>Kein Ton:</strong> Einstellungen → System → Audio → „Audioausgabegerät“ auf HDMI stellen.</li>
+<li><strong>Filme ruckeln:</strong> Sehr hochaufgelöste Videos (4K, hohe Bitrate) vom USB-Stick brauchen viel. Probiere ein 1080p-Video.</li>
+<li><strong>WLAN verbindet nicht:</strong> Im Menü <strong>LibreELEC → Netzwerk</strong> neu einrichten. Mit LAN-Kabel läuft es oft besser.</li>
+</ul>

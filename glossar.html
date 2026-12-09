@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossar: Wörter einfach erklärt – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und sieben erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html" aria-current=page>Glossar</a></nav></div></header>
+<main>
+<h1>Glossar: Wörter einfach erklärt</h1>
+
+<table>
+<tr><th>Begriff</th><th>Bedeutung</th></tr>
+<tr><td><strong>Raspberry Pi</strong></td><td>Kleiner, günstiger Computer auf einer Platine, erfunden für Schulen und Bastler.</td></tr>
+<tr><td><strong>Raspberry Pi OS</strong></td><td>Das Betriebssystem (wie Windows) für den Pi. Kostenlos, auf Debian-Linux aufgebaut.</td></tr>
+<tr><td><strong>Betriebssystem</strong></td><td>Das Hauptprogramm, das alles steuert und andere Programme startet.</td></tr>
+<tr><td><strong>microSD-Karte</strong></td><td>Kleine Speicherkarte, die beim Pi wie die Festplatte dient.</td></tr>
+<tr><td><strong>Imager</strong></td><td>Das Programm („Raspberry Pi Imager“), das Betriebssysteme auf die SD-Karte schreibt.</td></tr>
+<tr><td><strong>Boot / Booten</strong></td><td>Starten des Computers.</td></tr>
+<tr><td><strong>Headless</strong></td><td>„Ohne Kopf“: Der Pi läuft ohne Monitor, Tastatur und Maus und wird über das Netz gesteuert.</td></tr>
+<tr><td><strong>SSH</strong></td><td>Verschlüsselter Fernzugriff per Textfenster auf einen anderen Computer.</td></tr>
+<tr><td><strong>Terminal</strong></td><td>Das Textfenster, in dem man Befehle tippt (auch „Konsole“ oder „Shell“).</td></tr>
+<tr><td><strong>Prompt</strong></td><td>Die Zeile am Anfang, hinter der du einen Befehl eintippst (z. B. <code>maria@mein-pi:~ $</code>).</td></tr>
+<tr><td><strong>sudo</strong></td><td>„Als Administrator ausführen“. Nötig für Änderungen am System.</td></tr>
+<tr><td><strong>apt</strong></td><td>Der Paketmanager: installiert und aktualisiert Programme (<code>sudo apt install …</code>).</td></tr>
+<tr><td><strong>Hostname</strong></td><td>Der Name deines Pi im Netzwerk (z. B. <code>mein-pi</code>).</td></tr>
+<tr><td><strong>IP-Adresse</strong></td><td>Die „Hausnummer“ eines Geräts im Netz, z. B. <code>192.168.178.45</code>.</td></tr>
+<tr><td><strong>DNS</strong></td><td>Das „Telefonbuch“ des Internets: Es übersetzt Namen (<code>google.de</code>) in IP-Adressen.</td></tr>
+<tr><td><strong>WLAN / LAN</strong></td><td>Netzwerk per Funk / per Kabel.</td></tr>
+<tr><td><strong>HDMI / micro-HDMI</strong></td><td>Anschluss für Bild und Ton. Der Pi 4 hat die kleine Version („micro“).</td></tr>
+<tr><td><strong>GPIO</strong></td><td>„General Purpose Input/Output“: Die 40 Stifte am Rand der Platine, mit denen man LEDs, Taster und Sensoren anschließt.</td></tr>
+<tr><td><strong>GND</strong></td><td>„Ground“, Masse, der Minuspol im Stromkreis.</td></tr>
+<tr><td><strong>3,3 V / 5 V</strong></td><td>Spannungen. Die GPIO-Pins arbeiten mit 3,3 V und dürfen niemals 5 V bekommen.</td></tr>
+<tr><td><strong>LED</strong></td><td>Leuchtdiode: kleine Lampe, die nur in eine Richtung Strom durchlässt.</td></tr>
+<tr><td><strong>Widerstand</strong></td><td>Bauteil, das den Strom begrenzt. Jede LED braucht einen (z. B. 330 Ω).</td></tr>
+<tr><td><strong>Steckbrett (Breadboard)</strong></td><td>Platte mit Löchern, in die man Bauteile ohne Löten einsteckt.</td></tr>
+<tr><td><strong>Jumper-Kabel</strong></td><td>Kleine Steckkabel für Steckbretter.</td></tr>
+<tr><td><strong>Taster</strong></td><td>Schalter, der nur leitet, solange man ihn drückt.</td></tr>
+<tr><td><strong>Python</strong></td><td>Einsteigerfreundliche Programmiersprache, auf dem Pi vorinstalliert.</td></tr>
+<tr><td><strong>gpiozero</strong></td><td>Python-Bibliothek, mit der man die GPIO-Pins einfach steuert (<code>LED(17)</code>).</td></tr>
+<tr><td><strong>Thonny</strong></td><td>Einfacher Programmeditor für Python, auf dem Pi schon dabei.</td></tr>
+<tr><td><strong>Scratch</strong></td><td>Grafische Programmierumgebung, in der man Blöcke zusammensteckt.</td></tr>
+<tr><td><strong>Emulator</strong></td><td>Programm, das eine alte Spielkonsole nachbildet (z. B. RetroPie).</td></tr>
+<tr><td><strong>ROM</strong></td><td>Eine Datei mit einem Spiel für einen Emulator. Nur legale Spiele verwenden!</td></tr>
+<tr><td><strong>Kodi / LibreELEC</strong></td><td>Mediacenter-Software bzw. das schlanke Betriebssystem, das nur Kodi startet.</td></tr>
+<tr><td><strong>Pi-hole</strong></td><td>Netzwerk-Werbeblocker, der Anfragen an Werbeserver nicht beantwortet.</td></tr>
+<tr><td><strong>Update / Upgrade</strong></td><td>Aktualisieren der Programme und des Systems.</td></tr>
+<tr><td><strong>Reboot</strong></td><td>Neustart.</td></tr>
+</table>
+
+<div class="nav-unten"><a href="hilfe.html">← Hilfe</a><a href="datenschutz.html">Datenschutz →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

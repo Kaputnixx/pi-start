@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weg 2: Ohne Monitor (aus der Ferne einrichten) – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und sieben erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html" aria-current=page>Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Weg 2: Ohne Monitor (aus der Ferne einrichten)</h1>
+
+<p>Hier brauchst du <strong>keinen Monitor, keine Tastatur und keine Maus</strong> am Pi. Du verbindest dich mit deinem Laptop über das Heimnetz mit ihm. Das nennt man „headless“ (englisch: ohne Kopf). Es ist etwas technischer als Weg 1, aber mit dieser Anleitung machbar.</p>
+
+<div class="box info"><span class="titel">Das brauchst du</span>
+<ul>
+<li>Alles aus der Einkaufsliste unter „für alle“: Netzteil, microSD, Kartenleser</li>
+<li>Ein <strong>WLAN</strong> (mit Passwort) <em>oder</em> ein <strong>LAN-Kabel</strong> vom Pi zum Router</li>
+<li>Einen PC oder Laptop im selben WLAN oder Netz (Windows 10/11, Mac oder Linux)</li>
+</ul></div>
+
+<div class="box tipp"><span class="titel">Wenn möglich: LAN-Kabel</span>
+<p>Per Kabel ist der Pi viel schneller zu finden, und es gibt keine Tippfehler beim WLAN-Passwort. Beim ersten Mal ist das die sicherste Wahl.</p></div>
+
+<h2>Teil A: SD-Karte vorbereiten</h2>
+<p>Das läuft wie bei <a href="weg1.html">Weg 1, Teil A</a>. Die wichtigen Unterschiede:</p>
+<ul>
+<li>Betriebssystem: <strong>Raspberry Pi OS (64-bit)</strong> (mit Desktop, ist praktisch für später) oder, wenn du nur ein Textfenster brauchst, <strong>Raspberry Pi OS Lite (64-bit)</strong>. Für Einsteiger empfehlen wir die Variante mit Desktop.</li>
+<li>In den Einstellungen ist <strong>SSH aktivieren</strong> Pflicht! Wähle „Passwort zur Anmeldung verwenden“.</li>
+<li><strong>Hostname</strong>: z. B. <code>mein-pi</code> (merke ihn dir).</li>
+<li><strong>Benutzername und Passwort</strong>: aufschreiben.</li>
+<li><strong>WLAN-Daten</strong> eintragen (falls du kein Kabel nutzt) und Land <strong>DE</strong>.</li>
+</ul>
+
+<h2>Teil B: Pi starten</h2>
+<ol class="schritte">
+<li>Karte in den Pi stecken (Schlitz auf der Unterseite, Kontakte Richtung Platine).</li>
+<li>Falls Kabel: LAN-Kabel in Pi und Router stecken.</li>
+<li>Netzteil anschließen. Die rote LED leuchtet, die grüne flackert.</li>
+<li><strong>Jetzt warten: 2 bis 5 Minuten!</strong> Der erste Start dauert am längsten. Nicht ungeduldig ausstecken.</li>
+</ol>
+
+<h2>Teil C: Verbinden per SSH</h2>
+<p><strong>SSH</strong> ist ein sicherer „Fernzugriff per Textfenster“. Du tippst am Laptop Befehle, und sie werden auf dem Pi ausgeführt.</p>
+
+<ol class="schritte">
+<li><strong>Terminal öffnen.</strong>
+<ul>
+<li><strong>Windows 10/11:</strong> Windows-Taste drücken, „PowerShell“ eintippen, <kbd>Enter</kbd>.</li>
+<li><strong>Mac:</strong> Programme → Dienstprogramme → Terminal.</li>
+<li><strong>Linux:</strong> Terminal.</li>
+</ul></li>
+<li><strong>Verbinden.</strong> Tippe (Benutzername und Hostname durch deine Werte ersetzen):
+<pre><code>ssh benutzername@mein-pi.local</code></pre></li>
+<li><strong>Beim ersten Mal</strong> fragt der Computer „Are you sure you want to continue connecting?“. Tippe <code>yes</code> und <kbd>Enter</kbd>.</li>
+<li><strong>Passwort eingeben.</strong> Beim Tippen erscheinen <em>keine</em> Zeichen, auch keine Sternchen. Das ist normal. Passwort eintippen, <kbd>Enter</kbd>.</li>
+<li>Wenn vorn im Fenster so etwas wie <code>benutzername@mein-pi:~ $</code> steht, bist du <strong>auf dem Pi</strong>.</li>
+</ol>
+
+<div class="box warnung"><span class="titel">„Could not resolve hostname“: dann so weiter</span>
+<p>Wenn <code>mein-pi.local</code> nicht gefunden wird, hat der Pi noch nicht fertig gestartet (länger warten), oder dein PC findet ihn über den Namen nicht. Dann suche seine <strong>IP-Adresse</strong>:</p>
+<ol>
+<li>Öffne die Oberfläche deines Routers (bei der FritzBox im Browser <code>fritz.box</code>, dann Heimnetz → Netzwerk).</li>
+<li>Suche in der Geräteliste nach deinem Hostnamen (z. B. „mein-pi“ oder „raspberrypi“) und notiere die IP-Adresse (z. B. <code>192.168.178.45</code>).</li>
+<li>Verbinde dich damit: <code>ssh benutzername@192.168.178.45</code></li>
+</ol></div>
+
+<h2>Teil D: Aktualisieren</h2>
+<p>Wenn du auf dem Pi bist, tippe:</p>
+<pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre>
+<p>Das dauert 5 bis 20 Minuten. Danach:</p>
+<pre><code>sudo reboot</code></pre>
+<p>Das Fenster zeigt dann „Connection closed“. Warte 1 bis 2 Minuten und verbinde dich erneut wie oben.</p>
+
+<h2>Teil E (optional): Den Desktop auch ohne Monitor sehen</h2>
+<p>Wenn du die Variante mit Desktop gewählt hast, kannst du den Bildschirm des Pi auf deinem Laptop sehen. Es gibt zwei übliche Möglichkeiten:</p>
+
+<h3>Möglichkeit 1: Raspberry Pi Connect (über den Browser)</h3>
+<p>Raspberry Pi Connect ist der offizielle Dienst. Im Terminal auf dem Pi:</p>
+<pre><code>sudo apt install -y rpi-connect
+rpi-connect on
+rpi-connect signin</code></pre>
+<p>Es erscheint eine Internetadresse, die du am Laptop im Browser öffnest, um dich mit einem kostenlosen Raspberry-Pi-ID-Konto zu verbinden. Danach öffnest du <code>connect.raspberrypi.com</code> und klickst auf deinen Pi. <strong>Hinweis:</strong> Der Dienst läuft über die Server der Raspberry Pi Foundation, du brauchst dafür ein Konto. Bildschirm-Freigabe funktioniert nur, wenn der Pi mit Desktop eingerichtet ist und angemeldet ist.</p>
+
+<h3>Möglichkeit 2: VNC im Heimnetz</h3>
+<pre><code>sudo raspi-config</code></pre>
+<p>Dort <strong>Interface Options → VNC → Yes</strong> wählen. Auf deinem Laptop installierst du den kostenlosen „VNC Viewer“ von RealVNC und gibst die IP-Adresse des Pi ein. Das funktioniert nur im eigenen Heimnetz, nicht über das Internet.</p>
+
+<div class="box info"><p>Wenn dir das zu viel ist: Das Terminal reicht für die meisten Projekte. Für die Licht-Projekte brauchst du nur ein Textfenster.</p></div>
+
+<h2>Ausschalten</h2>
+<pre><code>sudo shutdown now</code></pre>
+<p>Warte, bis die grüne LED aufhört zu flackern und erst dann das Netzteil trennen. <strong>Niemals einfach den Stecker ziehen.</strong></p>
+
+<h2>Sicherheit im Heimnetz</h2>
+<ul>
+<li>Verwende ein <strong>eigenes, nicht triviales Passwort</strong> für den Pi.</li>
+<li>Öffne den Pi <strong>nie</strong> aus dem Internet (kein „Portfreigabe“ im Router für SSH).</li>
+<li>Halte ihn aktuell: ab und zu <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code>.</li>
+</ul>
+
+<h2>Wie geht es weiter?</h2>
+<p>Lerne die <a href="grundlagen.html">Grundlagen und Befehle</a> oder suche dir ein <a href="projekte.html">Projekt</a> aus. Bei Fehlern: <a href="hilfe.html">Wenn etwas nicht klappt</a>.</p>
+
+<div class="nav-unten"><a href="weg1.html">← Weg 1</a><a href="weg3.html">Weg 3 →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

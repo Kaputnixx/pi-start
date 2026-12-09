@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Raspberry Pi 4 – Das Starterbuch</title>
+<link rel="stylesheet" href="css/stil.css"></head>
+<body><main><section class="deckblatt kapitel">
+<svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="20" y="30" width="260" height="140" rx="14" fill="#1f7a3d" stroke="#14562a" stroke-width="3"/><rect x="70" y="38" width="160" height="16" fill="#222" rx="2"/><circle cx="76.0" cy="42" r="2" fill="#e8c34a"/><circle cx="76.0" cy="50" r="2" fill="#e8c34a"/><circle cx="83.8" cy="42" r="2" fill="#e8c34a"/><circle cx="83.8" cy="50" r="2" fill="#e8c34a"/><circle cx="91.6" cy="42" r="2" fill="#e8c34a"/><circle cx="91.6" cy="50" r="2" fill="#e8c34a"/><circle cx="99.4" cy="42" r="2" fill="#e8c34a"/><circle cx="99.4" cy="50" r="2" fill="#e8c34a"/><circle cx="107.2" cy="42" r="2" fill="#e8c34a"/><circle cx="107.2" cy="50" r="2" fill="#e8c34a"/><circle cx="115.0" cy="42" r="2" fill="#e8c34a"/><circle cx="115.0" cy="50" r="2" fill="#e8c34a"/><circle cx="122.8" cy="42" r="2" fill="#e8c34a"/><circle cx="122.8" cy="50" r="2" fill="#e8c34a"/><circle cx="130.6" cy="42" r="2" fill="#e8c34a"/><circle cx="130.6" cy="50" r="2" fill="#e8c34a"/><circle cx="138.4" cy="42" r="2" fill="#e8c34a"/><circle cx="138.4" cy="50" r="2" fill="#e8c34a"/><circle cx="146.2" cy="42" r="2" fill="#e8c34a"/><circle cx="146.2" cy="50" r="2" fill="#e8c34a"/><circle cx="154.0" cy="42" r="2" fill="#e8c34a"/><circle cx="154.0" cy="50" r="2" fill="#e8c34a"/><circle cx="161.8" cy="42" r="2" fill="#e8c34a"/><circle cx="161.8" cy="50" r="2" fill="#e8c34a"/><circle cx="169.6" cy="42" r="2" fill="#e8c34a"/><circle cx="169.6" cy="50" r="2" fill="#e8c34a"/><circle cx="177.39999999999998" cy="42" r="2" fill="#e8c34a"/><circle cx="177.39999999999998" cy="50" r="2" fill="#e8c34a"/><circle cx="185.2" cy="42" r="2" fill="#e8c34a"/><circle cx="185.2" cy="50" r="2" fill="#e8c34a"/><circle cx="193.0" cy="42" r="2" fill="#e8c34a"/><circle cx="193.0" cy="50" r="2" fill="#e8c34a"/><circle cx="200.8" cy="42" r="2" fill="#e8c34a"/><circle cx="200.8" cy="50" r="2" fill="#e8c34a"/><circle cx="208.6" cy="42" r="2" fill="#e8c34a"/><circle cx="208.6" cy="50" r="2" fill="#e8c34a"/><circle cx="216.4" cy="42" r="2" fill="#e8c34a"/><circle cx="216.4" cy="50" r="2" fill="#e8c34a"/><circle cx="224.2" cy="42" r="2" fill="#e8c34a"/><circle cx="224.2" cy="50" r="2" fill="#e8c34a"/><rect x="125" y="85" width="50" height="50" rx="3" fill="#c9ccd1" stroke="#888"/><rect x="214" y="70" width="66" height="30" fill="#b8bcc4" stroke="#111"/><rect x="208" y="108" width="72" height="26" fill="#3a6ee8" stroke="#111"/><rect x="208" y="140" width="72" height="26" fill="#2b2b2b" stroke="#111"/><circle cx="48" cy="150" r="7" fill="#d33"/><circle cx="68" cy="150" r="7" fill="#4c4"/></svg>
+<h1>Raspberry Pi 4<br>Das Starterbuch</h1>
+<p class="unter">Einrichten mit Monitor, ohne Monitor oder mit KI-Hilfe.<br>Dazu sieben erste Projekte mit Licht, Spielen und Heimnetz.</p>
+<p>Online mit Updates, Links und Hilfe: <strong>https://kaputnixx.github.io/pi-start/</strong></p>
+</section>
+<section class="inhalt kapitel"><h1>Inhalt</h1><ol><li><a href="#einkaufsliste">Einkaufsliste: was du zusätzlich brauchst</a></li><li><a href="#weg1">Weg 1: Mit Monitor, Tastatur und Maus</a></li><li><a href="#weg2">Weg 2: Ohne Monitor (aus der Ferne einrichten)</a></li><li><a href="#weg3">Weg 3: Mit KI als Lehrer</a></li><li><a href="#grundlagen">Grundlagen: Terminal, Befehle, Sicherheit</a></li><li><a href="#projekte">Erste Projekte: was du bauen kannst</a></li><li><a href="#p1-minipc">Projekt 1: Mini-PC für Surfen und Schreiben</a></li><li><a href="#p2-led">Projekt 2: LEDs blinken lassen (Ampel und Lauflicht)</a></li><li><a href="#p3-reaktion">Projekt 3: Reaktionsspiel mit Licht (für 2 Spieler)</a></li><li><a href="#p4-retro">Projekt 4: Retro-Spielekonsole</a></li><li><a href="#p5-pihole">Projekt 5: Werbeblocker fürs ganze WLAN (Pi-hole)</a></li><li><a href="#p6-kodi">Projekt 6: Mediacenter für den Fernseher (Kodi)</a></li><li><a href="#p7-scratch">Projekt 7: Tischtennis-Spiel selber programmieren (Scratch)</a></li><li><a href="#hilfe">Wenn etwas nicht klappt</a></li><li><a href="#glossar">Glossar: Wörter einfach erklärt</a></li></ol></section>
+<section class="kapitel" id="index"><h1>Willkommen: dein Raspberry Pi 4</h1>
+
+<p>Glückwunsch, du hast einen <strong>Raspberry Pi 4</strong> gewonnen oder geschenkt bekommen. Das ist ein kompletter Computer im Scheckkartenformat. Er kostet wenig, braucht kaum Strom und kann erstaunlich viel: im Internet surfen, Spiele aus alten Konsolen abspielen, Lichter blinken lassen, Filme abspielen, dein ganzes WLAN von Werbung befreien und vieles mehr.</p>
+
+<p>Auf dieser Seite findest du alles, was du für den Start brauchst. <strong>Du musst nichts vorher wissen.</strong> Jeder Schritt ist erklärt, und wenn etwas nicht klappt, gibt es ein Kapitel <a href="#hilfe">Wenn etwas nicht klappt</a>.</p>
+
+<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raspberry Pi 4 von oben mit allen Anschlüssen"><rect width="640" height="400" fill="#fff"/><rect x="90" y="90" width="425" height="240" rx="14" fill="#1f7a3d" stroke="#14562a" stroke-width="3"/><rect x="150" y="98" width="260" height="24" fill="#222" rx="2"/><circle cx="158.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="158.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="170.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="170.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="183.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="183.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="195.8" cy="104" r="2.6" fill="#e8c34a"/><circle cx="195.8" cy="116" r="2.6" fill="#e8c34a"/><circle cx="208.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="208.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="221.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="221.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="233.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="233.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="246.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="246.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="258.8" cy="104" r="2.6" fill="#e8c34a"/><circle cx="258.8" cy="116" r="2.6" fill="#e8c34a"/><circle cx="271.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="271.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="284.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="284.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="296.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="296.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="309.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="309.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="321.79999999999995" cy="104" r="2.6" fill="#e8c34a"/><circle cx="321.79999999999995" cy="116" r="2.6" fill="#e8c34a"/><circle cx="334.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="334.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="347.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="347.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="359.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="359.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="372.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="372.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="384.79999999999995" cy="104" r="2.6" fill="#e8c34a"/><circle cx="384.79999999999995" cy="116" r="2.6" fill="#e8c34a"/><circle cx="397.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="397.4" cy="116" r="2.6" fill="#e8c34a"/><text x="280" y="76" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">GPIO-Leiste (40 Pins) für eigene Bastelprojekte</text><path d="M280 80 L280 96" stroke="#222" stroke-width="2"/><rect x="230" y="170" width="70" height="70" rx="4" fill="#c9ccd1" stroke="#888"/><text x="265" y="210" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Chip</text><rect x="98" y="190" width="46" height="34" fill="none" stroke="#fff" stroke-dasharray="4 3" stroke-width="2"/><text x="121" y="250" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">microSD</text><text x="121" y="264" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(Unterseite)</text><rect x="140" y="316" width="36" height="22" rx="3" fill="#b8bcc4" stroke="#111"/><rect x="192" y="316" width="28" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><rect x="232" y="316" width="28" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><rect x="332" y="316" width="22" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><text x="158" y="366" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Strom</text><text x="158" y="380" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">USB-C 5 V / 3 A</text><path d="M158 340 L158 354" stroke="#222" stroke-width="2"/><text x="206" y="354" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">HDMI 0</text><text x="206" y="368" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">micro-HDMI</text><text x="206" y="382" font-size="11" text-anchor="middle" fill="#b3123f" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">(hier Monitor!)</text><path d="M206 340 L206 342" stroke="#222" stroke-width="2"/><text x="262" y="354" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">HDMI 1</text><text x="262" y="368" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">micro-HDMI</text><text x="343" y="366" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Audio</text><text x="343" y="380" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">3,5 mm</text><rect x="480" y="100" width="48" height="56" fill="#b8bcc4" stroke="#111" rx="3"/><rect x="472" y="172" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/><rect x="472" y="226" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/><rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/><rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/><text x="580" y="124" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Netzwerk</text><text x="580" y="138" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(LAN-Kabel)</text><text x="580" y="190" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 3</text><text x="580" y="204" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(blau)</text><text x="580" y="244" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 3</text><text x="580" y="258" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(blau)</text><text x="580" y="298" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 2</text><text x="580" y="312" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(schwarz)</text></svg>
+<p style="text-align:center;font-size:.85rem;color:#5c5c66">Dein Pi von oben. Du siehst gleich, wo was angeschlossen wird.</p>
+
+<h2>Was ist ein Raspberry Pi eigentlich?</h2>
+<p>Ein normaler PC hat ein Gehäuse mit Mainboard, Prozessor, Arbeitsspeicher und Festplatte. Beim Raspberry Pi ist all das auf <strong>einer einzigen kleinen Platine</strong>. Es gibt keine Festplatte, sondern eine <strong>microSD-Karte</strong> (wie in einer Handykamera). Auf ihr liegt das Betriebssystem, also das „Windows“ des Pi. Es heißt <strong>Raspberry Pi OS</strong> und ist kostenlos.</p>
+<p>Dein Modell ist ein <strong>Raspberry Pi 4 Modell B mit 4 GB Arbeitsspeicher</strong>. Das ist genug für Büroarbeit, Surfen, Retro-Spiele und Heimnetz-Dienste.</p>
+
+<div class="box warnung"><span class="titel">Wichtig: Im Paket ist nur die Platine</span>
+<p>Es gibt <strong>kein Netzteil, keine SD-Karte, kein Kabel</strong>. Was du kaufen musst und was es kostet, steht in der <a href="#einkaufsliste">Einkaufsliste</a>. Lies sie, <em>bevor</em> du losläufst und etwas Falsches kaufst. Besonders das HDMI-Kabel wird oft verwechselt.</p></div>
+
+<h2>Such dir deinen Weg aus</h2>
+<p>Es gibt drei Wege, den Pi zum Laufen zu bringen. Alle drei führen zum selben Ergebnis: ein funktionierender Pi, mit dem du die Projekte machen kannst.</p>
+
+<div class="karten">
+<div class="karte"><span class="stufe">Am einfachsten</span><h3>Weg 1: Mit Monitor</h3>
+<p>Du schließt Monitor, Tastatur und Maus an. Der Pi sieht aus und fühlt sich an wie ein normaler PC. Ideal, wenn du einen freien Bildschirm hast.</p>
+<a class="los" href="#weg1">Zu Weg 1 →</a></div>
+<div class="karte"><span class="stufe">Etwas Technik</span><h3>Weg 2: Ohne Monitor</h3>
+<p>Du richtest den Pi über dein WLAN von einem Laptop oder PC aus ein und steuerst ihn aus der Ferne. Spart Bildschirm, Kabel und Platz.</p>
+<a class="los" href="#weg2">Zu Weg 2 →</a></div>
+<div class="karte"><span class="stufe">Mit Hilfe</span><h3>Weg 3: Mit KI als Lehrer</h3>
+<p>Eine KI wie Claude, ChatGPT oder Gemini führt dich Schritt für Schritt durch alles und hilft bei Fehlern. Du kombinierst sie mit Weg 1 oder 2.</p>
+<a class="los" href="#weg3">Zu Weg 3 →</a></div>
+</div>
+
+<div class="box tipp"><span class="titel">Unsere Empfehlung</span>
+<p><strong>Anfänger starten mit Weg 1.</strong> Wenn irgendwo ein Bildschirm frei ist, dann ist das der sicherste Weg. Alles, was du brauchst, siehst du direkt. Weg 3 kannst du jederzeit dazunehmen.</p></div>
+
+<h2>Danach: erste Projekte</h2>
+<p>Sobald dein Pi läuft, hast du <a href="#projekte">sieben Projekte</a> zur Auswahl, vom Mini-PC über blinkende Lichter bis zur Retro-Konsole.</p>
+
+<h2>Der ganze Ablauf auf einen Blick</h2>
+<ol class="schritte">
+<li><strong>Einkaufsliste</strong> lesen und fehlende Teile besorgen.</li>
+<li><strong>Weg wählen</strong> (1, 2 oder 3) und die Schritte nacheinander abarbeiten.</li>
+<li>Pi <strong>starten</strong>, Updates installieren, kurz freuen.</li>
+<li><strong>Ein Projekt</strong> auswählen und loslegen.</li>
+</ol>
+
+<p>Zeit, die du einplanen solltest: <strong>etwa 1 bis 1,5 Stunden</strong> für das erste Einrichten, auch wenn du noch nie etwas Ähnliches gemacht hast.</p>
+</section>
+<section class="kapitel" id="einkaufsliste"><h1>Einkaufsliste: was du zusätzlich brauchst</h1>
+
+<p>Dein Raspberry Pi 4 kommt <strong>ohne alles</strong>: nur die Platine. Ohne die folgenden Teile passiert nichts, wenn du ihn anschaltest. Die Preise sind ungefähre Richtwerte (Stand Ende 2026) und schwanken je nach Händler.</p>
+
+<h2>Für alle Wege: das braucht jeder</h2>
+<table>
+<tr><th>Was</th><th>Worauf du achten musst</th><th>Preis ca.</th></tr>
+<tr><td><strong>Netzteil</strong></td><td>Muss <strong>USB-C</strong> haben und <strong>5 V mit mindestens 3 A</strong> (15 Watt) liefern. Das offizielle Raspberry-Pi-Netzteil ist am sichersten. Ein altes Handyladegerät reicht oft <em>nicht</em>: Der Pi startet dann sehr langsam oder stürzt ab.</td><td>10–15 €</td></tr>
+<tr><td><strong>microSD-Karte</strong></td><td>Mindestens 16 GB, besser <strong>32 GB</strong>. Eine Marke wie SanDisk, Samsung oder Kingston, am besten mit „A1“ oder „A2“. Billige No-Name-Karten gehen schneller kaputt.</td><td>8–12 €</td></tr>
+<tr><td><strong>SD-Kartenleser</strong></td><td>Damit schreibst du das Betriebssystem auf die Karte. Dein PC oder Laptop hat vielleicht schon einen SD-Schlitz: Dann brauchst du nur einen Adapter (oft in der Kartenverpackung dabei). Sonst gibt es USB-Leser.</td><td>0–8 €</td></tr>
+<tr><td><strong>Ein PC, Laptop oder Mac</strong></td><td>Auf ihm bereitest du die SD-Karte vor. Das geht nur dort, nicht auf dem Pi selbst. Mit einem Handy geht es nicht.</td><td>(hast du)</td></tr>
+</table>
+
+<h2>Zusätzlich für Weg 1 (mit Monitor)</h2>
+<table>
+<tr><th>Was</th><th>Worauf du achten musst</th><th>Preis ca.</th></tr>
+<tr><td><strong>Monitor oder Fernseher</strong></td><td>Mit HDMI-Eingang. Fast jeder Fernseher und jeder neuere Monitor hat einen. Ein alter Monitor mit nur VGA oder DVI braucht einen Adapter (nicht empfohlen).</td><td>(hast du?)</td></tr>
+<tr><td><strong>Micro-HDMI-auf-HDMI-Kabel</strong></td><td><strong>Das ist der häufigste Kaufirrtum!</strong> Der Pi 4 hat <em>kleine</em> HDMI-Buchsen („micro-HDMI“), keine normalen. Du brauchst ein Kabel mit <em>kleinem Stecker auf einer Seite</em> und normalem HDMI-Stecker auf der anderen. Suche nach „micro HDMI auf HDMI Kabel“. Alternativ ein normales HDMI-Kabel plus einen kleinen Adapter „micro-HDMI auf HDMI“.</td><td>6–10 €</td></tr>
+<tr><td><strong>USB-Tastatur</strong></td><td>Jede normale Tastatur mit USB-Kabel. Funk-Tastaturen mit USB-Empfänger gehen auch.</td><td>(hast du?)</td></tr>
+<tr><td><strong>USB-Maus</strong></td><td>Jede Maus mit USB-Kabel oder -Empfänger.</td><td>(hast du?)</td></tr>
+</table>
+<div class="box tipp"><span class="titel">Spar-Tipp</span><p>Frag in der Familie oder bei Freunden: Tastatur, Maus, ein altes HDMI-Kabel und ein ausrangierter Monitor liegen oft in Kellern und Schubladen.</p></div>
+
+<h2>Zusätzlich für Weg 2 und Weg 3 (ohne Monitor)</h2>
+<ul class="check">
+<li><strong>WLAN</strong> mit Passwort zur Hand oder ein <strong>LAN-Kabel</strong> zum Router (am zuverlässigsten bei Problemen).</li>
+<li>Ein <strong>PC oder Laptop</strong> im selben WLAN (Windows, Mac oder Linux).</li>
+<li>Für Weg 3 zusätzlich: ein Konto bei einem KI-Dienst (Handy oder PC). Manche Dienste sind erst ab einem bestimmten Alter erlaubt oder nur mit Erlaubnis der Eltern. Frag nach.</li>
+</ul>
+
+<h2>Empfehlenswert, aber nicht Pflicht</h2>
+<table>
+<tr><th>Was</th><th>Wozu</th><th>Preis ca.</th></tr>
+<tr><td><strong>Gehäuse</strong></td><td>Schützt die Platine vor Staub, Berührung und Kurzschluss. Wenn du ein Gehäuse mit Lüfter oder Kühlkörper nimmst, wird der Pi bei längerer Arbeit weniger heiß. Achte auf „Raspberry Pi 4 Gehäuse“. Modelle für den Pi 3 oder Pi 5 passen nicht.</td><td>8–15 €</td></tr>
+<tr><td><strong>USB-Gamepad</strong></td><td>Für das Retro-Projekt. Jedes USB-Gamepad (z. B. ähnlich einem SNES-Controller) geht.</td><td>10–20 €</td></tr>
+<tr><td><strong>LED-Starterset für Raspberry Pi / Arduino</strong></td><td>Für die Licht-Projekte: ein Steckbrett, Jumper-Kabel (Stecker–Buchse), mindestens 3–5 LEDs (rot/gelb/grün), mindestens 5 Widerstände mit 330 Ω (oder 220 Ω, bis 1 kΩ geht auch) und zwei Taster. Suche nach „Elektronik Starterset LED Widerstände Taster Steckbrett“. Es müssen <strong>Jumper-Kabel Stecker–Buchse</strong> dabei sein.</td><td>8–15 €</td></tr>
+<tr><td><strong>Ethernet-(LAN-)Kabel</strong></td><td>Wenn du den Pi lieber per Kabel statt WLAN anschließt (stabiler).</td><td>3–6 €</td></tr>
+<tr><td><strong>USB-Stick</strong></td><td>Für das Mediacenter, um Filme oder Fotos zu übertragen.</td><td>(hast du?)</td></tr>
+</table>
+
+<h2>Beispiel: kompletter Mindest-Einkauf</h2>
+<table>
+<tr><th>Variante</th><th>Zusätzlich zum Pi</th><th>Summe ca.</th></tr>
+<tr><td><strong>Weg 1 mit allem neu</strong></td><td>Netzteil, microSD 32 GB, micro-HDMI-Kabel, Tastatur, Maus (Monitor hast du)</td><td>40–50 €</td></tr>
+<tr><td><strong>Weg 1 mit Tastatur, Maus, Monitor vorhanden</strong></td><td>Netzteil, microSD 32 GB, micro-HDMI-Kabel</td><td>25–35 €</td></tr>
+<tr><td><strong>Weg 2 oder 3</strong></td><td>Netzteil, microSD 32 GB, evtl. LAN-Kabel</td><td>18–30 €</td></tr>
+<tr><td><strong>Licht-Projekte (zusätzlich)</strong></td><td>LED-Starterset</td><td>+ 8–15 €</td></tr>
+</table>
+
+<div class="box warnung"><span class="titel">Bitte nicht kaufen</span>
+<ul>
+<li>Netzteile mit <strong>Micro-USB</strong> (der Pi 4 hat USB-C; Micro-USB passt nicht).</li>
+<li>Kabel mit <strong>Mini-HDMI</strong> (zu groß). Du brauchst <strong>Micro-HDMI</strong>.</li>
+<li>Gehäuse oder Zubehör für andere Pi-Modelle (Pi 3, Pi 5, Zero).</li>
+<li>SD-Karten unter 16 GB oder <strong>ohne Markennamen</strong>.</li>
+</ul></div>
+
+<h2>Wenn du alles hast</h2>
+<p>Dann geht es weiter mit <a href="#weg1">Weg 1 (mit Monitor)</a>, <a href="#weg2">Weg 2 (ohne Monitor)</a> oder <a href="#weg3">Weg 3 (mit KI-Hilfe)</a>.</p>
+</section>
+<section class="kapitel" id="weg1"><h1>Weg 1: Mit Monitor, Tastatur und Maus</h1>
+
+<p>Das ist der einfachste Weg. Am Ende steht dein Pi wie ein kleiner PC auf dem Tisch. Du brauchst alles aus der <a href="#einkaufsliste">Einkaufsliste</a> unter „für alle“ und „für Weg 1“.</p>
+
+<div class="box info"><span class="titel">Das Prinzip in 3 Sätzen</span>
+<p>Der Pi hat keine Festplatte. Zuerst schreibst du an deinem normalen PC das Betriebssystem auf die microSD-Karte. Dann steckst du die Karte in den Pi, schließt Monitor, Tastatur und Maus an und gibst ihm Strom. Der Rest geht von allein.</p></div>
+
+<h2>Teil A: SD-Karte am PC vorbereiten</h2>
+<p>Dieser Teil passiert an deinem <strong>normalen PC oder Laptop</strong> (Windows, Mac oder Linux), noch nicht am Pi. Dauer: etwa 15 bis 25 Minuten (vor allem Warten).</p>
+
+<ol class="schritte">
+<li><strong>Raspberry Pi Imager herunterladen.</strong> Öffne im Browser <code>raspberrypi.com/software</code> und lade den „Raspberry Pi Imager“ für dein System herunter. Installiere ihn wie jedes andere Programm.
+<div class="box warnung"><p>Lade das Programm nur von der offiziellen Seite <code>raspberrypi.com</code>. Von anderen Seiten gibt es gefälschte Versionen.</p></div></li>
+<li><strong>microSD-Karte in den PC stecken.</strong> Mit Adapter oder Kartenleser. <strong>Alle Daten auf der Karte werden gelöscht.</strong> Wenn die Karte schon etwas Wichtiges enthält, sichere es vorher.</li>
+<li><strong>Imager starten.</strong> Das Programm führt dich durch mehrere Schritte:
+<ul>
+<li><strong>Raspberry-Pi-Gerät:</strong> „Raspberry Pi 4“ wählen.</li>
+<li><strong>Betriebssystem:</strong> „Raspberry Pi OS (64-bit)“ wählen. Es ist die Empfehlung mit Desktop und allen wichtigen Programmen. (Die Version mit „Lite“ im Namen hat keine Oberfläche, die brauchst du für Weg 1 nicht.)</li>
+<li><strong>Speicher:</strong> deine microSD-Karte auswählen. <strong>Achtung:</strong> Wähle nicht versehentlich ein anderes Laufwerk! Prüfe die Größe (z. B. 32 GB).</li>
+</ul></li>
+<li><strong>Einstellungen anpassen.</strong> Der Imager fragt, ob du Einstellungen („Anpassung“, „Customisation“) vornehmen möchtest. Sag <strong>ja</strong>, das spart später viel Arbeit. Trage ein:
+<ul>
+<li><strong>Hostname:</strong> der Name deines Pi im Netzwerk, z. B. <code>mein-pi</code> (nur Kleinbuchstaben, Zahlen, Bindestrich, keine Leerzeichen).</li>
+<li><strong>Benutzername und Passwort:</strong> Du denkst dir beides aus. Schreibe sie auf und bewahre den Zettel auf. Das Passwort sollte nicht nur „1234“ sein, vor allem wenn der Pi später im Internet erreichbar sein soll.</li>
+<li><strong>WLAN:</strong> Name (SSID) und Passwort deines WLAN. Prüfe die Schreibweise genau (Groß-/Kleinschreibung). Das Land stellst du auf <strong>DE</strong>.</li>
+<li><strong>Region/Sprache:</strong> Zeitzone <code>Europe/Berlin</code>, Tastaturlayout <code>de</code>.</li>
+<li><strong>SSH:</strong> kannst du jetzt schon aktivieren (Passwort-Anmeldung). Es schadet nicht und öffnet später Weg 2.</li>
+</ul></li>
+<li><strong>Schreiben.</strong> Bestätige „Schreiben“ und die Sicherheitsfrage („alle Daten werden gelöscht“). Der Imager schreibt und prüft die Karte (5 bis 15 Minuten). Warte, bis „Fertig“ erscheint.</li>
+<li><strong>Karte sicher entfernen.</strong> Der Imager wirft die Karte meist selbst aus. Wenn nicht: im Explorer rechts klicken auf „Auswerfen“. Erst dann herausziehen.</li>
+</ol>
+
+<h2>Teil B: Alles zusammenstecken</h2>
+<p>Wichtig: <strong>Das Netzteil kommt zuletzt.</strong> Der Pi hat keinen Ein-/Aus-Schalter. Sobald Strom anliegt, startet er.</p>
+
+<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raspberry Pi 4 von oben mit allen Anschlüssen"><rect width="640" height="400" fill="#fff"/><rect x="90" y="90" width="425" height="240" rx="14" fill="#1f7a3d" stroke="#14562a" stroke-width="3"/><rect x="150" y="98" width="260" height="24" fill="#222" rx="2"/><circle cx="158.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="158.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="170.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="170.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="183.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="183.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="195.8" cy="104" r="2.6" fill="#e8c34a"/><circle cx="195.8" cy="116" r="2.6" fill="#e8c34a"/><circle cx="208.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="208.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="221.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="221.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="233.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="233.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="246.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="246.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="258.8" cy="104" r="2.6" fill="#e8c34a"/><circle cx="258.8" cy="116" r="2.6" fill="#e8c34a"/><circle cx="271.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="271.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="284.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="284.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="296.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="296.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="309.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="309.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="321.79999999999995" cy="104" r="2.6" fill="#e8c34a"/><circle cx="321.79999999999995" cy="116" r="2.6" fill="#e8c34a"/><circle cx="334.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="334.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="347.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="347.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="359.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="359.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="372.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="372.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="384.79999999999995" cy="104" r="2.6" fill="#e8c34a"/><circle cx="384.79999999999995" cy="116" r="2.6" fill="#e8c34a"/><circle cx="397.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="397.4" cy="116" r="2.6" fill="#e8c34a"/><text x="280" y="76" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">GPIO-Leiste (40 Pins) für eigene Bastelprojekte</text><path d="M280 80 L280 96" stroke="#222" stroke-width="2"/><rect x="230" y="170" width="70" height="70" rx="4" fill="#c9ccd1" stroke="#888"/><text x="265" y="210" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Chip</text><rect x="98" y="190" width="46" height="34" fill="none" stroke="#fff" stroke-dasharray="4 3" stroke-width="2"/><text x="121" y="250" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">microSD</text><text x="121" y="264" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(Unterseite)</text><rect x="140" y="316" width="36" height="22" rx="3" fill="#b8bcc4" stroke="#111"/><rect x="192" y="316" width="28" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><rect x="232" y="316" width="28" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><rect x="332" y="316" width="22" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><text x="158" y="366" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Strom</text><text x="158" y="380" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">USB-C 5 V / 3 A</text><path d="M158 340 L158 354" stroke="#222" stroke-width="2"/><text x="206" y="354" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">HDMI 0</text><text x="206" y="368" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">micro-HDMI</text><text x="206" y="382" font-size="11" text-anchor="middle" fill="#b3123f" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">(hier Monitor!)</text><path d="M206 340 L206 342" stroke="#222" stroke-width="2"/><text x="262" y="354" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">HDMI 1</text><text x="262" y="368" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">micro-HDMI</text><text x="343" y="366" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Audio</text><text x="343" y="380" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">3,5 mm</text><rect x="480" y="100" width="48" height="56" fill="#b8bcc4" stroke="#111" rx="3"/><rect x="472" y="172" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/><rect x="472" y="226" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/><rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/><rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/><text x="580" y="124" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Netzwerk</text><text x="580" y="138" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(LAN-Kabel)</text><text x="580" y="190" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 3</text><text x="580" y="204" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(blau)</text><text x="580" y="244" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 3</text><text x="580" y="258" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(blau)</text><text x="580" y="298" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 2</text><text x="580" y="312" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(schwarz)</text></svg>
+
+<ol class="schritte">
+<li><strong>Pi auf eine freie, trockene, nicht-metallische Unterlage legen</strong> (Tisch, Holzbrett, Pappe). Kein Teppich, keine Metallplatte. Wenn du ein Gehäuse hast, baue den Pi jetzt ein (Anleitung liegt dem Gehäuse bei).</li>
+<li><strong>microSD-Karte einstecken.</strong> Der Schlitz ist auf der <strong>Unterseite</strong> der Platine an der kurzen Kante, gegenüber den USB-Anschlüssen. Die Karte kommt mit den goldenen Kontakten <strong>Richtung Platine</strong> hinein (das Etikett zeigt nach unten). Sanft einschieben, bis es klickt oder die Karte fast ganz drin ist. Nie mit Gewalt.</li>
+<li><strong>Maus und Tastatur</strong> in die USB-Buchsen stecken. Die blauen (USB 3) sind schneller, für Maus und Tastatur reichen auch die schwarzen.</li>
+<li><strong>Monitor anschließen.</strong> Das Micro-HDMI-Kabel in die Buchse <strong>„HDMI 0“</strong> stecken. Das ist die, die dem USB-C-Stromanschluss am nächsten liegt. Das andere Ende an den Monitor oder Fernseher. Dann den Monitor einschalten und die passende HDMI-Quelle wählen (am Fernseher mit der Taste „Input“ oder „Quelle“).
+<div class="box tipp"><p>Der Stecker sitzt oft strammer als gedacht. Achte auf die richtige Drehung: Er passt nur in einer Richtung (die Abschrägung beachten).</p></div></li>
+<li><strong>LAN-Kabel</strong> (falls du eins hast) in den Netzwerkanschluss und in den Router. Ohne Kabel nutzt der Pi das WLAN, das du im Imager eingetragen hast.</li>
+<li><strong>Zuletzt das Netzteil</strong> in den USB-C-Anschluss stecken und in die Steckdose. Der Pi startet jetzt.</li>
+</ol>
+
+<h2>Teil C: Der erste Start</h2>
+<ol class="schritte">
+<li>Auf dem Pi leuchtet eine <strong>rote LED</strong> dauerhaft (Strom) und eine <strong>grüne LED</strong> flackert (liest die SD-Karte).</li>
+<li>Auf dem Monitor siehst du erst kurz einen <strong>Regenbogen-Bildschirm</strong> (das ist normal), dann Text und den Desktop.</li>
+<li>Beim <strong>ersten Start</strong> kann es 1 bis 3 Minuten dauern, weil der Pi sich selbst einrichtet. Er startet eventuell einmal von selbst neu. Das ist normal, nicht eingreifen.</li>
+<li>Wenn du im Imager alles eingetragen hast, kommst du direkt zum <strong>Desktop</strong>. Wenn nicht, erscheint ein <strong>Willkommens-Assistent</strong>: Land, Sprache, Zeitzone, Benutzer, WLAN auswählen und die vorgeschlagenen <strong>Updates installieren lassen</strong> (dauert einige Minuten).</li>
+</ol>
+
+<div class="box tipp"><span class="titel">Geschafft!</span>
+<p>Wenn du den Desktop mit einer Leiste oben, einem Himbeer-Symbol links (das ist das Startmenü) und einem Papierkorb siehst, läuft dein Pi.</p></div>
+
+<h2>Teil D: Die ersten fünf Minuten</h2>
+<ul class="check">
+<li><strong>Internet testen:</strong> Klicke oben auf das Globus-Symbol (Browser „Chromium“) und öffne eine Seite.</li>
+<li><strong>WLAN prüfen:</strong> Oben rechts das WLAN-Symbol. Wenn dort ein Kreuz ist, wähle dein WLAN aus und gib das Passwort ein.</li>
+<li><strong>Updates installieren:</strong> Öffne das schwarze Fenster oben („Terminal“) und tippe die zwei Zeilen unten, jeweils mit <kbd>Enter</kbd>:
+<pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre>
+Das lädt Verbesserungen und Sicherheitsupdates. Es kann 5 bis 20 Minuten dauern. Beim Eintippen des Passworts erscheinen <em>keine Zeichen</em>: Das ist normal. Einfach eintippen und <kbd>Enter</kbd> drücken.</li>
+<li><strong>Neustarten:</strong> <code>sudo reboot</code></li>
+<li><strong>Einmal richtig ausschalten üben:</strong> Himbeer-Menü → Abmelden/Herunterfahren → „Herunterfahren“. Oder im Terminal <code>sudo shutdown now</code>. Warte, bis die grüne LED aufhört zu flackern, und erst dann den Strom trennen.</li>
+</ul>
+
+<div class="box stopp"><span class="titel">Nie einfach den Stecker ziehen</span>
+<p>Wenn du den Strom wegnimmst, während der Pi noch schreibt, kann die SD-Karte beschädigt werden. Dann startet der Pi nicht mehr. Immer erst herunterfahren.</p></div>
+
+<h2>Wie geht es weiter?</h2>
+<p>Lerne die wichtigsten <a href="#grundlagen">Grundlagen und Befehle</a> kennen oder suche dir direkt ein <a href="#projekte">Projekt</a> aus. Wenn etwas nicht klappt, hilft <a href="#hilfe">Wenn etwas nicht klappt</a> weiter.</p>
+</section>
+<section class="kapitel" id="weg2"><h1>Weg 2: Ohne Monitor (aus der Ferne einrichten)</h1>
+
+<p>Hier brauchst du <strong>keinen Monitor, keine Tastatur und keine Maus</strong> am Pi. Du verbindest dich mit deinem Laptop über das Heimnetz mit ihm. Das nennt man „headless“ (englisch: ohne Kopf). Es ist etwas technischer als Weg 1, aber mit dieser Anleitung machbar.</p>
+
+<div class="box info"><span class="titel">Das brauchst du</span>
+<ul>
+<li>Alles aus der Einkaufsliste unter „für alle“: Netzteil, microSD, Kartenleser</li>
+<li>Ein <strong>WLAN</strong> (mit Passwort) <em>oder</em> ein <strong>LAN-Kabel</strong> vom Pi zum Router</li>
+<li>Einen PC oder Laptop im selben WLAN oder Netz (Windows 10/11, Mac oder Linux)</li>
+</ul></div>
+
+<div class="box tipp"><span class="titel">Wenn möglich: LAN-Kabel</span>
+<p>Per Kabel ist der Pi viel schneller zu finden, und es gibt keine Tippfehler beim WLAN-Passwort. Beim ersten Mal ist das die sicherste Wahl.</p></div>
+
+<h2>Teil A: SD-Karte vorbereiten</h2>
+<p>Das läuft wie bei <a href="#weg1">Weg 1, Teil A</a>. Die wichtigen Unterschiede:</p>
+<ul>
+<li>Betriebssystem: <strong>Raspberry Pi OS (64-bit)</strong> (mit Desktop, ist praktisch für später) oder, wenn du nur ein Textfenster brauchst, <strong>Raspberry Pi OS Lite (64-bit)</strong>. Für Einsteiger empfehlen wir die Variante mit Desktop.</li>
+<li>In den Einstellungen ist <strong>SSH aktivieren</strong> Pflicht! Wähle „Passwort zur Anmeldung verwenden“.</li>
+<li><strong>Hostname</strong>: z. B. <code>mein-pi</code> (merke ihn dir).</li>
+<li><strong>Benutzername und Passwort</strong>: aufschreiben.</li>
+<li><strong>WLAN-Daten</strong> eintragen (falls du kein Kabel nutzt) und Land <strong>DE</strong>.</li>
+</ul>
+
+<h2>Teil B: Pi starten</h2>
+<ol class="schritte">
+<li>Karte in den Pi stecken (Schlitz auf der Unterseite, Kontakte Richtung Platine).</li>
+<li>Falls Kabel: LAN-Kabel in Pi und Router stecken.</li>
+<li>Netzteil anschließen. Die rote LED leuchtet, die grüne flackert.</li>
+<li><strong>Jetzt warten: 2 bis 5 Minuten!</strong> Der erste Start dauert am längsten. Nicht ungeduldig ausstecken.</li>
+</ol>
+
+<h2>Teil C: Verbinden per SSH</h2>
+<p><strong>SSH</strong> ist ein sicherer „Fernzugriff per Textfenster“. Du tippst am Laptop Befehle, und sie werden auf dem Pi ausgeführt.</p>
+
+<ol class="schritte">
+<li><strong>Terminal öffnen.</strong>
+<ul>
+<li><strong>Windows 10/11:</strong> Windows-Taste drücken, „PowerShell“ eintippen, <kbd>Enter</kbd>.</li>
+<li><strong>Mac:</strong> Programme → Dienstprogramme → Terminal.</li>
+<li><strong>Linux:</strong> Terminal.</li>
+</ul></li>
+<li><strong>Verbinden.</strong> Tippe (Benutzername und Hostname durch deine Werte ersetzen):
+<pre><code>ssh benutzername@mein-pi.local</code></pre></li>
+<li><strong>Beim ersten Mal</strong> fragt der Computer „Are you sure you want to continue connecting?“. Tippe <code>yes</code> und <kbd>Enter</kbd>.</li>
+<li><strong>Passwort eingeben.</strong> Beim Tippen erscheinen <em>keine</em> Zeichen, auch keine Sternchen. Das ist normal. Passwort eintippen, <kbd>Enter</kbd>.</li>
+<li>Wenn vorn im Fenster so etwas wie <code>benutzername@mein-pi:~ $</code> steht, bist du <strong>auf dem Pi</strong>.</li>
+</ol>
+
+<div class="box warnung"><span class="titel">„Could not resolve hostname“: dann so weiter</span>
+<p>Wenn <code>mein-pi.local</code> nicht gefunden wird, hat der Pi noch nicht fertig gestartet (länger warten), oder dein PC findet ihn über den Namen nicht. Dann suche seine <strong>IP-Adresse</strong>:</p>
+<ol>
+<li>Öffne die Oberfläche deines Routers (bei der FritzBox im Browser <code>fritz.box</code>, dann Heimnetz → Netzwerk).</li>
+<li>Suche in der Geräteliste nach deinem Hostnamen (z. B. „mein-pi“ oder „raspberrypi“) und notiere die IP-Adresse (z. B. <code>192.168.178.45</code>).</li>
+<li>Verbinde dich damit: <code>ssh benutzername@192.168.178.45</code></li>
+</ol></div>
+
+<h2>Teil D: Aktualisieren</h2>
+<p>Wenn du auf dem Pi bist, tippe:</p>
+<pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre>
+<p>Das dauert 5 bis 20 Minuten. Danach:</p>
+<pre><code>sudo reboot</code></pre>
+<p>Das Fenster zeigt dann „Connection closed“. Warte 1 bis 2 Minuten und verbinde dich erneut wie oben.</p>
+
+<h2>Teil E (optional): Den Desktop auch ohne Monitor sehen</h2>
+<p>Wenn du die Variante mit Desktop gewählt hast, kannst du den Bildschirm des Pi auf deinem Laptop sehen. Es gibt zwei übliche Möglichkeiten:</p>
+
+<h3>Möglichkeit 1: Raspberry Pi Connect (über den Browser)</h3>
+<p>Raspberry Pi Connect ist der offizielle Dienst. Im Terminal auf dem Pi:</p>
+<pre><code>sudo apt install -y rpi-connect
+rpi-connect on
+rpi-connect signin</code></pre>
+<p>Es erscheint eine Internetadresse, die du am Laptop im Browser öffnest, um dich mit einem kostenlosen Raspberry-Pi-ID-Konto zu verbinden. Danach öffnest du <code>connect.raspberrypi.com</code> und klickst auf deinen Pi. <strong>Hinweis:</strong> Der Dienst läuft über die Server der Raspberry Pi Foundation, du brauchst dafür ein Konto. Bildschirm-Freigabe funktioniert nur, wenn der Pi mit Desktop eingerichtet ist und angemeldet ist.</p>
+
+<h3>Möglichkeit 2: VNC im Heimnetz</h3>
+<pre><code>sudo raspi-config</code></pre>
+<p>Dort <strong>Interface Options → VNC → Yes</strong> wählen. Auf deinem Laptop installierst du den kostenlosen „VNC Viewer“ von RealVNC und gibst die IP-Adresse des Pi ein. Das funktioniert nur im eigenen Heimnetz, nicht über das Internet.</p>
+
+<div class="box info"><p>Wenn dir das zu viel ist: Das Terminal reicht für die meisten Projekte. Für die Licht-Projekte brauchst du nur ein Textfenster.</p></div>
+
+<h2>Ausschalten</h2>
+<pre><code>sudo shutdown now</code></pre>
+<p>Warte, bis die grüne LED aufhört zu flackern und erst dann das Netzteil trennen. <strong>Niemals einfach den Stecker ziehen.</strong></p>
+
+<h2>Sicherheit im Heimnetz</h2>
+<ul>
+<li>Verwende ein <strong>eigenes, nicht triviales Passwort</strong> für den Pi.</li>
+<li>Öffne den Pi <strong>nie</strong> aus dem Internet (kein „Portfreigabe“ im Router für SSH).</li>
+<li>Halte ihn aktuell: ab und zu <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code>.</li>
+</ul>
+
+<h2>Wie geht es weiter?</h2>
+<p>Lerne die <a href="#grundlagen">Grundlagen und Befehle</a> oder suche dir ein <a href="#projekte">Projekt</a> aus. Bei Fehlern: <a href="#hilfe">Wenn etwas nicht klappt</a>.</p>
+</section>
+<section class="kapitel" id="weg3"><h1>Weg 3: Mit KI als Lehrer</h1>
+
+<p>Bei Weg 3 setzt du die Einrichtung nach <a href="#weg1">Weg 1</a> oder <a href="#weg2">Weg 2</a> um, hast aber einen <strong>KI-Assistenten als geduldigen Lehrer</strong> dabei: zum Beispiel Claude, ChatGPT oder Gemini. Du kannst jede Frage stellen, auch die „dummen“, und bekommst Antworten, die zu genau deiner Lage passen.</p>
+
+<div class="box info"><span class="titel">Was die KI gut kann – und was nicht</span>
+<p><strong>Gut:</strong> Begriffe erklären, Schritte aufteilen, Fehlermeldungen übersetzen, Programme für Projekte schreiben, Ideen vorschlagen, Wartezeiten mit Fragen überbrücken.</p>
+<p><strong>Schlecht:</strong> Sie sieht deinen Pi nicht. Sie kann sich irren, Befehle erfinden und Versionen verwechseln. Darum gilt: <strong>Die KI ist ein Lehrer, kein Orakel.</strong> Wenn eine Antwort komisch klingt, frag nach oder prüfe sie auf <code>raspberrypi.com/documentation</code>.</p></div>
+
+<h2>Starten: der Einstiegs-Prompt</h2>
+<p>Öffne die KI auf dem Handy oder am PC (<em>nicht</em> auf dem Pi, da ist sie in der Anfangsphase unpraktisch) und kopiere diesen Text hinein. Er sagt der KI, wer du bist und wie sie antworten soll:</p>
+
+<pre><code>Du bist mein geduldiger Lehrer. Ich bin Anfänger (Alter: ___)
+und habe einen Raspberry Pi 4 Modell B mit 4 GB.
+
+Ich nutze Raspberry Pi OS (64-bit). Bei mir ist vorhanden:
+- Netzteil, microSD-Karte, Kartenleser
+- (Monitor / Tastatur / Maus: ja oder nein)
+- Mein Computer ist ein ___ (Windows / Mac / Linux).
+
+Bitte führe mich Schritt für Schritt durch die Einrichtung.
+Regeln für dich:
+1. Immer nur EINEN Schritt pro Antwort, dann warte, bis ich
+   „weiter" schreibe.
+2. Erkläre Fachwörter kurz, wenn du sie zum ersten Mal benutzt.
+3. Wenn ein Befehl etwas löscht oder Daten verändert, warne mich
+   vorher deutlich.
+4. Wenn du dir bei etwas nicht sicher bist, sag es und gib an,
+   wo ich nachlesen kann.
+5. Antworte auf Deutsch und freundlich.</code></pre>
+
+<div class="box tipp"><span class="titel">Warum „ein Schritt pro Antwort“?</span>
+<p>Sonst bekommst du eine lange Liste auf einmal und verlierst den Überblick. In kleinen Schritten merkst du sofort, wo etwas hakt.</p></div>
+
+<h2>Wenn etwas nicht klappt: Fehler erklären lassen</h2>
+<p>Das ist der größte Vorteil: Du kopierst die <strong>genaue Fehlermeldung</strong> hinein (oder machst ein Foto vom Bildschirm).</p>
+<pre><code>Ich bin bei Schritt ___ und bekomme diese Fehlermeldung:
+
+[hier Fehlermeldung einfügen]
+
+Was bedeutet das? Was kann ich als Nächstes versuchen?
+Bitte erst die einfachste Möglichkeit und noch keine
+komplizierten Eingriffe.</code></pre>
+
+<h2>Foto-Hilfe: „Ist das richtig verkabelt?“</h2>
+<p>Die meisten KI-Dienste können Bilder ansehen. Mach ein <strong>scharfes Foto</strong> von deinem Aufbau (z. B. dem Steckbrett mit LED) und frag:</p>
+<pre><code>Hier ist ein Foto meines Aufbaus für das LED-Projekt
+(GPIO 17 → Widerstand → LED → GND). Siehst du Fehler? Was ist
+richtig, was muss ich ändern, bevor ich den Strom anschließe?</code></pre>
+<div class="box warnung"><p>Verlass dich bei Verkabelung nicht allein auf die KI. Vergleiche mit der Anleitung auf dieser Seite. Gefährlich wird es nur bei <strong>5 V an einem GPIO-Pin</strong> oder LEDs <strong>ohne Widerstand</strong>.</p></div>
+
+<h2>Projekt-Ideen und Programme schreiben lassen</h2>
+<pre><code>Ich möchte mit dem Raspberry Pi und gpiozero eine LED an GPIO 17
+blinken lassen. Schreibe mir ein kurzes Python-Programm und erkläre
+jede Zeile in einfachen Worten. Danach sag mir, wie ich es auf dem
+Pi starte.</code></pre>
+<pre><code>Ich habe das Programm von dir kopiert, aber es bricht ab. Hier ist
+mein Code und die Fehlermeldung: [...]. Finde den Fehler und
+erkläre ihn so, dass ich ihn beim nächsten Mal selbst erkenne.</code></pre>
+<pre><code>Erkläre mir diesen Befehl Wort für Wort, bevor ich ihn ausführe:
+[Befehl einfügen]
+Kann er etwas kaputt machen?</code></pre>
+
+<h2>Spielregeln für den sicheren Umgang mit KI</h2>
+<ul>
+<li><strong>Keine Passwörter weitergeben.</strong> Weder das WLAN-Passwort noch das Pi-Passwort in den Chat schreiben. Wenn ein Platzhalter nötig ist, schreibe <code>MEINPASSWORT</code>.</li>
+<li><strong>Keine privaten Daten</strong> wie Adressen, Namen von Familienmitgliedern oder Fotos, auf denen Personen zu erkennen sind.</li>
+<li><strong>Gefährliche Befehle erkennen:</strong> Alles mit <code>rm -rf</code>, <code>dd</code> (kann Laufwerke überschreiben), <code>mkfs</code> oder <code>format</code> nur ausführen, wenn du genau weißt, was es tut. Im Zweifel fragen: „Was würde dieser Befehl löschen?“</li>
+<li><strong>„curl … | bash“ nur von offiziellen Seiten.</strong> Diese Zeile lädt ein Programm aus dem Netz und startet es sofort.</li>
+<li><strong>Versionsstand prüfen:</strong> KI-Wissen kann veraltet sein. Wenn ein Menü oder Befehl anders heißt als in der Antwort, sag das der KI („Bei mir gibt es diese Option nicht, ich habe Version …“).</li>
+<li><strong>Alter und Erlaubnis:</strong> Viele KI-Dienste haben eine Altersgrenze oder wollen die Zustimmung der Eltern. Sprich das ab, bevor du ein Konto anlegst.</li>
+</ul>
+
+<h2>Alternative ohne Konto</h2>
+<p>Du musst nicht unbedingt eine KI nutzen. Gut ist es auch, wenn jemand aus der Familie oder dem Verein mitmacht. Zu zweit ist das Rätseln schneller vorbei. Im Raspberry-Pi-Forum (<code>forums.raspberrypi.com</code>) gibt es zu fast jedem Problem schon eine Antwort, meist auf Englisch.</p>
+
+<h2>Wie geht es weiter?</h2>
+<p>Mach zuerst die Einrichtung nach <a href="#weg1">Weg 1</a> oder <a href="#weg2">Weg 2</a> und nimm die KI zur Hilfe. Danach geht es in die <a href="#projekte">Projekte</a>.</p>
+</section>
+<section class="kapitel" id="grundlagen"><h1>Grundlagen: Terminal, Befehle, Sicherheit</h1>
+
+<p>Damit du bei den Projekten nicht ins Stolpern kommst, hier die wichtigsten Dinge. Du musst das nicht auswendig lernen: Lies einmal drüber und komm bei Bedarf zurück.</p>
+
+<h2>Sicherheit zuerst</h2>
+<ul>
+<li><strong>Immer herunterfahren</strong> (<code>sudo shutdown now</code>), bevor du den Strom trennst.</li>
+<li><strong>Nie Kabel am Pi umstecken, während er läuft</strong>, wenn es um die GPIO-Leiste geht (LEDs, Taster). Erst herunterfahren und Strom trennen, dann verkabeln, dann erst wieder einschalten.</li>
+<li>Die Platine <strong>nicht auf Metall</strong> legen. Das kann einen Kurzschluss geben.</li>
+<li>Er wird bei Arbeit <strong>warm</strong>, bei Last auch heiß (bis 80 °C). Mit Gehäuse und Lüfter bleibt er kühler. Nicht abdecken.</li>
+<li>Nur das <strong>passende Netzteil</strong> verwenden (USB-C, 5 V/3 A). Ein blitzförmiges Symbol auf dem Bildschirm heißt: zu wenig Strom.</li>
+<li>Die GPIO-Pins sind <strong>empfindlich</strong>: Sie vertragen nur <strong>3,3 V</strong>. 5 V an einem normalen GPIO-Pin kann den Pi zerstören.</li>
+<li>Bastelarbeiten mit Kindern unter 14: bitte gemeinsam mit einem Erwachsenen.</li>
+</ul>
+
+<h2>Wie sieht der Pi überhaupt aus?</h2>
+<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raspberry Pi 4 von oben mit allen Anschlüssen"><rect width="640" height="400" fill="#fff"/><rect x="90" y="90" width="425" height="240" rx="14" fill="#1f7a3d" stroke="#14562a" stroke-width="3"/><rect x="150" y="98" width="260" height="24" fill="#222" rx="2"/><circle cx="158.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="158.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="170.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="170.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="183.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="183.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="195.8" cy="104" r="2.6" fill="#e8c34a"/><circle cx="195.8" cy="116" r="2.6" fill="#e8c34a"/><circle cx="208.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="208.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="221.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="221.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="233.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="233.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="246.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="246.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="258.8" cy="104" r="2.6" fill="#e8c34a"/><circle cx="258.8" cy="116" r="2.6" fill="#e8c34a"/><circle cx="271.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="271.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="284.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="284.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="296.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="296.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="309.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="309.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="321.79999999999995" cy="104" r="2.6" fill="#e8c34a"/><circle cx="321.79999999999995" cy="116" r="2.6" fill="#e8c34a"/><circle cx="334.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="334.4" cy="116" r="2.6" fill="#e8c34a"/><circle cx="347.0" cy="104" r="2.6" fill="#e8c34a"/><circle cx="347.0" cy="116" r="2.6" fill="#e8c34a"/><circle cx="359.6" cy="104" r="2.6" fill="#e8c34a"/><circle cx="359.6" cy="116" r="2.6" fill="#e8c34a"/><circle cx="372.2" cy="104" r="2.6" fill="#e8c34a"/><circle cx="372.2" cy="116" r="2.6" fill="#e8c34a"/><circle cx="384.79999999999995" cy="104" r="2.6" fill="#e8c34a"/><circle cx="384.79999999999995" cy="116" r="2.6" fill="#e8c34a"/><circle cx="397.4" cy="104" r="2.6" fill="#e8c34a"/><circle cx="397.4" cy="116" r="2.6" fill="#e8c34a"/><text x="280" y="76" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">GPIO-Leiste (40 Pins) für eigene Bastelprojekte</text><path d="M280 80 L280 96" stroke="#222" stroke-width="2"/><rect x="230" y="170" width="70" height="70" rx="4" fill="#c9ccd1" stroke="#888"/><text x="265" y="210" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Chip</text><rect x="98" y="190" width="46" height="34" fill="none" stroke="#fff" stroke-dasharray="4 3" stroke-width="2"/><text x="121" y="250" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">microSD</text><text x="121" y="264" font-size="11" text-anchor="middle" fill="#fff" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(Unterseite)</text><rect x="140" y="316" width="36" height="22" rx="3" fill="#b8bcc4" stroke="#111"/><rect x="192" y="316" width="28" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><rect x="232" y="316" width="28" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><rect x="332" y="316" width="22" height="22" rx="3" fill="#2b2b2b" stroke="#111"/><text x="158" y="366" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Strom</text><text x="158" y="380" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">USB-C 5 V / 3 A</text><path d="M158 340 L158 354" stroke="#222" stroke-width="2"/><text x="206" y="354" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">HDMI 0</text><text x="206" y="368" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">micro-HDMI</text><text x="206" y="382" font-size="11" text-anchor="middle" fill="#b3123f" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">(hier Monitor!)</text><path d="M206 340 L206 342" stroke="#222" stroke-width="2"/><text x="262" y="354" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">HDMI 1</text><text x="262" y="368" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">micro-HDMI</text><text x="343" y="366" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Audio</text><text x="343" y="380" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">3,5 mm</text><rect x="480" y="100" width="48" height="56" fill="#b8bcc4" stroke="#111" rx="3"/><rect x="472" y="172" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/><rect x="472" y="226" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/><rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/><rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/><text x="580" y="124" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Netzwerk</text><text x="580" y="138" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(LAN-Kabel)</text><text x="580" y="190" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 3</text><text x="580" y="204" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(blau)</text><text x="580" y="244" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 3</text><text x="580" y="258" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(blau)</text><text x="580" y="298" font-size="12" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2× USB 2</text><text x="580" y="312" font-size="11" text-anchor="middle" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">(schwarz)</text></svg>
+
+<h2>Das Terminal: Text statt Mausklick</h2>
+<p>Das Terminal (das „schwarze Fenster“) ist ein Weg, dem Computer <strong>per Text</strong> Anweisungen zu geben. Es sieht anfangs unheimlich aus, ist aber oft schneller als Klicken. Du öffnest es mit dem schwarzen Symbol oben auf dem Desktop (oder <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>). Vorn steht dein <strong>Prompt</strong>, z. B. <code>maria@mein-pi:~ $</code>. Dahinter tippst du einen Befehl und drückst <kbd>Enter</kbd>.</p>
+
+<h3>Die zwölf wichtigsten Befehle</h3>
+<table>
+<tr><th>Befehl</th><th>Was er macht</th></tr>
+<tr><td><code>pwd</code></td><td>Zeigt, in welchem Ordner du gerade bist.</td></tr>
+<tr><td><code>ls</code></td><td>Listet die Dateien im Ordner auf.</td></tr>
+<tr><td><code>cd ordnername</code></td><td>Wechselt in einen Ordner. <code>cd ..</code> geht einen Ordner zurück, <code>cd</code> allein geht in deinen Heimatordner.</td></tr>
+<tr><td><code>mkdir name</code></td><td>Legt einen neuen Ordner an.</td></tr>
+<tr><td><code>nano datei.py</code></td><td>Öffnet einen einfachen Texteditor. Speichern mit <kbd>Strg</kbd>+<kbd>O</kbd> und <kbd>Enter</kbd>, beenden mit <kbd>Strg</kbd>+<kbd>X</kbd>.</td></tr>
+<tr><td><code>python3 datei.py</code></td><td>Startet ein Python-Programm.</td></tr>
+<tr><td><code>sudo ...</code></td><td>„Als Administrator ausführen“. Davor setzt du Befehle, die das System verändern.</td></tr>
+<tr><td><code>sudo apt update</code></td><td>Holt die Liste der verfügbaren Programme.</td></tr>
+<tr><td><code>sudo apt full-upgrade -y</code></td><td>Aktualisiert alle Programme. Danach neu starten.</td></tr>
+<tr><td><code>hostname -I</code></td><td>Zeigt die IP-Adresse des Pi im Netzwerk.</td></tr>
+<tr><td><code>vcgencmd measure_temp</code></td><td>Zeigt die Temperatur des Chips.</td></tr>
+<tr><td><code>sudo shutdown now</code></td><td>Fährt den Pi herunter. <code>sudo reboot</code> startet ihn neu.</td></tr>
+</table>
+
+<div class="box tipp"><span class="titel">Drei Tricks, die Zeit sparen</span>
+<ul>
+<li><strong>Pfeiltaste ↑</strong> holt den letzten Befehl zurück.</li>
+<li><strong>Tab-Taste</strong> vervollständigt Dateinamen, sobald du die ersten Buchstaben getippt hast.</li>
+<li>Einen laufenden Befehl <strong>abbrechen</strong>: <kbd>Strg</kbd>+<kbd>C</kbd>.</li>
+</ul></div>
+
+<div class="box info"><span class="titel">Eintippen statt kopieren?</span>
+<p>Du kannst Befehle von dieser Seite kopieren und im Terminal mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>V</kbd> einfügen (nicht nur <kbd>Strg</kbd>+<kbd>V</kbd>). Achte darauf, dass keine Anführungszeichen verändert wurden.</p></div>
+
+<h2>Dein erstes Python-Programm</h2>
+<p>Python ist eine einfache Programmiersprache und auf dem Pi schon installiert.</p>
+<ol class="schritte">
+<li>Lege einen Ordner an und wechsle hinein:
+<pre><code>mkdir projekte
+cd projekte</code></pre></li>
+<li>Öffne den Editor:
+<pre><code>nano hallo.py</code></pre></li>
+<li>Tippe diese Zeilen:
+<pre><code>name = input("Wie heißt du? ")
+print("Hallo", name, "– schön, dass dein Pi läuft!")</code></pre></li>
+<li>Speichere mit <kbd>Strg</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, beende mit <kbd>Strg</kbd>+<kbd>X</kbd>.</li>
+<li>Starte es:
+<pre><code>python3 hallo.py</code></pre></li>
+</ol>
+<p>Auf dem Desktop findest du außerdem das Programm <strong>Thonny</strong> im Startmenü unter „Entwicklung“ oder „Programmierung“. Das ist eine Python-Umgebung mit grüner Start-Taste, ideal für Einsteiger.</p>
+
+<h2>Die GPIO-Leiste: Hier wird’s spannend</h2>
+<p>Die <strong>GPIO-Leiste</strong> ist die Reihe aus 40 kleinen Metallstiften an der Oberkante der Platine. Über sie sprichst du mit der Außenwelt: LEDs, Taster, Sensoren, Motoren. Jeder Pin hat eine Nummer (1 bis 40). Daneben gibt es die <strong>GPIO-Nummer</strong> („GPIO 17“): Das ist der Name, den die Programme verwenden. <strong>Achtung, die beiden unterscheiden sich!</strong> Pin 11 ist zum Beispiel GPIO 17.</p>
+
+<svg viewBox="0 0 632 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GPIO-Leiste mit Pin-Nummern"><rect width="632" height="300" fill="#fff"/><rect x="20" y="118" width="592" height="64" fill="#222" rx="4"/><circle cx="42" cy="136" r="9" fill="#d33" stroke="#000" stroke-width="1"/><text x="42" y="140" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">2</text><text x="42" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 42 108)">5V</text><circle cx="42" cy="164" r="9" fill="#e8892a" stroke="#000" stroke-width="1"/><text x="42" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">1</text><text x="42" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 42 206)">3V3</text><circle cx="86" cy="136" r="9" fill="#d33" stroke="#000" stroke-width="1"/><text x="86" y="140" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">4</text><text x="86" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 86 108)">5V</text><circle cx="86" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="86" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">3</text><text x="86" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 86 206)">GPIO&#160;2</text><circle cx="130" cy="136" r="9" fill="#555" stroke="#000" stroke-width="1"/><text x="130" y="140" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">6</text><text x="130" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 130 108)">GND</text><circle cx="130" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="130" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">5</text><text x="130" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 130 206)">GPIO&#160;3</text><circle cx="174" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="174" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">8</text><text x="174" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 174 108)">GPIO&#160;14</text><circle cx="174" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="174" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">7</text><text x="174" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 174 206)">GPIO&#160;4</text><circle cx="218" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="218" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">10</text><text x="218" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 218 108)">GPIO&#160;15</text><circle cx="218" cy="164" r="9" fill="#555" stroke="#000" stroke-width="1"/><text x="218" y="168" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">9</text><text x="218" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 218 206)">GND</text><circle cx="262" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="262" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">12</text><text x="262" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 262 108)">GPIO&#160;18</text><circle cx="262" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="262" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">11</text><text x="262" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 262 206)">GPIO&#160;17</text><circle cx="306" cy="136" r="9" fill="#555" stroke="#000" stroke-width="1"/><text x="306" y="140" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">14</text><text x="306" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 306 108)">GND</text><circle cx="306" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="306" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">13</text><text x="306" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 306 206)">GPIO&#160;27</text><circle cx="350" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="350" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">16</text><text x="350" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 350 108)">GPIO&#160;23</text><circle cx="350" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="350" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">15</text><text x="350" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 350 206)">GPIO&#160;22</text><circle cx="394" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="394" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">18</text><text x="394" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 394 108)">GPIO&#160;24</text><circle cx="394" cy="164" r="9" fill="#e8892a" stroke="#000" stroke-width="1"/><text x="394" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">17</text><text x="394" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 394 206)">3V3</text><circle cx="438" cy="136" r="9" fill="#555" stroke="#000" stroke-width="1"/><text x="438" y="140" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">20</text><text x="438" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 438 108)">GND</text><circle cx="438" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="438" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">19</text><text x="438" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 438 206)">GPIO&#160;10</text><circle cx="482" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="482" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">22</text><text x="482" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 482 108)">GPIO&#160;25</text><circle cx="482" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="482" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">21</text><text x="482" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 482 206)">GPIO&#160;9</text><circle cx="526" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="526" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">24</text><text x="526" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 526 108)">GPIO&#160;8</text><circle cx="526" cy="164" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="526" y="168" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">23</text><text x="526" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 526 206)">GPIO&#160;11</text><circle cx="570" cy="136" r="9" fill="#e8c34a" stroke="#000" stroke-width="1"/><text x="570" y="140" font-size="10" text-anchor="middle" fill="#000" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">26</text><text x="570" y="108" font-size="10" text-anchor="start" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 570 108)">GPIO&#160;7</text><circle cx="570" cy="164" r="9" fill="#555" stroke="#000" stroke-width="1"/><text x="570" y="168" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">25</text><text x="570" y="206" font-size="10" text-anchor="end" fill="#1d1d22" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif" transform="rotate(-60 570 206)">GND</text><text x="20" y="24" font-size="12" text-anchor="start" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">↑ Oberkante der Platine (hier sitzt die GPIO-Leiste außen)</text><text x="20" y="285" font-size="12" text-anchor="start" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Pin 1 = links (Seite der SD-Karte). Obere Reihe = gerade Zahlen, untere Reihe = ungerade Zahlen.</text></svg>
+
+<table>
+<tr><th>Farbe</th><th>Bedeutung</th></tr>
+<tr><td>Gelb</td><td>Frei nutzbare GPIO-Pins (nummeriert nach GPIO)</td></tr>
+<tr><td>Grau</td><td><strong>GND</strong> (Masse, Minuspol). Davon gibt es viele, du kannst irgendeinen nehmen.</td></tr>
+<tr><td>Orange</td><td><strong>3,3 V</strong>-Strom, nicht für LEDs ohne Widerstand.</td></tr>
+<tr><td>Rot</td><td><strong>5 V</strong>-Strom. Für die ersten Projekte nicht benutzen!</td></tr>
+</table>
+
+<div class="box stopp"><span class="titel">Die drei Goldenen Regeln für GPIO</span>
+<ol>
+<li><strong>Pi ausschalten, bevor du Kabel ansteckst oder umsteckst.</strong></li>
+<li><strong>Jede LED bekommt einen Widerstand</strong> (330 Ω). Ohne ihn brennt die LED durch und kann dem Pi schaden.</li>
+<li><strong>Nie 5 V an einen GPIO-Pin.</strong> Zähle die Pins nach der Zeichnung ab und prüfe es zweimal.</li>
+</ol></div>
+
+<h2>Wie finde ich Pin 1?</h2>
+<p>Lege den Pi so, dass die GPIO-Leiste <strong>oben</strong> liegt und die USB-Buchsen <strong>rechts</strong>. Pin 1 ist das <strong>linke</strong> Ende der <strong>unteren</strong> Reihe (die zum Platinenzentrum hin liegt). Pin 2 liegt direkt über Pin 1 (am Rand). Von dort zählst du nach rechts: oben 2, 4, 6 …, unten 1, 3, 5 …</p>
+
+<div class="box tipp"><p>Ein farbiges Etikett oder eine bedruckte Steckleiste (GPIO-Referenz, im Starterset oder gesondert für ein paar Euro) vereinfacht das Abzählen sehr. Eine zweite Möglichkeit: Das Terminal-Programm <code>pinout</code> zeigt die Belegung an (Eingabe: <code>pinout</code>).</p></div>
+
+<h2>Wie geht es weiter?</h2>
+<p>Jetzt bist du bereit für die <a href="#projekte">Projekte</a>.</p>
+</section>
+<section class="kapitel" id="projekte"><h1>Erste Projekte: was du bauen kannst</h1>
+
+<p>Dein Pi läuft? Dann geht es jetzt um den Spaß. Hier sind sieben Projekte, die für Einsteiger gemacht sind. Du kannst in beliebiger Reihenfolge arbeiten. Die Licht-Projekte (2 und 3) sind ideal zum Anfangen, weil du sofort ein Ergebnis siehst.</p>
+
+<table>
+<tr><th>Nr.</th><th>Projekt</th><th>Schwierigkeit</th><th>Zusätzlich nötig</th><th>Dauer</th></tr>
+<tr><td>1</td><td><a href="#p1-minipc">Mini-PC für Surfen und Schreiben</a></td><td>sehr leicht</td><td>nichts (Weg 1 reicht)</td><td>15 Min.</td></tr>
+<tr><td>2</td><td><a href="#p2-led">LEDs blinken lassen: Ampel und Lauflicht</a></td><td>leicht</td><td>LED-Starterset</td><td>45–60 Min.</td></tr>
+<tr><td>3</td><td><a href="#p3-reaktion">Reaktionsspiel mit Licht (für 2 Spieler)</a></td><td>mittel</td><td>LED-Starterset (2 Taster)</td><td>60–90 Min.</td></tr>
+<tr><td>4</td><td><a href="#p4-retro">Retro-Spielekonsole</a></td><td>leicht bis mittel</td><td>zweite SD-Karte, Gamepad</td><td>45 Min.</td></tr>
+<tr><td>5</td><td><a href="#p5-pihole">Werbeblocker fürs ganze WLAN (Pi-hole)</a></td><td>mittel</td><td>LAN-Kabel</td><td>45 Min.</td></tr>
+<tr><td>6</td><td><a href="#p6-kodi">Mediacenter für den Fernseher (Kodi)</a></td><td>leicht</td><td>zweite SD-Karte, Fernseher</td><td>45 Min.</td></tr>
+<tr><td>7</td><td><a href="#p7-scratch">Tischtennis-Spiel selber programmieren (Scratch)</a></td><td>leicht</td><td>nichts</td><td>45–60 Min.</td></tr>
+</table>
+
+<div class="box tipp"><span class="titel">Ein Pi, viele Projekte</span>
+<p>Du kannst mit <strong>einer SD-Karte</strong> die Projekte 1, 2, 3, 5 und 7 machen: Sie laufen alle unter Raspberry Pi OS. Für Projekt 4 (Retro) und 6 (Kodi) brauchst du ein anderes Betriebssystem. Dafür lohnt sich eine <strong>zweite SD-Karte</strong> (8–10 €). So kannst du jederzeit zwischen den Projekten wechseln, indem du die Karte tauschst.</p></div>
+
+<h2>Welches passt zu mir?</h2>
+<div class="karten">
+<div class="karte"><h3>Ich will gleich was sehen</h3><p>Mach <a href="#p2-led">Projekt 2 (LEDs)</a>: Nach einer halben Stunde leuchtet etwas, das du gebaut hast.</p></div>
+<div class="karte"><h3>Ich spiele gern</h3><p><a href="#p3-reaktion">Projekt 3</a> (Reaktionsspiel), <a href="#p4-retro">Projekt 4</a> (Retro) oder <a href="#p7-scratch">Projekt 7</a> (Tischtennis in Scratch).</p></div>
+<div class="karte"><h3>Ich mag Technik im Haus</h3><p><a href="#p5-pihole">Projekt 5</a> (Werbeblocker) oder <a href="#p6-kodi">Projekt 6</a> (Mediacenter).</p></div>
+<div class="karte"><h3>Wir wollen zusammen etwas machen</h3><p>Projekt 3 ist für zwei Spieler und eignet sich perfekt für den Familien- oder Vereinsabend.</p></div>
+</div>
+
+<h2>Und danach?</h2>
+<p>Wenn du Lust auf mehr hast, gibt es unendlich viele Ideen: Wetterstation, Fotoserver, Smart-Home mit Home Assistant, Roboterauto, Kamera, Tischtennis-Ballmaschine steuern … Auf <code>projects.raspberrypi.org</code> gibt es hunderte kostenlose Schritt-für-Schritt-Projekte mit Bildern (auf Deutsch und Englisch).</p>
+</section>
+<section class="kapitel" id="p1-minipc"><h1>Projekt 1: Mini-PC für Surfen und Schreiben</h1>
+<p><span class="stufe">sehr leicht</span> · Dauer: 15 Minuten · braucht: einen laufenden Pi mit Desktop (<a href="#weg1">Weg 1</a>)</p>
+
+<p>Dein Pi ist ein vollwertiger Computer. Mach damit, was du auch an einem normalen PC tun würdest.</p>
+
+<h2>Was ist schon eingebaut?</h2>
+<table>
+<tr><th>Aufgabe</th><th>Programm</th><th>Wo finde ich es?</th></tr>
+<tr><td>Im Internet surfen</td><td>Chromium (Browser)</td><td>Symbol in der oberen Leiste</td></tr>
+<tr><td>Texte schreiben, Tabellen, Folien</td><td>LibreOffice</td><td>Startmenü → Büro</td></tr>
+<tr><td>Programmieren</td><td>Thonny, Python</td><td>Startmenü → Entwicklung</td></tr>
+<tr><td>Dateien verwalten</td><td>Dateimanager</td><td>Ordner-Symbol in der oberen Leiste</td></tr>
+<tr><td>Fotos ansehen</td><td>Bildbetrachter</td><td>Doppelklick auf ein Bild</td></tr>
+<tr><td>Zusätzliche Software</td><td>Recommended Software (Empfohlene Software)</td><td>Startmenü → Einstellungen</td></tr>
+</table>
+
+<h2>Schritt für Schritt: Dein erster Brief</h2>
+<ol class="schritte">
+<li>Startmenü (Himbeer-Symbol) → Büro → <strong>LibreOffice Writer</strong>.</li>
+<li>Schreibe einen kurzen Text, zum Beispiel: „Dieser Brief wurde auf einem Raspberry Pi geschrieben.“</li>
+<li>Speichere mit <kbd>Strg</kbd>+<kbd>S</kbd>. Wähle als Format „Word-Dokument (.docx)“, wenn du die Datei später auf Windows öffnen willst.</li>
+</ol>
+
+<h2>Ein Programm nachinstallieren</h2>
+<ol class="schritte">
+<li>Startmenü → Einstellungen → <strong>Add/Remove Software</strong> (Software hinzufügen/entfernen).</li>
+<li>Suche z. B. „GIMP“ (Bildbearbeitung), „VLC“ (Videospieler) oder „Audacity“ (Audio).</li>
+<li>Setze ein Häkchen, klicke <strong>Apply</strong> und gib dein Passwort ein.</li>
+</ol>
+<p>Oder im Terminal, zum Beispiel für den Videoplayer VLC:</p>
+<pre><code>sudo apt install -y vlc</code></pre>
+
+<h2>Tipps</h2>
+<div class="box info"><ul>
+<li>Der Pi 4 ist <strong>kein Hochleistungs-PC</strong>. Schwere Webseiten mit vielen Tabs sind zäh. Halte höchstens 3–4 Tabs offen.</li>
+<li>YouTube in HD läuft ordentlich. 4K ruckelt.</li>
+<li>Speichere wichtige Dokumente zusätzlich auf einem USB-Stick, denn SD-Karten können kaputtgehen.</li>
+</ul></div>
+</section>
+<section class="kapitel" id="p2-led"><h1>Projekt 2: LEDs blinken lassen (Ampel und Lauflicht)</h1>
+<p><span class="stufe">leicht</span> · Dauer: 45–60 Minuten · braucht: einen laufenden Pi (Weg 1 oder 2), LED-Starterset</p>
+
+<p>Das ist das „Hallo Welt“ der Elektronik. Du bringst eine LED zum Blinken und baust später eine Ampel und ein Lauflicht. Dabei lernst du alles Wichtige für Steuerung mit der GPIO-Leiste.</p>
+
+<h2>Das brauchst du</h2>
+<ul class="check">
+<li>1 bis 5 <strong>LEDs</strong> (rot, gelb, grün sind für die Ampel ideal)</li>
+<li>für jede LED einen <strong>Widerstand 330 Ω</strong> (Farbringe: <strong>orange – orange – braun</strong>). 220 Ω (rot–rot–braun) oder 470 Ω (gelb–violett–braun) gehen auch</li>
+<li>ein <strong>Steckbrett</strong> („Breadboard“)</li>
+<li><strong>Jumper-Kabel Stecker–Buchse</strong> (die Buchse kommt an den Pi, der Stecker ins Steckbrett)</li>
+</ul>
+
+<div class="box stopp"><span class="titel">Zuerst: Pi herunterfahren und Strom trennen</span>
+<p>Bevor du Kabel an die GPIO-Leiste steckst: <code>sudo shutdown now</code>, Netzteil abziehen. Erst dann bauen. Siehe die <a href="#grundlagen">Goldenen Regeln</a>.</p></div>
+
+<h2>Wissen: Die LED</h2>
+<ul>
+<li>Eine LED ist eine <strong>Diode</strong>: Strom fließt nur in <strong>eine Richtung</strong>.</li>
+<li>Das <strong>lange Bein</strong> ist der Pluspol („Anode“, +). Das <strong>kurze Bein</strong> ist der Minuspol („Kathode“, −). Außerdem ist die Seite des Minus-Beins am Gehäuse abgeflacht.</li>
+<li>Ohne <strong>Widerstand</strong> fließt zu viel Strom: Die LED brennt durch und kann den Pi beschädigen. Darum <strong>immer</strong> einen Widerstand in Reihe schalten.</li>
+</ul>
+
+<h2>Wissen: Das Steckbrett</h2>
+<p>Auf dem Steckbrett musst du nichts löten. Die Löcher sind innen verbunden: Die <strong>fünf Löcher einer Spalte</strong> (a–e oder f–j) hängen zusammen. Die <strong>langen Streifen am Rand</strong> (rot und blau) sind Stromschienen. Wir nutzen den blauen als <strong>Minus (GND)</strong>.</p>
+<svg viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steckbrett: wie die Löcher verbunden sind"><rect width="640" height="310" fill="#fff"/><rect x="20" y="20" width="600" height="220" rx="10" fill="#efe8d8" stroke="#b9ad90" stroke-width="2"/><line x1="44" y1="34" x2="600" y2="34" stroke="#2a6fdb" stroke-width="2"/><line x1="44" y1="66" x2="600" y2="66" stroke="#d33" stroke-width="2"/><circle cx="50" cy="44" r="3.5" fill="#444"/><circle cx="50" cy="56" r="3.5" fill="#444"/><circle cx="72" cy="44" r="3.5" fill="#444"/><circle cx="72" cy="56" r="3.5" fill="#444"/><circle cx="94" cy="44" r="3.5" fill="#444"/><circle cx="94" cy="56" r="3.5" fill="#444"/><circle cx="116" cy="44" r="3.5" fill="#444"/><circle cx="116" cy="56" r="3.5" fill="#444"/><circle cx="138" cy="44" r="3.5" fill="#444"/><circle cx="138" cy="56" r="3.5" fill="#444"/><circle cx="160" cy="44" r="3.5" fill="#444"/><circle cx="160" cy="56" r="3.5" fill="#444"/><circle cx="182" cy="44" r="3.5" fill="#444"/><circle cx="182" cy="56" r="3.5" fill="#444"/><circle cx="204" cy="44" r="3.5" fill="#444"/><circle cx="204" cy="56" r="3.5" fill="#444"/><circle cx="226" cy="44" r="3.5" fill="#444"/><circle cx="226" cy="56" r="3.5" fill="#444"/><circle cx="248" cy="44" r="3.5" fill="#444"/><circle cx="248" cy="56" r="3.5" fill="#444"/><circle cx="270" cy="44" r="3.5" fill="#444"/><circle cx="270" cy="56" r="3.5" fill="#444"/><circle cx="292" cy="44" r="3.5" fill="#444"/><circle cx="292" cy="56" r="3.5" fill="#444"/><circle cx="314" cy="44" r="3.5" fill="#444"/><circle cx="314" cy="56" r="3.5" fill="#444"/><circle cx="336" cy="44" r="3.5" fill="#444"/><circle cx="336" cy="56" r="3.5" fill="#444"/><circle cx="358" cy="44" r="3.5" fill="#444"/><circle cx="358" cy="56" r="3.5" fill="#444"/><circle cx="380" cy="44" r="3.5" fill="#444"/><circle cx="380" cy="56" r="3.5" fill="#444"/><circle cx="402" cy="44" r="3.5" fill="#444"/><circle cx="402" cy="56" r="3.5" fill="#444"/><circle cx="424" cy="44" r="3.5" fill="#444"/><circle cx="424" cy="56" r="3.5" fill="#444"/><circle cx="446" cy="44" r="3.5" fill="#444"/><circle cx="446" cy="56" r="3.5" fill="#444"/><circle cx="468" cy="44" r="3.5" fill="#444"/><circle cx="468" cy="56" r="3.5" fill="#444"/><circle cx="490" cy="44" r="3.5" fill="#444"/><circle cx="490" cy="56" r="3.5" fill="#444"/><circle cx="512" cy="44" r="3.5" fill="#444"/><circle cx="512" cy="56" r="3.5" fill="#444"/><circle cx="534" cy="44" r="3.5" fill="#444"/><circle cx="534" cy="56" r="3.5" fill="#444"/><circle cx="556" cy="44" r="3.5" fill="#444"/><circle cx="556" cy="56" r="3.5" fill="#444"/><circle cx="578" cy="44" r="3.5" fill="#444"/><circle cx="578" cy="56" r="3.5" fill="#444"/><text x="34" y="48" font-size="14" text-anchor="middle" fill="#2a6fdb" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">−</text><text x="34" y="60" font-size="14" text-anchor="middle" fill="#d33" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">+</text><circle cx="50" cy="96" r="3.5" fill="#444"/><circle cx="50" cy="184" r="3.5" fill="#444"/><circle cx="50" cy="110" r="3.5" fill="#444"/><circle cx="50" cy="198" r="3.5" fill="#444"/><circle cx="50" cy="124" r="3.5" fill="#444"/><circle cx="50" cy="212" r="3.5" fill="#444"/><circle cx="50" cy="138" r="3.5" fill="#444"/><circle cx="50" cy="226" r="3.5" fill="#444"/><circle cx="50" cy="152" r="3.5" fill="#444"/><circle cx="50" cy="240" r="3.5" fill="#444"/><circle cx="72" cy="96" r="3.5" fill="#444"/><circle cx="72" cy="184" r="3.5" fill="#444"/><circle cx="72" cy="110" r="3.5" fill="#444"/><circle cx="72" cy="198" r="3.5" fill="#444"/><circle cx="72" cy="124" r="3.5" fill="#444"/><circle cx="72" cy="212" r="3.5" fill="#444"/><circle cx="72" cy="138" r="3.5" fill="#444"/><circle cx="72" cy="226" r="3.5" fill="#444"/><circle cx="72" cy="152" r="3.5" fill="#444"/><circle cx="72" cy="240" r="3.5" fill="#444"/><circle cx="94" cy="96" r="3.5" fill="#444"/><circle cx="94" cy="184" r="3.5" fill="#444"/><circle cx="94" cy="110" r="3.5" fill="#444"/><circle cx="94" cy="198" r="3.5" fill="#444"/><circle cx="94" cy="124" r="3.5" fill="#444"/><circle cx="94" cy="212" r="3.5" fill="#444"/><circle cx="94" cy="138" r="3.5" fill="#444"/><circle cx="94" cy="226" r="3.5" fill="#444"/><circle cx="94" cy="152" r="3.5" fill="#444"/><circle cx="94" cy="240" r="3.5" fill="#444"/><circle cx="116" cy="96" r="3.5" fill="#444"/><circle cx="116" cy="184" r="3.5" fill="#444"/><circle cx="116" cy="110" r="3.5" fill="#444"/><circle cx="116" cy="198" r="3.5" fill="#444"/><circle cx="116" cy="124" r="3.5" fill="#444"/><circle cx="116" cy="212" r="3.5" fill="#444"/><circle cx="116" cy="138" r="3.5" fill="#444"/><circle cx="116" cy="226" r="3.5" fill="#444"/><circle cx="116" cy="152" r="3.5" fill="#444"/><circle cx="116" cy="240" r="3.5" fill="#444"/><circle cx="138" cy="96" r="3.5" fill="#444"/><circle cx="138" cy="184" r="3.5" fill="#444"/><circle cx="138" cy="110" r="3.5" fill="#444"/><circle cx="138" cy="198" r="3.5" fill="#444"/><circle cx="138" cy="124" r="3.5" fill="#444"/><circle cx="138" cy="212" r="3.5" fill="#444"/><circle cx="138" cy="138" r="3.5" fill="#444"/><circle cx="138" cy="226" r="3.5" fill="#444"/><circle cx="138" cy="152" r="3.5" fill="#444"/><circle cx="138" cy="240" r="3.5" fill="#444"/><circle cx="160" cy="96" r="3.5" fill="#444"/><circle cx="160" cy="184" r="3.5" fill="#444"/><circle cx="160" cy="110" r="3.5" fill="#444"/><circle cx="160" cy="198" r="3.5" fill="#444"/><circle cx="160" cy="124" r="3.5" fill="#444"/><circle cx="160" cy="212" r="3.5" fill="#444"/><circle cx="160" cy="138" r="3.5" fill="#444"/><circle cx="160" cy="226" r="3.5" fill="#444"/><circle cx="160" cy="152" r="3.5" fill="#444"/><circle cx="160" cy="240" r="3.5" fill="#444"/><circle cx="182" cy="96" r="3.5" fill="#444"/><circle cx="182" cy="184" r="3.5" fill="#444"/><circle cx="182" cy="110" r="3.5" fill="#444"/><circle cx="182" cy="198" r="3.5" fill="#444"/><circle cx="182" cy="124" r="3.5" fill="#444"/><circle cx="182" cy="212" r="3.5" fill="#444"/><circle cx="182" cy="138" r="3.5" fill="#444"/><circle cx="182" cy="226" r="3.5" fill="#444"/><circle cx="182" cy="152" r="3.5" fill="#444"/><circle cx="182" cy="240" r="3.5" fill="#444"/><circle cx="204" cy="96" r="3.5" fill="#444"/><circle cx="204" cy="184" r="3.5" fill="#444"/><circle cx="204" cy="110" r="3.5" fill="#444"/><circle cx="204" cy="198" r="3.5" fill="#444"/><circle cx="204" cy="124" r="3.5" fill="#444"/><circle cx="204" cy="212" r="3.5" fill="#444"/><circle cx="204" cy="138" r="3.5" fill="#444"/><circle cx="204" cy="226" r="3.5" fill="#444"/><circle cx="204" cy="152" r="3.5" fill="#444"/><circle cx="204" cy="240" r="3.5" fill="#444"/><circle cx="226" cy="96" r="3.5" fill="#444"/><circle cx="226" cy="184" r="3.5" fill="#444"/><circle cx="226" cy="110" r="3.5" fill="#444"/><circle cx="226" cy="198" r="3.5" fill="#444"/><circle cx="226" cy="124" r="3.5" fill="#444"/><circle cx="226" cy="212" r="3.5" fill="#444"/><circle cx="226" cy="138" r="3.5" fill="#444"/><circle cx="226" cy="226" r="3.5" fill="#444"/><circle cx="226" cy="152" r="3.5" fill="#444"/><circle cx="226" cy="240" r="3.5" fill="#444"/><circle cx="248" cy="96" r="3.5" fill="#444"/><circle cx="248" cy="184" r="3.5" fill="#444"/><circle cx="248" cy="110" r="3.5" fill="#444"/><circle cx="248" cy="198" r="3.5" fill="#444"/><circle cx="248" cy="124" r="3.5" fill="#444"/><circle cx="248" cy="212" r="3.5" fill="#444"/><circle cx="248" cy="138" r="3.5" fill="#444"/><circle cx="248" cy="226" r="3.5" fill="#444"/><circle cx="248" cy="152" r="3.5" fill="#444"/><circle cx="248" cy="240" r="3.5" fill="#444"/><circle cx="270" cy="96" r="3.5" fill="#444"/><circle cx="270" cy="184" r="3.5" fill="#444"/><circle cx="270" cy="110" r="3.5" fill="#444"/><circle cx="270" cy="198" r="3.5" fill="#444"/><circle cx="270" cy="124" r="3.5" fill="#444"/><circle cx="270" cy="212" r="3.5" fill="#444"/><circle cx="270" cy="138" r="3.5" fill="#444"/><circle cx="270" cy="226" r="3.5" fill="#444"/><circle cx="270" cy="152" r="3.5" fill="#444"/><circle cx="270" cy="240" r="3.5" fill="#444"/><circle cx="292" cy="96" r="3.5" fill="#444"/><circle cx="292" cy="184" r="3.5" fill="#444"/><circle cx="292" cy="110" r="3.5" fill="#444"/><circle cx="292" cy="198" r="3.5" fill="#444"/><circle cx="292" cy="124" r="3.5" fill="#444"/><circle cx="292" cy="212" r="3.5" fill="#444"/><circle cx="292" cy="138" r="3.5" fill="#444"/><circle cx="292" cy="226" r="3.5" fill="#444"/><circle cx="292" cy="152" r="3.5" fill="#444"/><circle cx="292" cy="240" r="3.5" fill="#444"/><circle cx="314" cy="96" r="3.5" fill="#444"/><circle cx="314" cy="184" r="3.5" fill="#444"/><circle cx="314" cy="110" r="3.5" fill="#444"/><circle cx="314" cy="198" r="3.5" fill="#444"/><circle cx="314" cy="124" r="3.5" fill="#444"/><circle cx="314" cy="212" r="3.5" fill="#444"/><circle cx="314" cy="138" r="3.5" fill="#444"/><circle cx="314" cy="226" r="3.5" fill="#444"/><circle cx="314" cy="152" r="3.5" fill="#444"/><circle cx="314" cy="240" r="3.5" fill="#444"/><circle cx="336" cy="96" r="3.5" fill="#444"/><circle cx="336" cy="184" r="3.5" fill="#444"/><circle cx="336" cy="110" r="3.5" fill="#444"/><circle cx="336" cy="198" r="3.5" fill="#444"/><circle cx="336" cy="124" r="3.5" fill="#444"/><circle cx="336" cy="212" r="3.5" fill="#444"/><circle cx="336" cy="138" r="3.5" fill="#444"/><circle cx="336" cy="226" r="3.5" fill="#444"/><circle cx="336" cy="152" r="3.5" fill="#444"/><circle cx="336" cy="240" r="3.5" fill="#444"/><circle cx="358" cy="96" r="3.5" fill="#444"/><circle cx="358" cy="184" r="3.5" fill="#444"/><circle cx="358" cy="110" r="3.5" fill="#444"/><circle cx="358" cy="198" r="3.5" fill="#444"/><circle cx="358" cy="124" r="3.5" fill="#444"/><circle cx="358" cy="212" r="3.5" fill="#444"/><circle cx="358" cy="138" r="3.5" fill="#444"/><circle cx="358" cy="226" r="3.5" fill="#444"/><circle cx="358" cy="152" r="3.5" fill="#444"/><circle cx="358" cy="240" r="3.5" fill="#444"/><circle cx="380" cy="96" r="3.5" fill="#444"/><circle cx="380" cy="184" r="3.5" fill="#444"/><circle cx="380" cy="110" r="3.5" fill="#444"/><circle cx="380" cy="198" r="3.5" fill="#444"/><circle cx="380" cy="124" r="3.5" fill="#444"/><circle cx="380" cy="212" r="3.5" fill="#444"/><circle cx="380" cy="138" r="3.5" fill="#444"/><circle cx="380" cy="226" r="3.5" fill="#444"/><circle cx="380" cy="152" r="3.5" fill="#444"/><circle cx="380" cy="240" r="3.5" fill="#444"/><circle cx="402" cy="96" r="3.5" fill="#444"/><circle cx="402" cy="184" r="3.5" fill="#444"/><circle cx="402" cy="110" r="3.5" fill="#444"/><circle cx="402" cy="198" r="3.5" fill="#444"/><circle cx="402" cy="124" r="3.5" fill="#444"/><circle cx="402" cy="212" r="3.5" fill="#444"/><circle cx="402" cy="138" r="3.5" fill="#444"/><circle cx="402" cy="226" r="3.5" fill="#444"/><circle cx="402" cy="152" r="3.5" fill="#444"/><circle cx="402" cy="240" r="3.5" fill="#444"/><circle cx="424" cy="96" r="3.5" fill="#444"/><circle cx="424" cy="184" r="3.5" fill="#444"/><circle cx="424" cy="110" r="3.5" fill="#444"/><circle cx="424" cy="198" r="3.5" fill="#444"/><circle cx="424" cy="124" r="3.5" fill="#444"/><circle cx="424" cy="212" r="3.5" fill="#444"/><circle cx="424" cy="138" r="3.5" fill="#444"/><circle cx="424" cy="226" r="3.5" fill="#444"/><circle cx="424" cy="152" r="3.5" fill="#444"/><circle cx="424" cy="240" r="3.5" fill="#444"/><circle cx="446" cy="96" r="3.5" fill="#444"/><circle cx="446" cy="184" r="3.5" fill="#444"/><circle cx="446" cy="110" r="3.5" fill="#444"/><circle cx="446" cy="198" r="3.5" fill="#444"/><circle cx="446" cy="124" r="3.5" fill="#444"/><circle cx="446" cy="212" r="3.5" fill="#444"/><circle cx="446" cy="138" r="3.5" fill="#444"/><circle cx="446" cy="226" r="3.5" fill="#444"/><circle cx="446" cy="152" r="3.5" fill="#444"/><circle cx="446" cy="240" r="3.5" fill="#444"/><circle cx="468" cy="96" r="3.5" fill="#444"/><circle cx="468" cy="184" r="3.5" fill="#444"/><circle cx="468" cy="110" r="3.5" fill="#444"/><circle cx="468" cy="198" r="3.5" fill="#444"/><circle cx="468" cy="124" r="3.5" fill="#444"/><circle cx="468" cy="212" r="3.5" fill="#444"/><circle cx="468" cy="138" r="3.5" fill="#444"/><circle cx="468" cy="226" r="3.5" fill="#444"/><circle cx="468" cy="152" r="3.5" fill="#444"/><circle cx="468" cy="240" r="3.5" fill="#444"/><circle cx="490" cy="96" r="3.5" fill="#444"/><circle cx="490" cy="184" r="3.5" fill="#444"/><circle cx="490" cy="110" r="3.5" fill="#444"/><circle cx="490" cy="198" r="3.5" fill="#444"/><circle cx="490" cy="124" r="3.5" fill="#444"/><circle cx="490" cy="212" r="3.5" fill="#444"/><circle cx="490" cy="138" r="3.5" fill="#444"/><circle cx="490" cy="226" r="3.5" fill="#444"/><circle cx="490" cy="152" r="3.5" fill="#444"/><circle cx="490" cy="240" r="3.5" fill="#444"/><circle cx="512" cy="96" r="3.5" fill="#444"/><circle cx="512" cy="184" r="3.5" fill="#444"/><circle cx="512" cy="110" r="3.5" fill="#444"/><circle cx="512" cy="198" r="3.5" fill="#444"/><circle cx="512" cy="124" r="3.5" fill="#444"/><circle cx="512" cy="212" r="3.5" fill="#444"/><circle cx="512" cy="138" r="3.5" fill="#444"/><circle cx="512" cy="226" r="3.5" fill="#444"/><circle cx="512" cy="152" r="3.5" fill="#444"/><circle cx="512" cy="240" r="3.5" fill="#444"/><circle cx="534" cy="96" r="3.5" fill="#444"/><circle cx="534" cy="184" r="3.5" fill="#444"/><circle cx="534" cy="110" r="3.5" fill="#444"/><circle cx="534" cy="198" r="3.5" fill="#444"/><circle cx="534" cy="124" r="3.5" fill="#444"/><circle cx="534" cy="212" r="3.5" fill="#444"/><circle cx="534" cy="138" r="3.5" fill="#444"/><circle cx="534" cy="226" r="3.5" fill="#444"/><circle cx="534" cy="152" r="3.5" fill="#444"/><circle cx="534" cy="240" r="3.5" fill="#444"/><circle cx="556" cy="96" r="3.5" fill="#444"/><circle cx="556" cy="184" r="3.5" fill="#444"/><circle cx="556" cy="110" r="3.5" fill="#444"/><circle cx="556" cy="198" r="3.5" fill="#444"/><circle cx="556" cy="124" r="3.5" fill="#444"/><circle cx="556" cy="212" r="3.5" fill="#444"/><circle cx="556" cy="138" r="3.5" fill="#444"/><circle cx="556" cy="226" r="3.5" fill="#444"/><circle cx="556" cy="152" r="3.5" fill="#444"/><circle cx="556" cy="240" r="3.5" fill="#444"/><circle cx="578" cy="96" r="3.5" fill="#444"/><circle cx="578" cy="184" r="3.5" fill="#444"/><circle cx="578" cy="110" r="3.5" fill="#444"/><circle cx="578" cy="198" r="3.5" fill="#444"/><circle cx="578" cy="124" r="3.5" fill="#444"/><circle cx="578" cy="212" r="3.5" fill="#444"/><circle cx="578" cy="138" r="3.5" fill="#444"/><circle cx="578" cy="226" r="3.5" fill="#444"/><circle cx="578" cy="152" r="3.5" fill="#444"/><circle cx="578" cy="240" r="3.5" fill="#444"/><rect x="40" y="160" width="560" height="14" fill="#d9cfb6"/><text x="300" y="171" font-size="10" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Mittelrinne</text><text x="32" y="100" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">a</text><text x="32" y="114" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">b</text><text x="32" y="128" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">c</text><text x="32" y="142" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">d</text><text x="32" y="156" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">e</text><text x="32" y="188" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">f</text><text x="32" y="202" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">g</text><text x="32" y="216" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">h</text><text x="32" y="230" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">i</text><text x="32" y="244" font-size="9" text-anchor="middle" fill="#7a6f55" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">j</text><rect x="195" y="88" width="18" height="76" rx="9" fill="none" stroke="#b3123f" stroke-width="2.5"/><text x="30" y="266" font-size="13" text-anchor="start" fill="#b3123f" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Rot umrandet: Diese 5 Löcher einer Spalte sind innen miteinander verbunden.</text><text x="30" y="286" font-size="13" text-anchor="start" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Oben (a–e) und unten (f–j) sind durch die Mittelrinne NICHT verbunden.</text><text x="30" y="304" font-size="13" text-anchor="start" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Die Spaltennummern 1 bis 25 sind auf dem Steckbrett aufgedruckt.</text></svg>
+
+<h2>Teil 1: Eine LED blinken lassen</h2>
+<h3>Der Schaltplan</h3>
+<svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schaltplan: GPIO 17, Widerstand, LED, GND"><rect width="640" height="190" fill="#fff"/><polyline points="60,80 190,80" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><rect x="190" y="65" width="80" height="30" fill="#f2d9b6" stroke="#222" stroke-width="2" rx="3"/><text x="230" y="85" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">330 Ω</text><polyline points="270,80 360,80" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><polygon points="360,58 360,102 400,80" fill="#fff" stroke="#c0392b" stroke-width="3"/><line x1="400" y1="56" x2="400" y2="104" stroke="#c0392b" stroke-width="3"/><path d="M385 52 l12 -14 m-4 0 l4 0 l0 4 M400 56 l12 -14 m-4 0 l4 0 l0 4" stroke="#c0392b" stroke-width="2" fill="none"/><polyline points="400,80 500,80 500,140 60,140" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="80" r="6" fill="#b3123f"/><circle cx="60" cy="140" r="6" fill="#222"/><text x="60" y="62" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Pin 11 (GPIO 17)</text><text x="60" y="165" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Pin 9 (GND, Minus)</text><text x="380" y="128" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">LED</text><text x="330" y="52" font-size="11" text-anchor="middle" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">langes Bein (+) vorn</text><text x="560" y="70" font-size="11" text-anchor="middle" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">kurzes Bein (−)</text></svg>
+<p>In Worten: Pin 11 (GPIO 17) → Widerstand → LED lang → LED kurz → GND.</p>
+
+<h3>Aufbauen</h3>
+<ol class="schritte">
+<li><strong>Pi aus und Netzteil abgesteckt?</strong> Dann weiter.</li>
+<li>Stecke ein Jumper-Kabel mit dem Stecker ins Steckbrett an <strong>Spalte 5, Reihe a</strong>. Die Buchse am anderen Ende kommt auf <strong>Pin 11</strong> der GPIO-Leiste (siehe Zeichnung bei den <a href="#grundlagen">Grundlagen</a>).</li>
+<li>Stecke den <strong>Widerstand</strong> mit einem Bein in <strong>Spalte 5, Reihe b</strong> und dem anderen in <strong>Spalte 10, Reihe b</strong>. (Die Richtung ist egal.)</li>
+<li>Stecke die <strong>LED</strong> mit dem <strong>langen Bein in Spalte 10 (Reihe c)</strong> und dem <strong>kurzen Bein in Spalte 11 (Reihe c)</strong>.</li>
+<li>Stecke ein Kabel von <strong>Spalte 11 (Reihe d)</strong> in die <strong>blaue Minus-Schiene</strong>.</li>
+<li>Stecke ein weiteres Jumper-Kabel von der blauen Schiene auf <strong>Pin 9</strong> der GPIO-Leiste (das ist GND).</li>
+<li><strong>Kontrolle:</strong> Prüfe alles ein zweites Mal gegen die Zeichnung. Jetzt erst Netzteil anschließen.</li>
+</ol>
+
+<h3>Programmieren</h3>
+<ol class="schritte">
+<li>Öffne <strong>Thonny</strong> (Startmenü → Entwicklung) oder ein Terminal mit <code>nano led1.py</code>.</li>
+<li>Tippe diesen Code:
+<pre><code>from gpiozero import LED
+from time import sleep
+
+led = LED(17)          # LED hängt an GPIO 17 (= Pin 11)
+
+while True:            # Endlosschleife
+    led.on()           # LED an
+    sleep(1)           # 1 Sekunde warten
+    led.off()          # LED aus
+    sleep(1)</code></pre></li>
+<li>Starte ihn: In Thonny die grüne Taste „Run“, im Terminal <code>python3 led1.py</code>. Beenden: <kbd>Strg</kbd>+<kbd>C</kbd>.</li>
+</ol>
+
+<div class="box tipp"><span class="titel">Geschafft!</span>
+<p>Deine LED blinkt im Sekundentakt. Probier gleich zwei Varianten aus: Ändere <code>sleep(1)</code> in <code>sleep(0.1)</code> für schnelles Blinken. Oder ersetze die ganze Schleife durch diese Kurzform:</p>
+<pre><code>from gpiozero import LED
+from signal import pause
+
+led = LED(17)
+led.blink()    # blinkt von allein im Hintergrund
+pause()        # Programm am Leben halten</code></pre></div>
+
+<div class="box warnung"><span class="titel">LED leuchtet nicht? Prüfliste</span>
+<ol>
+<li>Pi herunterfahren, dann die LED <strong>umdrehen</strong> (häufigster Fehler: falsche Richtung).</li>
+<li>Sitzt das Kabel auf <strong>Pin 11</strong> (nicht auf Pin 12 oder 10)?</li>
+<li>Ist die <strong>GND-Verbindung</strong> (Pin 9 → blaue Schiene → Spalte 11) komplett?</li>
+<li>Stecken Widerstand und LED in <strong>unterschiedlichen Spalten</strong>, die sich nur über Bein oder Brücke verbinden?</li>
+<li>Steckbrett-Löcher manchmal locker? Bein ein Stück weiter hineindrücken.</li>
+<li>Steht im Programm wirklich <code>LED(17)</code> (GPIO-Nummer) und nicht <code>LED(11)</code> (Pin-Nummer)?</li>
+</ol></div>
+
+<h2>Teil 2: Ampel</h2>
+<p>Baue die Schaltung dreimal auf (rot, gelb, grün). Jede LED bekommt ihren <strong>eigenen Widerstand</strong>. Alle Minusseiten (kurze Beine) gehen auf die <strong>gemeinsame blaue Schiene</strong>.</p>
+<table>
+<tr><th>LED</th><th>GPIO</th><th>Pin am Pi</th></tr>
+<tr><td>Rot</td><td>GPIO 17</td><td>Pin 11</td></tr>
+<tr><td>Gelb</td><td>GPIO 27</td><td>Pin 13</td></tr>
+<tr><td>Grün</td><td>GPIO 22</td><td>Pin 15</td></tr>
+<tr><td>GND (Minus)</td><td></td><td>Pin 9 (zur blauen Schiene)</td></tr>
+</table>
+<pre><code>from gpiozero import LED
+from time import sleep
+
+rot = LED(17)
+gelb = LED(27)
+gruen = LED(22)
+
+while True:
+    rot.on()
+    sleep(4)             # Rot: stehen
+    gelb.on()
+    sleep(1)             # Rot und Gelb: gleich geht's los
+    rot.off()
+    gelb.off()
+    gruen.on()
+    sleep(4)             # Grün: fahren
+    gruen.off()
+    gelb.on()
+    sleep(1.5)           # Gelb: Achtung
+    gelb.off()</code></pre>
+<p>Das ist exakt der Ablauf einer echten deutschen Ampel.</p>
+
+<h2>Teil 3: Lauflicht (Knight Rider)</h2>
+<p>Verwende 5 LEDs an GPIO 17, 27, 22, 23 und 24 (Pins 11, 13, 15, 16, 18). Wieder jede LED mit eigenem Widerstand.</p>
+<pre><code>from gpiozero import LED
+from time import sleep
+
+pins = (17, 27, 22, 23, 24)
+leds = [LED(p) for p in pins]
+
+while True:
+    # vor und zurück, ohne die Endpunkte doppelt
+    for led in leds + leds[-2:0:-1]:
+        led.on()
+        sleep(0.1)
+        led.off()</code></pre>
+
+<h2>Mach es zu deinem Projekt: Aufgaben</h2>
+<ul class="check">
+<li>Lass die LED in <strong>Morsezeichen</strong> „SOS“ blinken (kurz-kurz-kurz, lang-lang-lang, kurz-kurz-kurz).</li>
+<li>Lass eine LED <strong>sanft pulsieren</strong>. Tausche <code>LED</code> gegen <code>PWMLED</code> und rufe <code>led.pulse()</code> auf (statt <code>blink</code>).</li>
+<li>Baue eine <strong>Fußgängerampel</strong> mit zwei Lichtern (rot/grün).</li>
+<li>Füge einen Taster hinzu, der die Ampel auf Grün stellt. Die Taster-Anleitung steht in <a href="#p3-reaktion">Projekt 3</a>.</li>
+<li>Lass eine <strong>Zufalls-Lichtshow</strong> laufen. Tipp: <code>import random</code> und <code>random.choice(leds)</code>.</li>
+</ul>
+
+<div class="box info"><span class="titel">Aufräumen</span>
+<p>Fahre den Pi herunter, bevor du die Schaltung wieder abbaust. LEDs und Kabel kannst du für das nächste Projekt wiederverwenden.</p></div>
+</section>
+<section class="kapitel" id="p3-reaktion"><h1>Projekt 3: Reaktionsspiel mit Licht (für 2 Spieler)</h1>
+<p><span class="stufe">mittel</span> · Dauer: 60–90 Minuten · braucht: Pi mit Terminal oder Thonny (Weg 1 oder 2), LED-Starterset mit <strong>2 Tastern</strong>, 3 LEDs</p>
+
+<p>Zwei Spieler sitzen jeweils an einem Taster. Eine LED in der Mitte leuchtet nach einer Zufallszeit auf. Wer zuerst drückt, gewinnt. Wer zu früh drückt, verliert. Die Siegerlampe blinkt. Ideal für Vereinsabende (Tischtennis-Reaktion!) und Familienspiele.</p>
+
+<div class="box info"><span class="titel">Vorher machen</span>
+<p>Mach zuerst <a href="#p2-led">Projekt 2</a>. Dort lernst du Steckbrett, Widerstand und LED.</p></div>
+
+<h2>Das brauchst du</h2>
+<ul class="check">
+<li>3 LEDs: 1× <strong>Startlicht</strong> (z. B. grün), 1× für <strong>Spieler 1</strong> (z. B. rot), 1× für <strong>Spieler 2</strong> (z. B. blau oder gelb)</li>
+<li>3 Widerstände 330 Ω</li>
+<li>2 Taster (die kleinen mit 4 Beinen)</li>
+<li>Steckbrett und Jumper-Kabel</li>
+</ul>
+
+<h2>Wissen: Wie funktioniert ein Taster?</h2>
+<p>Ein Taster ist ein Schalter, der nur <strong>solange er gedrückt ist</strong> leitet. Wir verbinden ihn so, dass er beim Drücken einen GPIO-Pin mit GND verbindet. Das Programm erkennt dann „gedrückt“. Ein Widerstand ist hier nicht nötig, weil der Pi eingebaute Widerstände hat („Pull-up“), die gpiozero automatisch einschaltet.</p>
+<svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schaltplan: Taster zwischen GPIO und GND"><rect width="640" height="190" fill="#fff"/><polyline points="60,80 250,80" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="250" cy="80" r="5" fill="#222"/><circle cx="350" cy="80" r="5" fill="#222"/><line x1="250" y1="80" x2="340" y2="52" stroke="#222" stroke-width="3"/><rect x="285" y="26" width="30" height="16" rx="3" fill="#ddd" stroke="#222"/><line x1="300" y1="42" x2="300" y2="62" stroke="#222" stroke-width="2"/><polyline points="350,80 500,80 500,140 60,140" fill="none" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="80" r="6" fill="#b3123f"/><circle cx="60" cy="140" r="6" fill="#222"/><text x="60" y="62" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">GPIO 23 (Pin 16)</text><text x="60" y="165" font-size="13" text-anchor="start" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">GND (Minus)</text><text x="300" y="108" font-size="13" text-anchor="middle" fill="#1d1d22" font-weight="bold" font-family="system-ui,Segoe UI,Arial,sans-serif">Taster</text><text x="420" y="165" font-size="11" text-anchor="middle" fill="#5c5c66" font-weight="normal" font-family="system-ui,Segoe UI,Arial,sans-serif">Kein Widerstand nötig: der Pi hat einen eingebauten.</text></svg>
+
+<div class="box info"><span class="titel">So steckst du einen 4-Bein-Taster</span>
+<p>Stecke ihn <strong>über die Mittelrinne</strong> des Steckbretts (zwei Beine oben, zwei unten). Verbunden sind je zwei benachbarte Beine nach innen. Ein Kabel kommt auf ein <strong>oberes</strong> Bein, das andere auf das <strong>untere</strong> Bein <strong>diagonal gegenüber</strong>. <strong>Wenn der Taster immer „gedrückt“ erscheint oder nie reagiert: um 90° drehen.</strong></p></div>
+
+<h2>Pinbelegung</h2>
+<table>
+<tr><th>Bauteil</th><th>GPIO</th><th>Pin am Pi</th></tr>
+<tr><td>LED Start (Mitte)</td><td>GPIO 17</td><td>Pin 11</td></tr>
+<tr><td>LED Spieler 1 (links)</td><td>GPIO 27</td><td>Pin 13</td></tr>
+<tr><td>LED Spieler 2 (rechts)</td><td>GPIO 22</td><td>Pin 15</td></tr>
+<tr><td>Taster Spieler 1</td><td>GPIO 23</td><td>Pin 16</td></tr>
+<tr><td>Taster Spieler 2</td><td>GPIO 24</td><td>Pin 18</td></tr>
+<tr><td>GND (Minus)</td><td>–</td><td>Pin 9 → blaue Schiene</td></tr>
+</table>
+
+<h2>Aufbauen</h2>
+<div class="box stopp"><p>Pi herunterfahren und Netzteil abziehen!</p></div>
+<ol class="schritte">
+<li><strong>GND-Schiene:</strong> Kabel von Pin 9 zur blauen Schiene.</li>
+<li><strong>LEDs:</strong> Jede LED wie in Projekt 2: Pin → Widerstand → langes Bein, kurzes Bein → blaue Schiene. Drei Stück: Start (Pin 11), Spieler 1 (Pin 13), Spieler 2 (Pin 15).</li>
+<li><strong>Taster 1:</strong> Ein Bein per Kabel zu Pin 16, das diagonal gegenüberliegende zur blauen Schiene.</li>
+<li><strong>Taster 2:</strong> Ein Bein per Kabel zu Pin 18, das diagonal gegenüberliegende zur blauen Schiene.</li>
+<li><strong>Sortiere:</strong> Sitzt Taster 1 beim ersten Spieler (links), Taster 2 beim zweiten (rechts)? Beschrifte sie mit Klebestreifen.</li>
+<li>Alles gegen die Tabelle prüfen. Dann Netzteil anschließen.</li>
+</ol>
+
+<h2>Erst testen: Funktionieren die Taster?</h2>
+<pre><code>from gpiozero import Button
+from signal import pause
+
+b1 = Button(23)
+b2 = Button(24)
+
+b1.when_pressed = lambda: print("Spieler 1 gedrückt")
+b2.when_pressed = lambda: print("Spieler 2 gedrückt")
+pause()</code></pre>
+<p>Drücke die Taster: Im Terminal sollte jeweils der Text erscheinen. Beenden mit <kbd>Strg</kbd>+<kbd>C</kbd>.</p>
+
+<h2>Das Spiel</h2>
+<p>Speichere dies als <code>reaktion.py</code> und starte es mit <code>python3 reaktion.py</code>:</p>
+<pre><code>from gpiozero import LED, Button
+from time import sleep, time
+import random
+
+start = LED(17)
+led1 = LED(27)
+led2 = LED(22)
+knopf1 = Button(23)
+knopf2 = Button(24)
+
+punkte = [0, 0]
+
+def warten(sekunden):
+    """Wartet; gibt 1 oder 2 zurück, wenn jemand zu früh drückt."""
+    ende = time() + sekunden
+    while time() < ende:
+        if knopf1.is_pressed:
+            return 1
+        if knopf2.is_pressed:
+            return 2
+        sleep(0.01)
+    return 0
+
+def siegerlicht(nr):
+    led = led1 if nr == 1 else led2
+    for _ in range(8):
+        led.toggle()
+        sleep(0.15)
+    led.off()
+
+print("Reaktionsspiel! Wer zuerst nach dem grünen Licht drückt, gewinnt.")
+
+while True:
+    start.off()
+    input("Beide bereit? Enter drücken, dann Finger auf die Taster ... ")
+    zu_frueh = warten(random.uniform(2, 6))
+
+    if zu_frueh:
+        gewinner = 3 - zu_frueh
+        print(f"Spieler {zu_frueh} war zu früh!")
+    else:
+        start.on()
+        t0 = time()
+        gewinner = 0
+        while not gewinner:
+            if knopf1.is_pressed:
+                gewinner = 1
+            elif knopf2.is_pressed:
+                gewinner = 2
+            sleep(0.001)
+        zeit = (time() - t0) * 1000
+        print(f"Spieler {gewinner} gewinnt mit {zeit:.0f} Millisekunden!")
+        start.off()
+
+    punkte[gewinner - 1] += 1
+    print(f"Stand: Spieler 1 = {punkte[0]}, Spieler 2 = {punkte[1]}")
+    siegerlicht(gewinner)</code></pre>
+
+<h3>So läuft ein Spiel ab</h3>
+<ol class="schritte">
+<li>Beide Spieler legen den Finger <strong>auf</strong> den Taster, ohne zu drücken.</li>
+<li>Einer drückt <kbd>Enter</kbd> auf der Tastatur (oder ein Dritter).</li>
+<li>Nach 2 bis 6 Sekunden Zufallszeit leuchtet die <strong>mittlere LED</strong>. <strong>Sofort drücken!</strong></li>
+<li>Der Sieger bekommt einen Punkt, seine LED blinkt, die Reaktionszeit steht am Bildschirm.</li>
+<li>Wer <strong>vor</strong> dem Licht drückt, hat einen Fehlstart. Der andere gewinnt.</li>
+</ol>
+
+<div class="box tipp"><span class="titel">Wusstest du?</span>
+<p>Eine durchschnittliche Reaktionszeit liegt bei etwa 200 bis 250 Millisekunden. Wer unter 180 ms liegt, ist sehr gut. Mit etwas Übung wirst du schneller.</p></div>
+
+<h2>Ideen zum Weiterbauen</h2>
+<ul class="check">
+<li><strong>Best of 5:</strong> Das Spiel endet, wenn jemand 3 Punkte hat. Du brauchst eine Abfrage <code>if max(punkte) == 3: break</code>.</li>
+<li>Ein <strong>Summer (Buzzer)</strong> an GPIO 25 gibt zusätzlich einen Ton aus (<code>from gpiozero import Buzzer</code>). Aktive Buzzer haben zwei Beine und brauchen keinen Widerstand.</li>
+<li>Ersetze das Enter-Drücken durch einen <strong>dritten Taster</strong> als Startknopf.</li>
+<li>Speichere die <strong>Bestzeit</strong> in einer Datei.</li>
+<li>Baue alles in eine <strong>Pappschachtel</strong> mit Löchern für Taster und LEDs.</li>
+<li>Frag eine KI (<a href="#weg3">Weg 3</a>), wie du eine <strong>Mehrspieler-Variante mit 4 Tastern</strong> baust.</li>
+</ul>
+
+<div class="box warnung"><span class="titel">Es klappt nicht?</span>
+<ul>
+<li><strong>Ein Taster löst von allein aus:</strong> Taster um 90° drehen (Beine gegenüber).</li>
+<li><strong>Nichts passiert beim Drücken:</strong> Kabel prüfen; macht der Testcode oben etwas?</li>
+<li><strong>LED bleibt dunkel:</strong> Siehe die Prüfliste in <a href="#p2-led">Projekt 2</a>.</li>
+<li><strong>Fehler „GPIO busy“ / „already in use“:</strong> Ein altes Programm läuft noch. Beende alle Python-Fenster oder starte den Pi neu.</li>
+</ul></div>
+</section>
+<section class="kapitel" id="p4-retro"><h1>Projekt 4: Retro-Spielekonsole</h1>
+<p><span class="stufe">leicht bis mittel</span> · Dauer: 45 Minuten · braucht: <strong>eine zweite SD-Karte</strong> (oder die erste neu beschreiben), Monitor/Fernseher, USB-Gamepad (oder Tastatur)</p>
+
+<p>Aus dem Pi wird eine Konsole für Spiele der 80er und 90er Jahre: Nintendo (NES, SNES, Game Boy), Sega Mega Drive, Atari, alte Arcade-Automaten und viele mehr. Die Software dafür heißt <strong>RetroPie</strong> und ist kostenlos.</p>
+
+<div class="box stopp"><span class="titel">Rechtliches: bitte lesen</span>
+<p>Die Emulatoren (die Programme, die alte Konsolen nachbilden) sind legal. Die <strong>Spiele selbst sind aber urheberrechtlich geschützt</strong>. Spiele einfach aus dem Internet laden, die dir nicht gehören, ist <strong>illegal</strong>, auch wenn es viele Seiten anbieten. Legal sind:</p>
+<ul>
+<li><strong>Freie Spiele und „Homebrew“</strong>: neue Spiele für alte Konsolen, die Fans kostenlos anbieten (z. B. auf <code>itch.io</code>, Suche nach „NES homebrew“ oder „Game Boy homebrew“).</li>
+<li>Spiele, die auf der Seite des Rechteinhabers ausdrücklich freigegeben wurden.</li>
+</ul></div>
+
+<h2>Schritt 1: RetroPie auf die SD-Karte schreiben</h2>
+<ol class="schritte">
+<li>Starte den <strong>Raspberry Pi Imager</strong> am PC (siehe <a href="#weg1">Weg 1, Teil A</a>).</li>
+<li>Gerät: <strong>Raspberry Pi 4</strong>.</li>
+<li>Betriebssystem: <strong>Emulation and game OS</strong> (Emulation und Spiele) → <strong>RetroPie</strong> → die Version für <strong>Pi 4/400</strong> auswählen.</li>
+<li>Speicher: SD-Karte wählen. <strong>Achtung: Alles darauf wird gelöscht!</strong></li>
+<li>Schreiben, warten, Karte auswerfen.</li>
+</ol>
+
+<h2>Schritt 2: Starten und Gamepad einrichten</h2>
+<ol class="schritte">
+<li>Karte in den Pi, Monitor an <strong>HDMI 0</strong>, Gamepad in USB, Netzteil zuletzt.</li>
+<li>Der erste Start dauert etwas länger (Dateisystem wird erweitert). Du siehst später den Startbildschirm „EmulationStation“.</li>
+<li>Der Pi fragt: <strong>„Configure Input“</strong>. Halte eine beliebige Taste deines Gamepads gedrückt. Danach fragt dich ein Assistent nacheinander nach den Tasten: Richtungen, A, B, X, Y, Start, Select. Folge einfach den Anweisungen auf dem Bildschirm. Tasten, die dein Pad nicht hat, überspringst du mit einer Taste halten.</li>
+<li>Gamepad-Funktion testen: Mit Pfeiltasten durch die Menüs und mit A bestätigen.</li>
+</ol>
+
+<h2>Schritt 3: Mit dem Internet verbinden (WLAN)</h2>
+<ol class="schritte">
+<li>Drücke im Hauptmenü <strong>Start</strong> → <strong>Configuration/Menu</strong> → <strong>Wifi</strong> (WLAN) oder gehe zu <strong>RetroPie</strong> → <strong>Wifi</strong>.</li>
+<li>Wähle dein WLAN und gib das Passwort mit der virtuellen Tastatur ein.</li>
+<li>Alternativ: LAN-Kabel anstecken, dann ist nichts einzustellen.</li>
+</ol>
+<p>Nur im Heimnetz hat das Vorteile: Du kannst Spiele bequem vom PC hinüberkopieren.</p>
+
+<h2>Schritt 4: Spiele hinzufügen</h2>
+<p>RetroPie sortiert Spiele in <strong>Ordnern nach Konsole</strong> (z. B. <code>nes</code>, <code>snes</code>, <code>gb</code>, <code>megadrive</code>).</p>
+<h3>Möglichkeit A: Per Netzwerk (empfohlen)</h3>
+<ol class="schritte">
+<li>Der Pi und dein PC müssen im selben WLAN sein.</li>
+<li>Öffne am Windows-PC den Explorer und tippe in die Adresszeile: <code>\\retropie</code> (Mac: Finder → Gehe zu → Mit Server verbinden → <code>smb://retropie</code>).</li>
+<li>Öffne den Ordner <strong>roms</strong> und darin den Ordner der Konsole, z. B. <strong>nes</strong>.</li>
+<li>Kopiere die Spieldatei hinein (Endung z. B. <code>.nes</code>, <code>.sfc</code>, <code>.gb</code>, oft in einer <code>.zip</code>).</li>
+<li>Starte <strong>EmulationStation</strong> neu: Taste <strong>Start</strong> → <strong>Quit</strong> → <strong>Restart EmulationStation</strong>. Die neue Konsole erscheint jetzt im Hauptmenü.</li>
+</ol>
+<h3>Möglichkeit B: Per USB-Stick</h3>
+<p>Stecke einen USB-Stick in den Pi. Beim ersten Mal legt RetroPie einen Ordner <code>retropie</code> mit Unterordnern an. Stecke den Stick danach in den PC, kopiere deine Spiele in <code>retropie/roms/...</code> und stecke ihn zurück. Der Pi kopiert sie dann auf die SD-Karte.</p>
+
+<div class="box tipp"><span class="titel">Wo bekomme ich legale Spiele?</span>
+<ul>
+<li>Im Konfigurationsmenü von <strong>RetroArch</strong> gibt es den <strong>„Online Updater → Content Downloader“</strong> mit kostenlosen freien Spielen.</li>
+<li><code>itch.io</code>, Filter „Free“ und Plattform „NES/SNES/Game Boy“.</li>
+<li>Wenn du alte Konsolen und Spielmodule zuhause hast: Frag, wie die Rechtslage für eigene Sicherungskopien ist. Sie ist in Deutschland kompliziert.</li>
+</ul></div>
+
+<h2>Tasten-Kombinationen im Spiel</h2>
+<table>
+<tr><th>Wunsch</th><th>Taste</th></tr>
+<tr><td>Zurück zum Menü</td><td><strong>Select + Start</strong> gleichzeitig halten</td></tr>
+<tr><td>RetroArch-Menü im Spiel</td><td><strong>Select + X</strong></td></tr>
+<tr><td>Spielstand speichern / laden</td><td>Select + rechte Schultertaste / Select + linke Schultertaste (nicht jedes Pad hat Schultertasten, dann im RetroArch-Menü)</td></tr>
+</table>
+
+<h2>Alternative: Batocera</h2>
+<p>Im Imager unter <strong>Emulation and game OS</strong> gibt es auch <strong>Batocera</strong>. Es wirkt moderner und hat eine einfachere Bedienung, besonders bei vielen verschiedenen Controllern. Die Grundschritte sind gleich (SD-Karte beschreiben, Pi starten, Controller einrichten, Spiele ins Netzwerk-Verzeichnis <code>\\batocera\share\roms</code> kopieren).</p>
+
+<h2>Zurück zu Raspberry Pi OS</h2>
+<p>Mit einer zweiten SD-Karte ist das leicht: Pi ausschalten, Karte tauschen, einschalten. Wenn du die Karte neu beschreibst, ist RetroPie weg.</p>
+
+<div class="box info"><span class="titel">Tipp für den Verein</span>
+<p>Eine Retro-Konsole am Fernseher im Vereinsheim, mit zwei Gamepads, ist ein beliebter Hingucker.</p></div>
+</section>
+<section class="kapitel" id="p5-pihole"><h1>Projekt 5: Werbeblocker fürs ganze WLAN (Pi-hole)</h1>
+<p><span class="stufe">mittel</span> · Dauer: 45 Minuten · braucht: einen laufenden Pi (Weg 2 reicht, Raspberry Pi OS Lite genügt), besser mit <strong>LAN-Kabel</strong>, Zugang zum Router</p>
+
+<p><strong>Pi-hole</strong> ist ein Programm, das Werbung und Tracker blockiert, bevor sie auf deinem Gerät ankommen. Es wirkt für <strong>alle Geräte im Haus</strong>: Handys, Laptops, Smart-TVs, Konsolen. Du brauchst keine Browser-Erweiterung. Pi-hole ersetzt dabei die Namensauskunft („DNS“, das Telefonbuch des Internets) und beantwortet Anfragen an Werbeserver einfach nicht.</p>
+
+<div class="box warnung"><span class="titel">Bitte vorher lesen</span>
+<ul>
+<li>Wenn der Pi ausfällt oder aus ist, <strong>haben alle Geräte im Netz kein Internet</strong>, sobald der Router auf den Pi zeigt. Sag deiner Familie vorher Bescheid.</li>
+<li>Manche Seiten und Apps funktionieren nicht mehr, wenn ihre Werbe- oder Tracking-Adresse blockiert ist. Dann kannst du sie in Pi-hole freigeben (siehe unten).</li>
+<li><strong>Teste zuerst nur mit einem einzigen Gerät</strong> (siehe Schritt 4), bevor du das ganze Haus umstellst.</li>
+</ul></div>
+
+<h2>Schritt 1: Pi vorbereiten</h2>
+<ol class="schritte">
+<li>Richte den Pi nach <a href="#weg2">Weg 2</a> ein (Raspberry Pi OS Lite reicht) und verbinde dich per SSH.</li>
+<li>Aktualisiere:
+<pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre></li>
+<li><strong>Feste IP-Adresse geben:</strong> Der Pi muss immer unter derselben Adresse erreichbar sein. Am einfachsten im Router. Bei der FritzBox: <code>fritz.box</code> → <strong>Heimnetz → Netzwerk</strong> → beim Pi auf den Stift klicken → Haken bei „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ → OK. Notiere die IP (z. B. <code>192.168.178.45</code>).</li>
+</ol>
+
+<h2>Schritt 2: Pi-hole installieren</h2>
+<ol class="schritte">
+<li>Der offizielle Installer wird mit einer Zeile gestartet (die Seite <code>pi-hole.net</code> zeigt dieselbe Zeile):
+<pre><code>curl -sSL https://install.pi-hole.net | bash</code></pre>
+<div class="box info"><p>Diese Methode lädt ein Skript aus dem Netz und führt es sofort aus. Das ist nur sicher, wenn die Quelle vertrauenswürdig ist. Hier ist es die offizielle Pi-hole-Adresse. Prüfe, dass du <code>install.pi-hole.net</code> exakt so schreibst.</p></div></li>
+<li>Ein blauer Textbildschirm führt dich durch die Installation. Bedienung: <kbd>Pfeiltasten</kbd>, <kbd>Leertaste</kbd> zum Auswählen, <kbd>Enter</kbd> zum Bestätigen. Wähle:
+<ul>
+<li><strong>Schnittstelle:</strong> die Netzwerkkarte, die du benutzt (<code>eth0</code> bei LAN-Kabel, <code>wlan0</code> bei WLAN).</li>
+<li><strong>Upstream-DNS:</strong> z. B. Quad9 oder Cloudflare. Beides geht. Die Auswahl entscheidet, wer deine nicht blockierten Anfragen beantwortet.</li>
+<li><strong>Blockliste:</strong> die Standardliste lassen.</li>
+<li><strong>Admin-Oberfläche installieren:</strong> Ja.</li>
+<li><strong>Anfragen protokollieren:</strong> Ja (die Statistik ist ja der Spaß). Wenn dir der Datenschutz im Haushalt wichtig ist, wähle „Anonym“.</li>
+</ul></li>
+<li>Am Ende zeigt der Installer die <strong>Adresse der Oberfläche</strong> und gegebenenfalls ein <strong>Passwort</strong>. Du kannst ein eigenes setzen:
+<pre><code>sudo pihole setpassword</code></pre></li>
+</ol>
+
+<h2>Schritt 3: Oberfläche öffnen</h2>
+<p>Tippe am Laptop in den Browser: <code>http://192.168.178.45/admin</code> (deine IP einsetzen). Melde dich mit dem Passwort an. Du siehst ein Dashboard mit Diagrammen über Anfragen und blockierte Anfragen.</p>
+
+<h2>Schritt 4: Erst an einem Gerät testen</h2>
+<ol class="schritte">
+<li>Am <strong>Windows-PC</strong>: Einstellungen → Netzwerk &amp; Internet → WLAN (oder Ethernet) → deine Verbindung → <strong>DNS-Serverzuweisung → Bearbeiten → Manuell</strong> → IPv4 an → bevorzugter DNS-Server: <strong>die IP deines Pi</strong>. Speichern.</li>
+<li>Öffne eine Zeitungsseite mit viel Werbung. Es sollten weniger Anzeigen erscheinen.</li>
+<li>Schau ins Dashboard: Die Zahl „Blocked Queries“ sollte steigen.</li>
+<li>Wenn etwas kaputt geht, setze die DNS-Einstellung am PC wieder auf „Automatisch (DHCP)“.</li>
+</ol>
+
+<h2>Schritt 5: Für das ganze Netz einschalten (FritzBox)</h2>
+<ol class="schritte">
+<li><code>fritz.box</code> → <strong>Heimnetz → Netzwerk → Netzwerkeinstellungen → IPv4-Adressen</strong>.</li>
+<li>Trage bei <strong>„Lokaler DNS-Server“</strong> die IP deines Pi ein. Speichern.</li>
+<li>Die Geräte übernehmen die Einstellung, wenn sie sich neu mit dem WLAN verbinden (manchmal erst nach einigen Stunden). Ein WLAN-Aus/Ein am Handy beschleunigt das.</li>
+<li><strong>Notausgang:</strong> Wenn irgendetwas nicht funktioniert, trage dort die Router-Adresse (<code>192.168.178.1</code>) oder lösche den Eintrag. Alles läuft dann wieder ohne Pi.</li>
+</ol>
+<div class="box info"><p>Bei anderen Routern heißt der Eintrag oft „DNS-Server“ im DHCP-Bereich. Suche im Handbuch nach „DNS“ und „DHCP“. Manche Handys und Programme nutzen eigene DNS-Server („Private DNS“, „DNS over HTTPS“) und umgehen Pi-hole. Das ist Absicht und kann ausgeschaltet werden.</p></div>
+
+<h2>Wenn eine Seite nicht geht</h2>
+<ol class="schritte">
+<li>Öffne das Pi-hole-Dashboard → <strong>Query Log</strong> (Abfrageprotokoll).</li>
+<li>Suche die rot markierten, blockierten Einträge der Seite, die nicht funktioniert.</li>
+<li>Klicke bei dem betroffenen Eintrag auf <strong>Allow</strong> (Erlauben).</li>
+</ol>
+
+<h2>Pflege</h2>
+<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+pihole -up</code></pre>
+<p>Die Blocklisten aktualisiert Pi-hole wöchentlich von allein.</p>
+
+<div class="box tipp"><span class="titel">Das Ergebnis</span>
+<p>Du siehst im Dashboard live, welche Geräte im Haus wie viel „telefonieren“. Das ist oft eine Überraschung: Ein Smart-TV sendet zum Beispiel hunderte Anfragen am Tag.</p></div>
+</section>
+<section class="kapitel" id="p6-kodi"><h1>Projekt 6: Mediacenter für den Fernseher (Kodi)</h1>
+<p><span class="stufe">leicht</span> · Dauer: 45 Minuten · braucht: <strong>zweite SD-Karte</strong>, Fernseher mit HDMI, Micro-HDMI-Kabel, am besten LAN-Kabel oder WLAN, optional USB-Stick mit Filmen/Fotos/Musik</p>
+
+<p>Mit <strong>Kodi</strong> wird der Pi zur Schaltzentrale für den Fernseher: eigene Filme, Fotos und Musik abspielen, Mediatheken von ARD, ZDF und anderen, Radio. Das Betriebssystem dafür heißt <strong>LibreELEC</strong>. Es ist schlank und startet direkt in Kodi.</p>
+
+<h2>Schritt 1: LibreELEC auf die SD-Karte schreiben</h2>
+<ol class="schritte">
+<li>Starte den <strong>Raspberry Pi Imager</strong> am PC.</li>
+<li>Gerät: <strong>Raspberry Pi 4</strong>.</li>
+<li>Betriebssystem: <strong>Media player OS</strong> → <strong>LibreELEC</strong> → die Version für <strong>Raspberry Pi 4/400</strong>.</li>
+<li>SD-Karte wählen (<strong>alle Daten darauf werden gelöscht</strong>), schreiben, auswerfen.</li>
+</ol>
+
+<h2>Schritt 2: Starten</h2>
+<ol class="schritte">
+<li>Karte in den Pi. Micro-HDMI-Kabel in <strong>HDMI 0</strong>, anderes Ende in den Fernseher. Falls du ein LAN-Kabel hast: in Pi und Router.</li>
+<li>Netzteil zuletzt anschließen. Beim ersten Mal richtet LibreELEC sich ein (1 bis 3 Minuten, einmal Neustart).</li>
+<li>Ein <strong>Einrichtungsassistent</strong> fragt dich nach Sprache, Computername, Netzwerk (WLAN auswählen, Passwort eingeben) und ob SSH/Samba aktiviert werden sollen. Samba ist praktisch, um Dateien vom PC zu kopieren.</li>
+<li>Danach erscheint die Kodi-Oberfläche mit Menüs wie „Filme“, „Fernsehen“, „Musik“ und „Add-ons“.</li>
+</ol>
+
+<h2>Schritt 3: Bedienen</h2>
+<p>Es gibt mehrere Möglichkeiten:</p>
+<ul>
+<li><strong>Fernbedienung des Fernsehers</strong> (über HDMI-CEC): Bei den meisten Fernsehern funktioniert das automatisch. Teste einfach die Pfeiltasten und OK.</li>
+<li><strong>USB-Tastatur und -Maus:</strong> Pfeile, Enter, Backspace/Esc für zurück.</li>
+<li><strong>Handy als Fernbedienung:</strong> Aktiviere in Kodi <strong>Einstellungen (Zahnrad) → Dienste → Steuerung → „Fernsteuerung über HTTP zulassen“</strong>. Installiere am Handy die kostenlose <strong>„Kodi Remote“</strong>-App (die offizielle Fernbedienungs-App der Kodi-Stiftung) oder die App <strong>„Kore“</strong> und verbinde sie mit der IP des Pi.</li>
+</ul>
+
+<h2>Schritt 4: Eigene Filme und Fotos abspielen</h2>
+<ol class="schritte">
+<li><strong>USB-Stick</strong> mit Filmen oder Fotos in den Pi stecken.</li>
+<li>In Kodi: <strong>Videos → Dateien → Videos hinzufügen → Durchsuchen</strong> und den Stick wählen. Bei „Bilder“ und „Musik“ geht es genauso.</li>
+<li>Kodi fragt, was für Inhalte es sind (Filme, Serien oder „Keine“). Wähle „Keine“, wenn es nur ein Ordner mit Privatvideos ist.</li>
+</ol>
+<p>Alternativ kannst du am PC im Netzwerk auf <code>\\libreelec</code> zugreifen (wenn Samba an ist) und Dateien in die Ordner kopieren.</p>
+
+<h2>Schritt 5: Mediatheken und Add-ons</h2>
+<ol class="schritte">
+<li>Gehe zu <strong>Add-ons → Aus Repository installieren → Kodi-Add-on-Repository → Video-Add-ons</strong>.</li>
+<li>Suche nach Angeboten wie Mediatheken öffentlich-rechtlicher Sender oder nach Podcasts, Radio und Wetter.</li>
+<li>Tippe auf ein Add-on, dann <strong>Installieren</strong>.</li>
+</ol>
+
+<div class="box stopp"><span class="titel">Finger weg von Piraten-Add-ons</span>
+<p>Im Internet gibt es viele Anleitungen, die dazu raten, „Filme und Serien gratis“ per Add-on zu streamen. Das sind meist <strong>illegale Quellen</strong>, und die zugehörigen Repositories sind oft mit <strong>Schadsoftware</strong> verseucht. Bleib beim offiziellen Kodi-Add-on-Repository.</p></div>
+
+<h2>Schalten zwischen Projekten</h2>
+<p>LibreELEC startet immer nur Kodi. Wenn du wieder Raspberry Pi OS willst, tauschst du die SD-Karte.</p>
+
+<h2>Wenn es nicht klappt</h2>
+<ul>
+<li><strong>Kein Bild:</strong> Kabel an HDMI 0? Fernseher auf der richtigen Quelle? Der Pi sollte bei Neustart auch ein Startbild zeigen.</li>
+<li><strong>Kein Ton:</strong> Einstellungen → System → Audio → „Audioausgabegerät“ auf HDMI stellen.</li>
+<li><strong>Filme ruckeln:</strong> Sehr hochaufgelöste Videos (4K, hohe Bitrate) vom USB-Stick brauchen viel. Probiere ein 1080p-Video.</li>
+<li><strong>WLAN verbindet nicht:</strong> Im Menü <strong>LibreELEC → Netzwerk</strong> neu einrichten. Mit LAN-Kabel läuft es oft besser.</li>
+</ul>
+</section>
+<section class="kapitel" id="p7-scratch"><h1>Projekt 7: Tischtennis-Spiel selber programmieren (Scratch)</h1>
+<p><span class="stufe">leicht</span> · Dauer: 45–60 Minuten · braucht: Pi mit Desktop (Weg 1) und Internet · keine Vorkenntnisse</p>
+
+<p>Mit <strong>Scratch</strong> programmierst du, indem du bunte Blöcke zusammensteckst. Kein Tippen, keine Fehler durch Tippfehler. Wir bauen ein kleines <strong>Tischtennis-Spiel</strong> („Pong“): Du bewegst den Schläger mit der Maus und musst den Ball abwehren. Je länger du durchhältst, desto mehr Punkte.</p>
+
+<h2>Scratch öffnen</h2>
+<ol class="schritte">
+<li>Öffne den Browser (Chromium) und gehe auf <code>scratch.mit.edu</code>. Klicke auf <strong>Erstellen</strong>. Ein Konto brauchst du zum Ausprobieren nicht.</li>
+<li>Oder nutze die Offline-Version: Startmenü → Einstellungen → <strong>Add/Remove Software</strong> → Suche „Scratch 3“ → installieren. Dann findest du sie unter „Programmierung“.</li>
+<li>Stelle oben die Sprache auf <strong>Deutsch</strong> (Weltkugel-Symbol).</li>
+</ol>
+
+<div class="box info"><span class="titel">Das Scratch-Fenster</span>
+<ul>
+<li><strong>Links</strong>: die Blockpaletten (Bewegung, Aussehen, Klang, Ereignisse, Steuerung, Fühlen, Operatoren, Variablen).</li>
+<li><strong>Mitte</strong>: der Bereich, in den du die Blöcke ziehst (das „Skript“).</li>
+<li><strong>Rechts oben</strong>: die Bühne, auf der das Spiel läuft, mit grüner Flagge zum Starten und rotem Knopf zum Stoppen.</li>
+<li><strong>Rechts unten</strong>: deine Figuren („Objekte“).</li>
+</ul></div>
+
+<h2>Schritt 1: Figuren und Hintergrund</h2>
+<ol class="schritte">
+<li>Klicke bei den Figuren auf das Symbol „Objekt wählen“ (Katzen-Symbol unten rechts) und suche <strong>„Ball“</strong>. Wähle ihn.</li>
+<li>Wähle ebenso <strong>„Paddle“</strong> als zweites Objekt. Die Katze kannst du löschen (rechts oben am Symbol auf das Mülleimer-Zeichen).</li>
+<li>Wähle einen <strong>Hintergrund</strong> (Symbol unten rechts), z. B. „Wall 1“ oder „Blue Sky“ in Sport/Weltraum.</li>
+<li>Stelle bei beiden Objekten die <strong>Größe</strong> auf etwa 50 % (Feld „Größe“ im Objektbereich). Der Ball ist sonst zu groß.</li>
+</ol>
+
+<h2>Schritt 2: Der Schläger folgt der Maus</h2>
+<p>Klicke auf das Objekt <strong>Paddle</strong> und setze dort diese Blöcke zusammen:</p>
+<pre><code>Wenn die grüne Flagge angeklickt                 [Ereignisse]
+gehe zu x: 0 y: -140                              [Bewegung]
+wiederhole fortlaufend                             [Steuerung]
+    setze x auf ( Maus x-Position )               [Bewegung / Fühlen]</code></pre>
+<p>Starte mit der grünen Flagge und bewege die Maus. Der Schläger sollte folgen.</p>
+
+<h2>Schritt 3: Punkte-Zähler</h2>
+<ol class="schritte">
+<li>Gehe zu <strong>Variablen</strong> → „Neue Variable“ → Name: <code>Punkte</code>, für alle Objekte.</li>
+</ol>
+
+<h2>Schritt 4: Der Ball fliegt und prallt ab</h2>
+<p>Klicke auf das Objekt <strong>Ball</strong> und baue:</p>
+<pre><code>Wenn die grüne Flagge angeklickt
+setze Punkte auf 0
+gehe zu x: 0 y: 60
+setze Richtung auf ( Zufallszahl von 135 bis 225 )     [zeigt nach unten]
+wiederhole fortlaufend
+    gehe 6er-Schritt
+    pralle vom Rand ab
+    falls &lt; Paddle wird berührt? &gt; dann
+        ändere Punkte um 1
+        setze Richtung auf ( ( 180 - Richtung ) + ( Zufallszahl von -10 bis 10 ) )
+        gehe 12er-Schritt
+    falls &lt; y-Position &lt; -158 &gt; dann
+        sage ( Verbinde "Game over! Punkte: " Punkte ) für 3 Sekunden
+        stoppe alle</code></pre>
+
+<div class="box info"><span class="titel">Was ist was?</span>
+<ul>
+<li><strong>Richtung 180°</strong> heißt in Scratch „nach unten“. Mit Zufall zwischen 135 und 225 fliegt der Ball also zufällig schräg abwärts.</li>
+<li><strong>180 − Richtung</strong> ist der Trick für das Abprallen von einer waagerechten Fläche (wie dem Schläger).</li>
+<li><strong>„falls … dann“</strong> findest du unter Steuerung, „Paddle wird berührt?“ unter Fühlen, „kleiner als“ unter Operatoren, „y-Position“ unter Bewegung. „Verbinde“ ist ein Operatoren-Block.</li>
+</ul></div>
+
+<h2>Schritt 5: Testen und feintunen</h2>
+<ul class="check">
+<li><strong>Ball zu langsam oder zu schnell?</strong> Ändere die Zahl bei „gehe 6er-Schritt“.</li>
+<li><strong>Ball bleibt im Schläger kleben?</strong> Erhöhe den Schritt beim Treffer (z. B. von 12 auf 20).</li>
+<li><strong>Ball fliegt unten durch, ohne „Game over“?</strong> Passe den Wert −158 an (beim Ball die y-Position beobachten und etwas darunter wählen).</li>
+<li><strong>Zu schwer?</strong> Mach den Schläger größer: Objekt Paddle → Größe 80 %.</li>
+</ul>
+
+<h2>Erweiterungen (zum selber Tüfteln)</h2>
+<ul class="check">
+<li><strong>Der Ball wird immer schneller.</strong> Lege eine Variable <code>Tempo</code> an (Start: 6). Bei jedem Treffer „ändere Tempo um 0,5“ und benutze „gehe ( Tempo ) er-Schritt“.</li>
+<li><strong>Sound.</strong> Beim Treffer „spiele Klang Pop“ (Klänge → Klang hinzufügen).</li>
+<li><strong>Zwei Spieler.</strong> Zweiter Schläger oben, gesteuert mit den Tasten <kbd>A</kbd> und <kbd>D</kbd> (Block „Wenn Taste a gedrückt“ → „ändere x um −10“). Der Ball wird dann von beiden abgewehrt.</li>
+<li><strong>Bestenliste.</strong> Eine zweite Variable <code>Rekord</code>, die nur steigt (falls Punkte &gt; Rekord, dann setze Rekord auf Punkte).</li>
+<li><strong>Eigenes Aussehen.</strong> Zeichne den Schläger im Mal-Editor als roten Tischtennisschläger und den Ball als kleinen weißen Zelluloidball.</li>
+</ul>
+
+<h2>Speichern</h2>
+<p>Im Menü <strong>Datei → Auf deinem Computer speichern</strong> bekommst du eine Datei (<code>.sb3</code>). Mit einem Scratch-Konto (kostenlos, mit Elternerlaubnis ab 13 Jahren, darunter nur mit Eltern) kannst du dein Spiel auch online speichern und mit Freunden teilen.</p>
+
+<div class="box tipp"><span class="titel">Und weiter?</span>
+<p>Wenn Scratch dir Spaß macht, probiere <a href="#p3-reaktion">Projekt 3</a>: Dort baust du das gleiche Prinzip als echtes Spiel mit Lampen und Tastern und mit Python statt Blöcken.</p></div>
+</section>
+<section class="kapitel" id="hilfe"><h1>Wenn etwas nicht klappt</h1>
+
+<p>Keine Sorge: Bei fast jedem hakt es irgendwo. Die Ursache ist fast immer eine Kleinigkeit. Gehe die Listen von oben nach unten durch.</p>
+
+<div class="box tipp"><span class="titel">Die Faustregel</span>
+<p>Ändere immer <strong>nur eine Sache</strong> und teste dann. So findest du heraus, was geholfen hat.</p></div>
+
+<h2>Der Pi startet nicht (kein Bild)</h2>
+<table>
+<tr><th>Beobachtung</th><th>Mögliche Ursache und Lösung</th></tr>
+<tr><td>Rote LED <strong>aus</strong></td><td>Kein Strom. Netzteil sitzt fest im <strong>USB-C</strong>-Anschluss? Steckdose geprüft? Anderes Netzteil probieren (5 V / 3 A).</td></tr>
+<tr><td>Rote LED an, grüne LED <strong>bleibt aus</strong></td><td>Der Pi findet nichts Startfähiges auf der SD-Karte. Karte ganz eingesteckt (Kontakte Richtung Platine)? Karte am PC mit dem Imager <strong>neu beschreiben</strong>.</td></tr>
+<tr><td>Grüne LED flackert, Bildschirm schwarz</td><td>Monitor-Kabel an der Buchse <strong>HDMI 0</strong> (die neben dem USB-C-Anschluss)? Richtige Quelle am Monitor eingestellt? Kabel wirklich <strong>micro-HDMI</strong>? Neustart: erst Netzteil trennen, 10 Sekunden warten, wieder anschließen.</td></tr>
+<tr><td>Regenbogen-Bildschirm bleibt stehen</td><td>Karte beschädigt oder falsches System geschrieben. Karte neu beschreiben (im Imager „Raspberry Pi 4“ und ein 64-Bit-System wählen).</td></tr>
+<tr><td>Blitz-Symbol oben rechts auf dem Bildschirm</td><td><strong>Zu wenig Strom!</strong> Anderes Netzteil (offiziell, 5,1 V / 3 A), kürzeres USB-Kabel. Stromhungrige USB-Geräte abziehen.</td></tr>
+<tr><td>Bildschirm zeigt „no signal“ oder Text, dann schwarz</td><td>In Raspberry Pi OS läuft ein Bildschirmschoner. Maus bewegen oder Taste drücken. Sonst Kabel an HDMI 0.</td></tr>
+</table>
+
+<h2>Tastatur, Maus, Bildschirm</h2>
+<table>
+<tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td>Falsche Zeichen auf der Tastatur (z. B. Y und Z vertauscht, @ nicht auffindbar)</td><td>Startmenü → Einstellungen → <strong>Tastatur</strong> → Layout auf <strong>Deutsch</strong>. Oder im Terminal: <code>sudo raspi-config</code> → Localisation Options → Keyboard.</td></tr>
+<tr><td>Bild ist kleiner oder hat schwarze Ränder</td><td>Startmenü → Einstellungen → <strong>Bildschirmkonfiguration</strong> → Auflösung wählen (z. B. 1920×1080).</td></tr>
+<tr><td>Maus reagiert nicht</td><td>Anderen USB-Anschluss probieren. Funk-Mäuse: Batterien prüfen.</td></tr>
+</table>
+
+<h2>WLAN und Netzwerk</h2>
+<table>
+<tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td>Pi hängt nicht im WLAN</td><td>Passwort und Name genau prüfen (Groß-/Kleinschreibung!). Land auf <strong>DE</strong> stellen. Der Pi 4 beherrscht 2,4 und 5 GHz, aber WLAN-Namen mit Sonderzeichen können Probleme machen. Zum Test <strong>LAN-Kabel</strong> anstecken.</td></tr>
+<tr><td>SSH: „Could not resolve hostname“</td><td>Warte 5 Minuten. Suche die IP im Router (<a href="#weg2">Weg 2, Teil C</a>) und nimm sie statt des Namens.</td></tr>
+<tr><td>SSH: „Connection refused“</td><td>SSH ist nicht eingeschaltet. Einmal die Karte neu mit dem Imager beschreiben und SSH aktivieren. Oder mit Monitor: <code>sudo raspi-config</code> → Interface Options → SSH → Yes.</td></tr>
+<tr><td>SSH: „Permission denied“</td><td>Benutzername oder Passwort falsch. Beim Passworttippen erscheinen keine Zeichen, das ist normal. Bei Ausnahmefällen: Karte neu beschreiben.</td></tr>
+<tr><td>SSH: „WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED“</td><td>Du hast die Karte neu beschrieben, der Pi hat einen neuen Schlüssel. Auf dem PC: <code>ssh-keygen -R mein-pi.local</code> (oder die IP) und neu verbinden.</td></tr>
+<tr><td>Keine Verbindung zum Internet</td><td>Router prüfen. <code>ping 8.8.8.8</code> im Terminal testen. Geht das, aber keine Webseiten: DNS-Problem (bei Pi-hole siehe <a href="#p5-pihole">Projekt 5</a>).</td></tr>
+</table>
+
+<h2>Programme und Befehle</h2>
+<table>
+<tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td><code>command not found</code></td><td>Tippfehler oder Programm nicht installiert. Mit <code>sudo apt install paketname</code> nachinstallieren.</td></tr>
+<tr><td><code>Permission denied</code></td><td>Es fehlt <code>sudo</code> vor dem Befehl.</td></tr>
+<tr><td><code>Unable to locate package</code></td><td>Erst <code>sudo apt update</code>. Dann den Paketnamen prüfen.</td></tr>
+<tr><td>Python: <code>ModuleNotFoundError</code></td><td>Modul fehlt. Bei gpiozero: <code>sudo apt install -y python3-gpiozero</code></td></tr>
+<tr><td>Python: <code>SyntaxError</code> oder <code>IndentationError</code></td><td>Tippfehler oder falsch eingerückt. Python achtet auf die <strong>Einrückung</strong> (Leerzeichen am Zeilenanfang). Vergleiche Zeile für Zeile mit der Anleitung.</td></tr>
+<tr><td>Python: „GPIO busy“, „pin already in use“</td><td>Ein anderes Programm hält den Pin. Alle Python-Fenster schließen oder <code>sudo reboot</code>.</td></tr>
+<tr><td>Etwas fehlt oder ist komisch nach dem Kopieren aus dem Browser</td><td>Anführungszeichen können beim Kopieren verändert werden. Tippe sie neu ein.</td></tr>
+</table>
+
+<h2>Die SD-Karte ist kaputt oder der Pi startet nicht mehr</h2>
+<ul>
+<li>Am häufigsten passiert das, wenn man den Strom <strong>ohne Herunterfahren</strong> trennt. Das lässt sich meist beheben: Karte am PC mit dem Imager neu beschreiben. Dein System ist dann wie neu, deine Daten auf der Karte sind weg.</li>
+<li>Wichtige Dateien deshalb immer zusätzlich <strong>auf einem USB-Stick oder PC sichern</strong>.</li>
+<li>Wenn die Karte sich <strong>gar nicht</strong> mehr beschreiben lässt, ist sie defekt. Eine neue Karte kostet etwa 10 €.</li>
+</ul>
+
+<h2>Wo bekomme ich noch Hilfe?</h2>
+<ul>
+<li><strong>Eine KI fragen</strong> (siehe <a href="#weg3">Weg 3</a>): Fehlermeldung und Foto vom Aufbau einfügen.</li>
+<li><strong>Offizielle Anleitung:</strong> <code>raspberrypi.com/documentation</code> (gut gemacht, Englisch).</li>
+<li><strong>Forum:</strong> <code>forums.raspberrypi.com</code>. Meist hilft die Suche nach der Fehlermeldung in Anführungszeichen.</li>
+<li><strong>Projekte mit Bildern:</strong> <code>projects.raspberrypi.org</code></li>
+<li><strong>Jemanden fragen:</strong> Im Verein, in der Schule oder im Freundeskreis kennt vielleicht jemand den Pi. Zu zweit geht es viel schneller.</li>
+</ul>
+</section>
+<section class="kapitel" id="glossar"><h1>Glossar: Wörter einfach erklärt</h1>
+
+<table>
+<tr><th>Begriff</th><th>Bedeutung</th></tr>
+<tr><td><strong>Raspberry Pi</strong></td><td>Kleiner, günstiger Computer auf einer Platine, erfunden für Schulen und Bastler.</td></tr>
+<tr><td><strong>Raspberry Pi OS</strong></td><td>Das Betriebssystem (wie Windows) für den Pi. Kostenlos, auf Debian-Linux aufgebaut.</td></tr>
+<tr><td><strong>Betriebssystem</strong></td><td>Das Hauptprogramm, das alles steuert und andere Programme startet.</td></tr>
+<tr><td><strong>microSD-Karte</strong></td><td>Kleine Speicherkarte, die beim Pi wie die Festplatte dient.</td></tr>
+<tr><td><strong>Imager</strong></td><td>Das Programm („Raspberry Pi Imager“), das Betriebssysteme auf die SD-Karte schreibt.</td></tr>
+<tr><td><strong>Boot / Booten</strong></td><td>Starten des Computers.</td></tr>
+<tr><td><strong>Headless</strong></td><td>„Ohne Kopf“: Der Pi läuft ohne Monitor, Tastatur und Maus und wird über das Netz gesteuert.</td></tr>
+<tr><td><strong>SSH</strong></td><td>Verschlüsselter Fernzugriff per Textfenster auf einen anderen Computer.</td></tr>
+<tr><td><strong>Terminal</strong></td><td>Das Textfenster, in dem man Befehle tippt (auch „Konsole“ oder „Shell“).</td></tr>
+<tr><td><strong>Prompt</strong></td><td>Die Zeile am Anfang, hinter der du einen Befehl eintippst (z. B. <code>maria@mein-pi:~ $</code>).</td></tr>
+<tr><td><strong>sudo</strong></td><td>„Als Administrator ausführen“. Nötig für Änderungen am System.</td></tr>
+<tr><td><strong>apt</strong></td><td>Der Paketmanager: installiert und aktualisiert Programme (<code>sudo apt install …</code>).</td></tr>
+<tr><td><strong>Hostname</strong></td><td>Der Name deines Pi im Netzwerk (z. B. <code>mein-pi</code>).</td></tr>
+<tr><td><strong>IP-Adresse</strong></td><td>Die „Hausnummer“ eines Geräts im Netz, z. B. <code>192.168.178.45</code>.</td></tr>
+<tr><td><strong>DNS</strong></td><td>Das „Telefonbuch“ des Internets: Es übersetzt Namen (<code>google.de</code>) in IP-Adressen.</td></tr>
+<tr><td><strong>WLAN / LAN</strong></td><td>Netzwerk per Funk / per Kabel.</td></tr>
+<tr><td><strong>HDMI / micro-HDMI</strong></td><td>Anschluss für Bild und Ton. Der Pi 4 hat die kleine Version („micro“).</td></tr>
+<tr><td><strong>GPIO</strong></td><td>„General Purpose Input/Output“: Die 40 Stifte am Rand der Platine, mit denen man LEDs, Taster und Sensoren anschließt.</td></tr>
+<tr><td><strong>GND</strong></td><td>„Ground“, Masse, der Minuspol im Stromkreis.</td></tr>
+<tr><td><strong>3,3 V / 5 V</strong></td><td>Spannungen. Die GPIO-Pins arbeiten mit 3,3 V und dürfen niemals 5 V bekommen.</td></tr>
+<tr><td><strong>LED</strong></td><td>Leuchtdiode: kleine Lampe, die nur in eine Richtung Strom durchlässt.</td></tr>
+<tr><td><strong>Widerstand</strong></td><td>Bauteil, das den Strom begrenzt. Jede LED braucht einen (z. B. 330 Ω).</td></tr>
+<tr><td><strong>Steckbrett (Breadboard)</strong></td><td>Platte mit Löchern, in die man Bauteile ohne Löten einsteckt.</td></tr>
+<tr><td><strong>Jumper-Kabel</strong></td><td>Kleine Steckkabel für Steckbretter.</td></tr>
+<tr><td><strong>Taster</strong></td><td>Schalter, der nur leitet, solange man ihn drückt.</td></tr>
+<tr><td><strong>Python</strong></td><td>Einsteigerfreundliche Programmiersprache, auf dem Pi vorinstalliert.</td></tr>
+<tr><td><strong>gpiozero</strong></td><td>Python-Bibliothek, mit der man die GPIO-Pins einfach steuert (<code>LED(17)</code>).</td></tr>
+<tr><td><strong>Thonny</strong></td><td>Einfacher Programmeditor für Python, auf dem Pi schon dabei.</td></tr>
+<tr><td><strong>Scratch</strong></td><td>Grafische Programmierumgebung, in der man Blöcke zusammensteckt.</td></tr>
+<tr><td><strong>Emulator</strong></td><td>Programm, das eine alte Spielkonsole nachbildet (z. B. RetroPie).</td></tr>
+<tr><td><strong>ROM</strong></td><td>Eine Datei mit einem Spiel für einen Emulator. Nur legale Spiele verwenden!</td></tr>
+<tr><td><strong>Kodi / LibreELEC</strong></td><td>Mediacenter-Software bzw. das schlanke Betriebssystem, das nur Kodi startet.</td></tr>
+<tr><td><strong>Pi-hole</strong></td><td>Netzwerk-Werbeblocker, der Anfragen an Werbeserver nicht beantwortet.</td></tr>
+<tr><td><strong>Update / Upgrade</strong></td><td>Aktualisieren der Programme und des Systems.</td></tr>
+<tr><td><strong>Reboot</strong></td><td>Neustart.</td></tr>
+</table>
+</section></main></body></html>

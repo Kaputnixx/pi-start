@@ -1,0 +1,65 @@
+<!--titel: Wenn etwas nicht klappt|kurz: Hilfe-->
+<h1>Wenn etwas nicht klappt</h1>
+
+<p>Keine Sorge: Bei fast jedem hakt es irgendwo. Die Ursache ist fast immer eine Kleinigkeit. Gehe die Listen von oben nach unten durch.</p>
+
+<div class="box tipp"><span class="titel">Die Faustregel</span>
+<p>Ändere immer <strong>nur eine Sache</strong> und teste dann. So findest du heraus, was geholfen hat.</p></div>
+
+<h2>Der Pi startet nicht (kein Bild)</h2>
+<table>
+<tr><th>Beobachtung</th><th>Mögliche Ursache und Lösung</th></tr>
+<tr><td>Rote LED <strong>aus</strong></td><td>Kein Strom. Netzteil sitzt fest im <strong>USB-C</strong>-Anschluss? Steckdose geprüft? Anderes Netzteil probieren (5 V / 3 A).</td></tr>
+<tr><td>Rote LED an, grüne LED <strong>bleibt aus</strong></td><td>Der Pi findet nichts Startfähiges auf der SD-Karte. Karte ganz eingesteckt (Kontakte Richtung Platine)? Karte am PC mit dem Imager <strong>neu beschreiben</strong>.</td></tr>
+<tr><td>Grüne LED flackert, Bildschirm schwarz</td><td>Monitor-Kabel an der Buchse <strong>HDMI 0</strong> (die neben dem USB-C-Anschluss)? Richtige Quelle am Monitor eingestellt? Kabel wirklich <strong>micro-HDMI</strong>? Neustart: erst Netzteil trennen, 10 Sekunden warten, wieder anschließen.</td></tr>
+<tr><td>Regenbogen-Bildschirm bleibt stehen</td><td>Karte beschädigt oder falsches System geschrieben. Karte neu beschreiben (im Imager „Raspberry Pi 4“ und ein 64-Bit-System wählen).</td></tr>
+<tr><td>Blitz-Symbol oben rechts auf dem Bildschirm</td><td><strong>Zu wenig Strom!</strong> Anderes Netzteil (offiziell, 5,1 V / 3 A), kürzeres USB-Kabel. Stromhungrige USB-Geräte abziehen.</td></tr>
+<tr><td>Bildschirm zeigt „no signal“ oder Text, dann schwarz</td><td>In Raspberry Pi OS läuft ein Bildschirmschoner. Maus bewegen oder Taste drücken. Sonst Kabel an HDMI 0.</td></tr>
+</table>
+
+<h2>Tastatur, Maus, Bildschirm</h2>
+<table>
+<tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td>Falsche Zeichen auf der Tastatur (z. B. Y und Z vertauscht, @ nicht auffindbar)</td><td>Startmenü → Einstellungen → <strong>Tastatur</strong> → Layout auf <strong>Deutsch</strong>. Oder im Terminal: <code>sudo raspi-config</code> → Localisation Options → Keyboard.</td></tr>
+<tr><td>Bild ist kleiner oder hat schwarze Ränder</td><td>Startmenü → Einstellungen → <strong>Bildschirmkonfiguration</strong> → Auflösung wählen (z. B. 1920×1080).</td></tr>
+<tr><td>Maus reagiert nicht</td><td>Anderen USB-Anschluss probieren. Funk-Mäuse: Batterien prüfen.</td></tr>
+</table>
+
+<h2>WLAN und Netzwerk</h2>
+<table>
+<tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td>Pi hängt nicht im WLAN</td><td>Passwort und Name genau prüfen (Groß-/Kleinschreibung!). Land auf <strong>DE</strong> stellen. Der Pi 4 beherrscht 2,4 und 5 GHz, aber WLAN-Namen mit Sonderzeichen können Probleme machen. Zum Test <strong>LAN-Kabel</strong> anstecken.</td></tr>
+<tr><td>SSH: „Could not resolve hostname“</td><td>Warte 5 Minuten. Suche die IP im Router (<a href="weg2.html">Weg 2, Teil C</a>) und nimm sie statt des Namens.</td></tr>
+<tr><td>SSH: „Connection refused“</td><td>SSH ist nicht eingeschaltet. Einmal die Karte neu mit dem Imager beschreiben und SSH aktivieren. Oder mit Monitor: <code>sudo raspi-config</code> → Interface Options → SSH → Yes.</td></tr>
+<tr><td>SSH: „Permission denied“</td><td>Benutzername oder Passwort falsch. Beim Passworttippen erscheinen keine Zeichen, das ist normal. Bei Ausnahmefällen: Karte neu beschreiben.</td></tr>
+<tr><td>SSH: „WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED“</td><td>Du hast die Karte neu beschrieben, der Pi hat einen neuen Schlüssel. Auf dem PC: <code>ssh-keygen -R mein-pi.local</code> (oder die IP) und neu verbinden.</td></tr>
+<tr><td>Keine Verbindung zum Internet</td><td>Router prüfen. <code>ping 8.8.8.8</code> im Terminal testen. Geht das, aber keine Webseiten: DNS-Problem (bei Pi-hole siehe <a href="p5-pihole.html">Projekt 5</a>).</td></tr>
+</table>
+
+<h2>Programme und Befehle</h2>
+<table>
+<tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td><code>command not found</code></td><td>Tippfehler oder Programm nicht installiert. Mit <code>sudo apt install paketname</code> nachinstallieren.</td></tr>
+<tr><td><code>Permission denied</code></td><td>Es fehlt <code>sudo</code> vor dem Befehl.</td></tr>
+<tr><td><code>Unable to locate package</code></td><td>Erst <code>sudo apt update</code>. Dann den Paketnamen prüfen.</td></tr>
+<tr><td>Python: <code>ModuleNotFoundError</code></td><td>Modul fehlt. Bei gpiozero: <code>sudo apt install -y python3-gpiozero</code></td></tr>
+<tr><td>Python: <code>SyntaxError</code> oder <code>IndentationError</code></td><td>Tippfehler oder falsch eingerückt. Python achtet auf die <strong>Einrückung</strong> (Leerzeichen am Zeilenanfang). Vergleiche Zeile für Zeile mit der Anleitung.</td></tr>
+<tr><td>Python: „GPIO busy“, „pin already in use“</td><td>Ein anderes Programm hält den Pin. Alle Python-Fenster schließen oder <code>sudo reboot</code>.</td></tr>
+<tr><td>Etwas fehlt oder ist komisch nach dem Kopieren aus dem Browser</td><td>Anführungszeichen können beim Kopieren verändert werden. Tippe sie neu ein.</td></tr>
+</table>
+
+<h2>Die SD-Karte ist kaputt oder der Pi startet nicht mehr</h2>
+<ul>
+<li>Am häufigsten passiert das, wenn man den Strom <strong>ohne Herunterfahren</strong> trennt. Das lässt sich meist beheben: Karte am PC mit dem Imager neu beschreiben. Dein System ist dann wie neu, deine Daten auf der Karte sind weg.</li>
+<li>Wichtige Dateien deshalb immer zusätzlich <strong>auf einem USB-Stick oder PC sichern</strong>.</li>
+<li>Wenn die Karte sich <strong>gar nicht</strong> mehr beschreiben lässt, ist sie defekt. Eine neue Karte kostet etwa 10 €.</li>
+</ul>
+
+<h2>Wo bekomme ich noch Hilfe?</h2>
+<ul>
+<li><strong>Eine KI fragen</strong> (siehe <a href="weg3.html">Weg 3</a>): Fehlermeldung und Foto vom Aufbau einfügen.</li>
+<li><strong>Offizielle Anleitung:</strong> <code>raspberrypi.com/documentation</code> (gut gemacht, Englisch).</li>
+<li><strong>Forum:</strong> <code>forums.raspberrypi.com</code>. Meist hilft die Suche nach der Fehlermeldung in Anführungszeichen.</li>
+<li><strong>Projekte mit Bildern:</strong> <code>projects.raspberrypi.org</code></li>
+<li><strong>Jemanden fragen:</strong> Im Verein, in der Schule oder im Freundeskreis kennt vielleicht jemand den Pi. Zu zweit geht es viel schneller.</li>
+</ul>

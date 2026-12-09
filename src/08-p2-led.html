@@ -1,0 +1,137 @@
+<!--titel: Projekt 2: LEDs blinken lassen (Ampel und Lauflicht)|kurz: Projekt 2-->
+<h1>Projekt 2: LEDs blinken lassen (Ampel und Lauflicht)</h1>
+<p><span class="stufe">leicht</span> · Dauer: 45–60 Minuten · braucht: einen laufenden Pi (Weg 1 oder 2), LED-Starterset</p>
+
+<p>Das ist das „Hallo Welt“ der Elektronik. Du bringst eine LED zum Blinken und baust später eine Ampel und ein Lauflicht. Dabei lernst du alles Wichtige für Steuerung mit der GPIO-Leiste.</p>
+
+<h2>Das brauchst du</h2>
+<ul class="check">
+<li>1 bis 5 <strong>LEDs</strong> (rot, gelb, grün sind für die Ampel ideal)</li>
+<li>für jede LED einen <strong>Widerstand 330 Ω</strong> (Farbringe: <strong>orange – orange – braun</strong>). 220 Ω (rot–rot–braun) oder 470 Ω (gelb–violett–braun) gehen auch</li>
+<li>ein <strong>Steckbrett</strong> („Breadboard“)</li>
+<li><strong>Jumper-Kabel Stecker–Buchse</strong> (die Buchse kommt an den Pi, der Stecker ins Steckbrett)</li>
+</ul>
+
+<div class="box stopp"><span class="titel">Zuerst: Pi herunterfahren und Strom trennen</span>
+<p>Bevor du Kabel an die GPIO-Leiste steckst: <code>sudo shutdown now</code>, Netzteil abziehen. Erst dann bauen. Siehe die <a href="grundlagen.html">Goldenen Regeln</a>.</p></div>
+
+<h2>Wissen: Die LED</h2>
+<ul>
+<li>Eine LED ist eine <strong>Diode</strong>: Strom fließt nur in <strong>eine Richtung</strong>.</li>
+<li>Das <strong>lange Bein</strong> ist der Pluspol („Anode“, +). Das <strong>kurze Bein</strong> ist der Minuspol („Kathode“, −). Außerdem ist die Seite des Minus-Beins am Gehäuse abgeflacht.</li>
+<li>Ohne <strong>Widerstand</strong> fließt zu viel Strom: Die LED brennt durch und kann den Pi beschädigen. Darum <strong>immer</strong> einen Widerstand in Reihe schalten.</li>
+</ul>
+
+<h2>Wissen: Das Steckbrett</h2>
+<p>Auf dem Steckbrett musst du nichts löten. Die Löcher sind innen verbunden: Die <strong>fünf Löcher einer Spalte</strong> (a–e oder f–j) hängen zusammen. Die <strong>langen Streifen am Rand</strong> (rot und blau) sind Stromschienen. Wir nutzen den blauen als <strong>Minus (GND)</strong>.</p>
+{{svg:breadboard}}
+
+<h2>Teil 1: Eine LED blinken lassen</h2>
+<h3>Der Schaltplan</h3>
+{{svg:led}}
+<p>In Worten: Pin 11 (GPIO 17) → Widerstand → LED lang → LED kurz → GND.</p>
+
+<h3>Aufbauen</h3>
+<ol class="schritte">
+<li><strong>Pi aus und Netzteil abgesteckt?</strong> Dann weiter.</li>
+<li>Stecke ein Jumper-Kabel mit dem Stecker ins Steckbrett an <strong>Spalte 5, Reihe a</strong>. Die Buchse am anderen Ende kommt auf <strong>Pin 11</strong> der GPIO-Leiste (siehe Zeichnung bei den <a href="grundlagen.html">Grundlagen</a>).</li>
+<li>Stecke den <strong>Widerstand</strong> mit einem Bein in <strong>Spalte 5, Reihe b</strong> und dem anderen in <strong>Spalte 10, Reihe b</strong>. (Die Richtung ist egal.)</li>
+<li>Stecke die <strong>LED</strong> mit dem <strong>langen Bein in Spalte 10 (Reihe c)</strong> und dem <strong>kurzen Bein in Spalte 11 (Reihe c)</strong>.</li>
+<li>Stecke ein Kabel von <strong>Spalte 11 (Reihe d)</strong> in die <strong>blaue Minus-Schiene</strong>.</li>
+<li>Stecke ein weiteres Jumper-Kabel von der blauen Schiene auf <strong>Pin 9</strong> der GPIO-Leiste (das ist GND).</li>
+<li><strong>Kontrolle:</strong> Prüfe alles ein zweites Mal gegen die Zeichnung. Jetzt erst Netzteil anschließen.</li>
+</ol>
+
+<h3>Programmieren</h3>
+<ol class="schritte">
+<li>Öffne <strong>Thonny</strong> (Startmenü → Entwicklung) oder ein Terminal mit <code>nano led1.py</code>.</li>
+<li>Tippe diesen Code:
+<pre><code>from gpiozero import LED
+from time import sleep
+
+led = LED(17)          # LED hängt an GPIO 17 (= Pin 11)
+
+while True:            # Endlosschleife
+    led.on()           # LED an
+    sleep(1)           # 1 Sekunde warten
+    led.off()          # LED aus
+    sleep(1)</code></pre></li>
+<li>Starte ihn: In Thonny die grüne Taste „Run“, im Terminal <code>python3 led1.py</code>. Beenden: <kbd>Strg</kbd>+<kbd>C</kbd>.</li>
+</ol>
+
+<div class="box tipp"><span class="titel">Geschafft!</span>
+<p>Deine LED blinkt im Sekundentakt. Probier gleich zwei Varianten aus: Ändere <code>sleep(1)</code> in <code>sleep(0.1)</code> für schnelles Blinken. Oder ersetze die ganze Schleife durch diese Kurzform:</p>
+<pre><code>from gpiozero import LED
+from signal import pause
+
+led = LED(17)
+led.blink()    # blinkt von allein im Hintergrund
+pause()        # Programm am Leben halten</code></pre></div>
+
+<div class="box warnung"><span class="titel">LED leuchtet nicht? Prüfliste</span>
+<ol>
+<li>Pi herunterfahren, dann die LED <strong>umdrehen</strong> (häufigster Fehler: falsche Richtung).</li>
+<li>Sitzt das Kabel auf <strong>Pin 11</strong> (nicht auf Pin 12 oder 10)?</li>
+<li>Ist die <strong>GND-Verbindung</strong> (Pin 9 → blaue Schiene → Spalte 11) komplett?</li>
+<li>Stecken Widerstand und LED in <strong>unterschiedlichen Spalten</strong>, die sich nur über Bein oder Brücke verbinden?</li>
+<li>Steckbrett-Löcher manchmal locker? Bein ein Stück weiter hineindrücken.</li>
+<li>Steht im Programm wirklich <code>LED(17)</code> (GPIO-Nummer) und nicht <code>LED(11)</code> (Pin-Nummer)?</li>
+</ol></div>
+
+<h2>Teil 2: Ampel</h2>
+<p>Baue die Schaltung dreimal auf (rot, gelb, grün). Jede LED bekommt ihren <strong>eigenen Widerstand</strong>. Alle Minusseiten (kurze Beine) gehen auf die <strong>gemeinsame blaue Schiene</strong>.</p>
+<table>
+<tr><th>LED</th><th>GPIO</th><th>Pin am Pi</th></tr>
+<tr><td>Rot</td><td>GPIO 17</td><td>Pin 11</td></tr>
+<tr><td>Gelb</td><td>GPIO 27</td><td>Pin 13</td></tr>
+<tr><td>Grün</td><td>GPIO 22</td><td>Pin 15</td></tr>
+<tr><td>GND (Minus)</td><td></td><td>Pin 9 (zur blauen Schiene)</td></tr>
+</table>
+<pre><code>from gpiozero import LED
+from time import sleep
+
+rot = LED(17)
+gelb = LED(27)
+gruen = LED(22)
+
+while True:
+    rot.on()
+    sleep(4)             # Rot: stehen
+    gelb.on()
+    sleep(1)             # Rot und Gelb: gleich geht's los
+    rot.off()
+    gelb.off()
+    gruen.on()
+    sleep(4)             # Grün: fahren
+    gruen.off()
+    gelb.on()
+    sleep(1.5)           # Gelb: Achtung
+    gelb.off()</code></pre>
+<p>Das ist exakt der Ablauf einer echten deutschen Ampel.</p>
+
+<h2>Teil 3: Lauflicht (Knight Rider)</h2>
+<p>Verwende 5 LEDs an GPIO 17, 27, 22, 23 und 24 (Pins 11, 13, 15, 16, 18). Wieder jede LED mit eigenem Widerstand.</p>
+<pre><code>from gpiozero import LED
+from time import sleep
+
+pins = (17, 27, 22, 23, 24)
+leds = [LED(p) for p in pins]
+
+while True:
+    # vor und zurück, ohne die Endpunkte doppelt
+    for led in leds + leds[-2:0:-1]:
+        led.on()
+        sleep(0.1)
+        led.off()</code></pre>
+
+<h2>Mach es zu deinem Projekt: Aufgaben</h2>
+<ul class="check">
+<li>Lass die LED in <strong>Morsezeichen</strong> „SOS“ blinken (kurz-kurz-kurz, lang-lang-lang, kurz-kurz-kurz).</li>
+<li>Lass eine LED <strong>sanft pulsieren</strong>. Tausche <code>LED</code> gegen <code>PWMLED</code> und rufe <code>led.pulse()</code> auf (statt <code>blink</code>).</li>
+<li>Baue eine <strong>Fußgängerampel</strong> mit zwei Lichtern (rot/grün).</li>
+<li>Füge einen Taster hinzu, der die Ampel auf Grün stellt. Die Taster-Anleitung steht in <a href="p3-reaktion.html">Projekt 3</a>.</li>
+<li>Lass eine <strong>Zufalls-Lichtshow</strong> laufen. Tipp: <code>import random</code> und <code>random.choice(leds)</code>.</li>
+</ul>
+
+<div class="box info"><span class="titel">Aufräumen</span>
+<p>Fahre den Pi herunter, bevor du die Schaltung wieder abbaust. LEDs und Kabel kannst du für das nächste Projekt wiederverwenden.</p></div>

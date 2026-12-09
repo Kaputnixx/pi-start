@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 4: Retro-Spielekonsole – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und sieben erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 4: Retro-Spielekonsole</h1>
+<p><span class="stufe">leicht bis mittel</span> · Dauer: 45 Minuten · braucht: <strong>eine zweite SD-Karte</strong> (oder die erste neu beschreiben), Monitor/Fernseher, USB-Gamepad (oder Tastatur)</p>
+
+<p>Aus dem Pi wird eine Konsole für Spiele der 80er und 90er Jahre: Nintendo (NES, SNES, Game Boy), Sega Mega Drive, Atari, alte Arcade-Automaten und viele mehr. Die Software dafür heißt <strong>RetroPie</strong> und ist kostenlos.</p>
+
+<div class="box stopp"><span class="titel">Rechtliches: bitte lesen</span>
+<p>Die Emulatoren (die Programme, die alte Konsolen nachbilden) sind legal. Die <strong>Spiele selbst sind aber urheberrechtlich geschützt</strong>. Spiele einfach aus dem Internet laden, die dir nicht gehören, ist <strong>illegal</strong>, auch wenn es viele Seiten anbieten. Legal sind:</p>
+<ul>
+<li><strong>Freie Spiele und „Homebrew“</strong>: neue Spiele für alte Konsolen, die Fans kostenlos anbieten (z. B. auf <code>itch.io</code>, Suche nach „NES homebrew“ oder „Game Boy homebrew“).</li>
+<li>Spiele, die auf der Seite des Rechteinhabers ausdrücklich freigegeben wurden.</li>
+</ul></div>
+
+<h2>Schritt 1: RetroPie auf die SD-Karte schreiben</h2>
+<ol class="schritte">
+<li>Starte den <strong>Raspberry Pi Imager</strong> am PC (siehe <a href="weg1.html">Weg 1, Teil A</a>).</li>
+<li>Gerät: <strong>Raspberry Pi 4</strong>.</li>
+<li>Betriebssystem: <strong>Emulation and game OS</strong> (Emulation und Spiele) → <strong>RetroPie</strong> → die Version für <strong>Pi 4/400</strong> auswählen.</li>
+<li>Speicher: SD-Karte wählen. <strong>Achtung: Alles darauf wird gelöscht!</strong></li>
+<li>Schreiben, warten, Karte auswerfen.</li>
+</ol>
+
+<h2>Schritt 2: Starten und Gamepad einrichten</h2>
+<ol class="schritte">
+<li>Karte in den Pi, Monitor an <strong>HDMI 0</strong>, Gamepad in USB, Netzteil zuletzt.</li>
+<li>Der erste Start dauert etwas länger (Dateisystem wird erweitert). Du siehst später den Startbildschirm „EmulationStation“.</li>
+<li>Der Pi fragt: <strong>„Configure Input“</strong>. Halte eine beliebige Taste deines Gamepads gedrückt. Danach fragt dich ein Assistent nacheinander nach den Tasten: Richtungen, A, B, X, Y, Start, Select. Folge einfach den Anweisungen auf dem Bildschirm. Tasten, die dein Pad nicht hat, überspringst du mit einer Taste halten.</li>
+<li>Gamepad-Funktion testen: Mit Pfeiltasten durch die Menüs und mit A bestätigen.</li>
+</ol>
+
+<h2>Schritt 3: Mit dem Internet verbinden (WLAN)</h2>
+<ol class="schritte">
+<li>Drücke im Hauptmenü <strong>Start</strong> → <strong>Configuration/Menu</strong> → <strong>Wifi</strong> (WLAN) oder gehe zu <strong>RetroPie</strong> → <strong>Wifi</strong>.</li>
+<li>Wähle dein WLAN und gib das Passwort mit der virtuellen Tastatur ein.</li>
+<li>Alternativ: LAN-Kabel anstecken, dann ist nichts einzustellen.</li>
+</ol>
+<p>Nur im Heimnetz hat das Vorteile: Du kannst Spiele bequem vom PC hinüberkopieren.</p>
+
+<h2>Schritt 4: Spiele hinzufügen</h2>
+<p>RetroPie sortiert Spiele in <strong>Ordnern nach Konsole</strong> (z. B. <code>nes</code>, <code>snes</code>, <code>gb</code>, <code>megadrive</code>).</p>
+<h3>Möglichkeit A: Per Netzwerk (empfohlen)</h3>
+<ol class="schritte">
+<li>Der Pi und dein PC müssen im selben WLAN sein.</li>
+<li>Öffne am Windows-PC den Explorer und tippe in die Adresszeile: <code>\\retropie</code> (Mac: Finder → Gehe zu → Mit Server verbinden → <code>smb://retropie</code>).</li>
+<li>Öffne den Ordner <strong>roms</strong> und darin den Ordner der Konsole, z. B. <strong>nes</strong>.</li>
+<li>Kopiere die Spieldatei hinein (Endung z. B. <code>.nes</code>, <code>.sfc</code>, <code>.gb</code>, oft in einer <code>.zip</code>).</li>
+<li>Starte <strong>EmulationStation</strong> neu: Taste <strong>Start</strong> → <strong>Quit</strong> → <strong>Restart EmulationStation</strong>. Die neue Konsole erscheint jetzt im Hauptmenü.</li>
+</ol>
+<h3>Möglichkeit B: Per USB-Stick</h3>
+<p>Stecke einen USB-Stick in den Pi. Beim ersten Mal legt RetroPie einen Ordner <code>retropie</code> mit Unterordnern an. Stecke den Stick danach in den PC, kopiere deine Spiele in <code>retropie/roms/...</code> und stecke ihn zurück. Der Pi kopiert sie dann auf die SD-Karte.</p>
+
+<div class="box tipp"><span class="titel">Wo bekomme ich legale Spiele?</span>
+<ul>
+<li>Im Konfigurationsmenü von <strong>RetroArch</strong> gibt es den <strong>„Online Updater → Content Downloader“</strong> mit kostenlosen freien Spielen.</li>
+<li><code>itch.io</code>, Filter „Free“ und Plattform „NES/SNES/Game Boy“.</li>
+<li>Wenn du alte Konsolen und Spielmodule zuhause hast: Frag, wie die Rechtslage für eigene Sicherungskopien ist. Sie ist in Deutschland kompliziert.</li>
+</ul></div>
+
+<h2>Tasten-Kombinationen im Spiel</h2>
+<table>
+<tr><th>Wunsch</th><th>Taste</th></tr>
+<tr><td>Zurück zum Menü</td><td><strong>Select + Start</strong> gleichzeitig halten</td></tr>
+<tr><td>RetroArch-Menü im Spiel</td><td><strong>Select + X</strong></td></tr>
+<tr><td>Spielstand speichern / laden</td><td>Select + rechte Schultertaste / Select + linke Schultertaste (nicht jedes Pad hat Schultertasten, dann im RetroArch-Menü)</td></tr>
+</table>
+
+<h2>Alternative: Batocera</h2>
+<p>Im Imager unter <strong>Emulation and game OS</strong> gibt es auch <strong>Batocera</strong>. Es wirkt moderner und hat eine einfachere Bedienung, besonders bei vielen verschiedenen Controllern. Die Grundschritte sind gleich (SD-Karte beschreiben, Pi starten, Controller einrichten, Spiele ins Netzwerk-Verzeichnis <code>\\batocera\share\roms</code> kopieren).</p>
+
+<h2>Zurück zu Raspberry Pi OS</h2>
+<p>Mit einer zweiten SD-Karte ist das leicht: Pi ausschalten, Karte tauschen, einschalten. Wenn du die Karte neu beschreibst, ist RetroPie weg.</p>
+
+<div class="box info"><span class="titel">Tipp für den Verein</span>
+<p>Eine Retro-Konsole am Fernseher im Vereinsheim, mit zwei Gamepads, ist ein beliebter Hingucker.</p></div>
+
+<div class="nav-unten"><a href="p3-reaktion.html">← Projekt 3</a><a href="p5-pihole.html">Projekt 5 →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

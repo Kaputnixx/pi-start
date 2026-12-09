@@ -1,0 +1,78 @@
+<!--titel: Weg 3: Mit KI als Lehrer|kurz: Weg 3-->
+<h1>Weg 3: Mit KI als Lehrer</h1>
+
+<p>Bei Weg 3 setzt du die Einrichtung nach <a href="weg1.html">Weg 1</a> oder <a href="weg2.html">Weg 2</a> um, hast aber einen <strong>KI-Assistenten als geduldigen Lehrer</strong> dabei: zum Beispiel Claude, ChatGPT oder Gemini. Du kannst jede Frage stellen, auch die „dummen“, und bekommst Antworten, die zu genau deiner Lage passen.</p>
+
+<div class="box info"><span class="titel">Was die KI gut kann – und was nicht</span>
+<p><strong>Gut:</strong> Begriffe erklären, Schritte aufteilen, Fehlermeldungen übersetzen, Programme für Projekte schreiben, Ideen vorschlagen, Wartezeiten mit Fragen überbrücken.</p>
+<p><strong>Schlecht:</strong> Sie sieht deinen Pi nicht. Sie kann sich irren, Befehle erfinden und Versionen verwechseln. Darum gilt: <strong>Die KI ist ein Lehrer, kein Orakel.</strong> Wenn eine Antwort komisch klingt, frag nach oder prüfe sie auf <code>raspberrypi.com/documentation</code>.</p></div>
+
+<h2>Starten: der Einstiegs-Prompt</h2>
+<p>Öffne die KI auf dem Handy oder am PC (<em>nicht</em> auf dem Pi, da ist sie in der Anfangsphase unpraktisch) und kopiere diesen Text hinein. Er sagt der KI, wer du bist und wie sie antworten soll:</p>
+
+<pre><code>Du bist mein geduldiger Lehrer. Ich bin Anfänger (Alter: ___)
+und habe einen Raspberry Pi 4 Modell B mit 4 GB.
+
+Ich nutze Raspberry Pi OS (64-bit). Bei mir ist vorhanden:
+- Netzteil, microSD-Karte, Kartenleser
+- (Monitor / Tastatur / Maus: ja oder nein)
+- Mein Computer ist ein ___ (Windows / Mac / Linux).
+
+Bitte führe mich Schritt für Schritt durch die Einrichtung.
+Regeln für dich:
+1. Immer nur EINEN Schritt pro Antwort, dann warte, bis ich
+   „weiter" schreibe.
+2. Erkläre Fachwörter kurz, wenn du sie zum ersten Mal benutzt.
+3. Wenn ein Befehl etwas löscht oder Daten verändert, warne mich
+   vorher deutlich.
+4. Wenn du dir bei etwas nicht sicher bist, sag es und gib an,
+   wo ich nachlesen kann.
+5. Antworte auf Deutsch und freundlich.</code></pre>
+
+<div class="box tipp"><span class="titel">Warum „ein Schritt pro Antwort“?</span>
+<p>Sonst bekommst du eine lange Liste auf einmal und verlierst den Überblick. In kleinen Schritten merkst du sofort, wo etwas hakt.</p></div>
+
+<h2>Wenn etwas nicht klappt: Fehler erklären lassen</h2>
+<p>Das ist der größte Vorteil: Du kopierst die <strong>genaue Fehlermeldung</strong> hinein (oder machst ein Foto vom Bildschirm).</p>
+<pre><code>Ich bin bei Schritt ___ und bekomme diese Fehlermeldung:
+
+[hier Fehlermeldung einfügen]
+
+Was bedeutet das? Was kann ich als Nächstes versuchen?
+Bitte erst die einfachste Möglichkeit und noch keine
+komplizierten Eingriffe.</code></pre>
+
+<h2>Foto-Hilfe: „Ist das richtig verkabelt?“</h2>
+<p>Die meisten KI-Dienste können Bilder ansehen. Mach ein <strong>scharfes Foto</strong> von deinem Aufbau (z. B. dem Steckbrett mit LED) und frag:</p>
+<pre><code>Hier ist ein Foto meines Aufbaus für das LED-Projekt
+(GPIO 17 → Widerstand → LED → GND). Siehst du Fehler? Was ist
+richtig, was muss ich ändern, bevor ich den Strom anschließe?</code></pre>
+<div class="box warnung"><p>Verlass dich bei Verkabelung nicht allein auf die KI. Vergleiche mit der Anleitung auf dieser Seite. Gefährlich wird es nur bei <strong>5 V an einem GPIO-Pin</strong> oder LEDs <strong>ohne Widerstand</strong>.</p></div>
+
+<h2>Projekt-Ideen und Programme schreiben lassen</h2>
+<pre><code>Ich möchte mit dem Raspberry Pi und gpiozero eine LED an GPIO 17
+blinken lassen. Schreibe mir ein kurzes Python-Programm und erkläre
+jede Zeile in einfachen Worten. Danach sag mir, wie ich es auf dem
+Pi starte.</code></pre>
+<pre><code>Ich habe das Programm von dir kopiert, aber es bricht ab. Hier ist
+mein Code und die Fehlermeldung: [...]. Finde den Fehler und
+erkläre ihn so, dass ich ihn beim nächsten Mal selbst erkenne.</code></pre>
+<pre><code>Erkläre mir diesen Befehl Wort für Wort, bevor ich ihn ausführe:
+[Befehl einfügen]
+Kann er etwas kaputt machen?</code></pre>
+
+<h2>Spielregeln für den sicheren Umgang mit KI</h2>
+<ul>
+<li><strong>Keine Passwörter weitergeben.</strong> Weder das WLAN-Passwort noch das Pi-Passwort in den Chat schreiben. Wenn ein Platzhalter nötig ist, schreibe <code>MEINPASSWORT</code>.</li>
+<li><strong>Keine privaten Daten</strong> wie Adressen, Namen von Familienmitgliedern oder Fotos, auf denen Personen zu erkennen sind.</li>
+<li><strong>Gefährliche Befehle erkennen:</strong> Alles mit <code>rm -rf</code>, <code>dd</code> (kann Laufwerke überschreiben), <code>mkfs</code> oder <code>format</code> nur ausführen, wenn du genau weißt, was es tut. Im Zweifel fragen: „Was würde dieser Befehl löschen?“</li>
+<li><strong>„curl … | bash“ nur von offiziellen Seiten.</strong> Diese Zeile lädt ein Programm aus dem Netz und startet es sofort.</li>
+<li><strong>Versionsstand prüfen:</strong> KI-Wissen kann veraltet sein. Wenn ein Menü oder Befehl anders heißt als in der Antwort, sag das der KI („Bei mir gibt es diese Option nicht, ich habe Version …“).</li>
+<li><strong>Alter und Erlaubnis:</strong> Viele KI-Dienste haben eine Altersgrenze oder wollen die Zustimmung der Eltern. Sprich das ab, bevor du ein Konto anlegst.</li>
+</ul>
+
+<h2>Alternative ohne Konto</h2>
+<p>Du musst nicht unbedingt eine KI nutzen. Gut ist es auch, wenn jemand aus der Familie oder dem Verein mitmacht. Zu zweit ist das Rätseln schneller vorbei. Im Raspberry-Pi-Forum (<code>forums.raspberrypi.com</code>) gibt es zu fast jedem Problem schon eine Antwort, meist auf Englisch.</p>
+
+<h2>Wie geht es weiter?</h2>
+<p>Mach zuerst die Einrichtung nach <a href="weg1.html">Weg 1</a> oder <a href="weg2.html">Weg 2</a> und nimm die KI zur Hilfe. Danach geht es in die <a href="projekte.html">Projekte</a>.</p>

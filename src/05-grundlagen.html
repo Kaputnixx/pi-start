@@ -1,0 +1,93 @@
+<!--titel: Grundlagen: Terminal, Befehle, Sicherheit|kurz: Grundlagen-->
+<h1>Grundlagen: Terminal, Befehle, Sicherheit</h1>
+
+<p>Damit du bei den Projekten nicht ins Stolpern kommst, hier die wichtigsten Dinge. Du musst das nicht auswendig lernen: Lies einmal drüber und komm bei Bedarf zurück.</p>
+
+<h2>Sicherheit zuerst</h2>
+<ul>
+<li><strong>Immer herunterfahren</strong> (<code>sudo shutdown now</code>), bevor du den Strom trennst.</li>
+<li><strong>Nie Kabel am Pi umstecken, während er läuft</strong>, wenn es um die GPIO-Leiste geht (LEDs, Taster). Erst herunterfahren und Strom trennen, dann verkabeln, dann erst wieder einschalten.</li>
+<li>Die Platine <strong>nicht auf Metall</strong> legen. Das kann einen Kurzschluss geben.</li>
+<li>Er wird bei Arbeit <strong>warm</strong>, bei Last auch heiß (bis 80 °C). Mit Gehäuse und Lüfter bleibt er kühler. Nicht abdecken.</li>
+<li>Nur das <strong>passende Netzteil</strong> verwenden (USB-C, 5 V/3 A). Ein blitzförmiges Symbol auf dem Bildschirm heißt: zu wenig Strom.</li>
+<li>Die GPIO-Pins sind <strong>empfindlich</strong>: Sie vertragen nur <strong>3,3 V</strong>. 5 V an einem normalen GPIO-Pin kann den Pi zerstören.</li>
+<li>Bastelarbeiten mit Kindern unter 14: bitte gemeinsam mit einem Erwachsenen.</li>
+</ul>
+
+<h2>Wie sieht der Pi überhaupt aus?</h2>
+{{svg:pi4}}
+
+<h2>Das Terminal: Text statt Mausklick</h2>
+<p>Das Terminal (das „schwarze Fenster“) ist ein Weg, dem Computer <strong>per Text</strong> Anweisungen zu geben. Es sieht anfangs unheimlich aus, ist aber oft schneller als Klicken. Du öffnest es mit dem schwarzen Symbol oben auf dem Desktop (oder <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>). Vorn steht dein <strong>Prompt</strong>, z. B. <code>maria@mein-pi:~ $</code>. Dahinter tippst du einen Befehl und drückst <kbd>Enter</kbd>.</p>
+
+<h3>Die zwölf wichtigsten Befehle</h3>
+<table>
+<tr><th>Befehl</th><th>Was er macht</th></tr>
+<tr><td><code>pwd</code></td><td>Zeigt, in welchem Ordner du gerade bist.</td></tr>
+<tr><td><code>ls</code></td><td>Listet die Dateien im Ordner auf.</td></tr>
+<tr><td><code>cd ordnername</code></td><td>Wechselt in einen Ordner. <code>cd ..</code> geht einen Ordner zurück, <code>cd</code> allein geht in deinen Heimatordner.</td></tr>
+<tr><td><code>mkdir name</code></td><td>Legt einen neuen Ordner an.</td></tr>
+<tr><td><code>nano datei.py</code></td><td>Öffnet einen einfachen Texteditor. Speichern mit <kbd>Strg</kbd>+<kbd>O</kbd> und <kbd>Enter</kbd>, beenden mit <kbd>Strg</kbd>+<kbd>X</kbd>.</td></tr>
+<tr><td><code>python3 datei.py</code></td><td>Startet ein Python-Programm.</td></tr>
+<tr><td><code>sudo ...</code></td><td>„Als Administrator ausführen“. Davor setzt du Befehle, die das System verändern.</td></tr>
+<tr><td><code>sudo apt update</code></td><td>Holt die Liste der verfügbaren Programme.</td></tr>
+<tr><td><code>sudo apt full-upgrade -y</code></td><td>Aktualisiert alle Programme. Danach neu starten.</td></tr>
+<tr><td><code>hostname -I</code></td><td>Zeigt die IP-Adresse des Pi im Netzwerk.</td></tr>
+<tr><td><code>vcgencmd measure_temp</code></td><td>Zeigt die Temperatur des Chips.</td></tr>
+<tr><td><code>sudo shutdown now</code></td><td>Fährt den Pi herunter. <code>sudo reboot</code> startet ihn neu.</td></tr>
+</table>
+
+<div class="box tipp"><span class="titel">Drei Tricks, die Zeit sparen</span>
+<ul>
+<li><strong>Pfeiltaste ↑</strong> holt den letzten Befehl zurück.</li>
+<li><strong>Tab-Taste</strong> vervollständigt Dateinamen, sobald du die ersten Buchstaben getippt hast.</li>
+<li>Einen laufenden Befehl <strong>abbrechen</strong>: <kbd>Strg</kbd>+<kbd>C</kbd>.</li>
+</ul></div>
+
+<div class="box info"><span class="titel">Eintippen statt kopieren?</span>
+<p>Du kannst Befehle von dieser Seite kopieren und im Terminal mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>V</kbd> einfügen (nicht nur <kbd>Strg</kbd>+<kbd>V</kbd>). Achte darauf, dass keine Anführungszeichen verändert wurden.</p></div>
+
+<h2>Dein erstes Python-Programm</h2>
+<p>Python ist eine einfache Programmiersprache und auf dem Pi schon installiert.</p>
+<ol class="schritte">
+<li>Lege einen Ordner an und wechsle hinein:
+<pre><code>mkdir projekte
+cd projekte</code></pre></li>
+<li>Öffne den Editor:
+<pre><code>nano hallo.py</code></pre></li>
+<li>Tippe diese Zeilen:
+<pre><code>name = input("Wie heißt du? ")
+print("Hallo", name, "– schön, dass dein Pi läuft!")</code></pre></li>
+<li>Speichere mit <kbd>Strg</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, beende mit <kbd>Strg</kbd>+<kbd>X</kbd>.</li>
+<li>Starte es:
+<pre><code>python3 hallo.py</code></pre></li>
+</ol>
+<p>Auf dem Desktop findest du außerdem das Programm <strong>Thonny</strong> im Startmenü unter „Entwicklung“ oder „Programmierung“. Das ist eine Python-Umgebung mit grüner Start-Taste, ideal für Einsteiger.</p>
+
+<h2>Die GPIO-Leiste: Hier wird’s spannend</h2>
+<p>Die <strong>GPIO-Leiste</strong> ist die Reihe aus 40 kleinen Metallstiften an der Oberkante der Platine. Über sie sprichst du mit der Außenwelt: LEDs, Taster, Sensoren, Motoren. Jeder Pin hat eine Nummer (1 bis 40). Daneben gibt es die <strong>GPIO-Nummer</strong> („GPIO 17“): Das ist der Name, den die Programme verwenden. <strong>Achtung, die beiden unterscheiden sich!</strong> Pin 11 ist zum Beispiel GPIO 17.</p>
+
+{{svg:gpio}}
+
+<table>
+<tr><th>Farbe</th><th>Bedeutung</th></tr>
+<tr><td>Gelb</td><td>Frei nutzbare GPIO-Pins (nummeriert nach GPIO)</td></tr>
+<tr><td>Grau</td><td><strong>GND</strong> (Masse, Minuspol). Davon gibt es viele, du kannst irgendeinen nehmen.</td></tr>
+<tr><td>Orange</td><td><strong>3,3 V</strong>-Strom, nicht für LEDs ohne Widerstand.</td></tr>
+<tr><td>Rot</td><td><strong>5 V</strong>-Strom. Für die ersten Projekte nicht benutzen!</td></tr>
+</table>
+
+<div class="box stopp"><span class="titel">Die drei Goldenen Regeln für GPIO</span>
+<ol>
+<li><strong>Pi ausschalten, bevor du Kabel ansteckst oder umsteckst.</strong></li>
+<li><strong>Jede LED bekommt einen Widerstand</strong> (330 Ω). Ohne ihn brennt die LED durch und kann dem Pi schaden.</li>
+<li><strong>Nie 5 V an einen GPIO-Pin.</strong> Zähle die Pins nach der Zeichnung ab und prüfe es zweimal.</li>
+</ol></div>
+
+<h2>Wie finde ich Pin 1?</h2>
+<p>Lege den Pi so, dass die GPIO-Leiste <strong>oben</strong> liegt und die USB-Buchsen <strong>rechts</strong>. Pin 1 ist das <strong>linke</strong> Ende der <strong>unteren</strong> Reihe (die zum Platinenzentrum hin liegt). Pin 2 liegt direkt über Pin 1 (am Rand). Von dort zählst du nach rechts: oben 2, 4, 6 …, unten 1, 3, 5 …</p>
+
+<div class="box tipp"><p>Ein farbiges Etikett oder eine bedruckte Steckleiste (GPIO-Referenz, im Starterset oder gesondert für ein paar Euro) vereinfacht das Abzählen sehr. Eine zweite Möglichkeit: Das Terminal-Programm <code>pinout</code> zeigt die Belegung an (Eingabe: <code>pinout</code>).</p></div>
+
+<h2>Wie geht es weiter?</h2>
+<p>Jetzt bist du bereit für die <a href="projekte.html">Projekte</a>.</p>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 5: Werbeblocker fürs ganze WLAN (Pi-hole) – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und sieben erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 5: Werbeblocker fürs ganze WLAN (Pi-hole)</h1>
+<p><span class="stufe">mittel</span> · Dauer: 45 Minuten · braucht: einen laufenden Pi (Weg 2 reicht, Raspberry Pi OS Lite genügt), besser mit <strong>LAN-Kabel</strong>, Zugang zum Router</p>
+
+<p><strong>Pi-hole</strong> ist ein Programm, das Werbung und Tracker blockiert, bevor sie auf deinem Gerät ankommen. Es wirkt für <strong>alle Geräte im Haus</strong>: Handys, Laptops, Smart-TVs, Konsolen. Du brauchst keine Browser-Erweiterung. Pi-hole ersetzt dabei die Namensauskunft („DNS“, das Telefonbuch des Internets) und beantwortet Anfragen an Werbeserver einfach nicht.</p>
+
+<div class="box warnung"><span class="titel">Bitte vorher lesen</span>
+<ul>
+<li>Wenn der Pi ausfällt oder aus ist, <strong>haben alle Geräte im Netz kein Internet</strong>, sobald der Router auf den Pi zeigt. Sag deiner Familie vorher Bescheid.</li>
+<li>Manche Seiten und Apps funktionieren nicht mehr, wenn ihre Werbe- oder Tracking-Adresse blockiert ist. Dann kannst du sie in Pi-hole freigeben (siehe unten).</li>
+<li><strong>Teste zuerst nur mit einem einzigen Gerät</strong> (siehe Schritt 4), bevor du das ganze Haus umstellst.</li>
+</ul></div>
+
+<h2>Schritt 1: Pi vorbereiten</h2>
+<ol class="schritte">
+<li>Richte den Pi nach <a href="weg2.html">Weg 2</a> ein (Raspberry Pi OS Lite reicht) und verbinde dich per SSH.</li>
+<li>Aktualisiere:
+<pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre></li>
+<li><strong>Feste IP-Adresse geben:</strong> Der Pi muss immer unter derselben Adresse erreichbar sein. Am einfachsten im Router. Bei der FritzBox: <code>fritz.box</code> → <strong>Heimnetz → Netzwerk</strong> → beim Pi auf den Stift klicken → Haken bei „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ → OK. Notiere die IP (z. B. <code>192.168.178.45</code>).</li>
+</ol>
+
+<h2>Schritt 2: Pi-hole installieren</h2>
+<ol class="schritte">
+<li>Der offizielle Installer wird mit einer Zeile gestartet (die Seite <code>pi-hole.net</code> zeigt dieselbe Zeile):
+<pre><code>curl -sSL https://install.pi-hole.net | bash</code></pre>
+<div class="box info"><p>Diese Methode lädt ein Skript aus dem Netz und führt es sofort aus. Das ist nur sicher, wenn die Quelle vertrauenswürdig ist. Hier ist es die offizielle Pi-hole-Adresse. Prüfe, dass du <code>install.pi-hole.net</code> exakt so schreibst.</p></div></li>
+<li>Ein blauer Textbildschirm führt dich durch die Installation. Bedienung: <kbd>Pfeiltasten</kbd>, <kbd>Leertaste</kbd> zum Auswählen, <kbd>Enter</kbd> zum Bestätigen. Wähle:
+<ul>
+<li><strong>Schnittstelle:</strong> die Netzwerkkarte, die du benutzt (<code>eth0</code> bei LAN-Kabel, <code>wlan0</code> bei WLAN).</li>
+<li><strong>Upstream-DNS:</strong> z. B. Quad9 oder Cloudflare. Beides geht. Die Auswahl entscheidet, wer deine nicht blockierten Anfragen beantwortet.</li>
+<li><strong>Blockliste:</strong> die Standardliste lassen.</li>
+<li><strong>Admin-Oberfläche installieren:</strong> Ja.</li>
+<li><strong>Anfragen protokollieren:</strong> Ja (die Statistik ist ja der Spaß). Wenn dir der Datenschutz im Haushalt wichtig ist, wähle „Anonym“.</li>
+</ul></li>
+<li>Am Ende zeigt der Installer die <strong>Adresse der Oberfläche</strong> und gegebenenfalls ein <strong>Passwort</strong>. Du kannst ein eigenes setzen:
+<pre><code>sudo pihole setpassword</code></pre></li>
+</ol>
+
+<h2>Schritt 3: Oberfläche öffnen</h2>
+<p>Tippe am Laptop in den Browser: <code>http://192.168.178.45/admin</code> (deine IP einsetzen). Melde dich mit dem Passwort an. Du siehst ein Dashboard mit Diagrammen über Anfragen und blockierte Anfragen.</p>
+
+<h2>Schritt 4: Erst an einem Gerät testen</h2>
+<ol class="schritte">
+<li>Am <strong>Windows-PC</strong>: Einstellungen → Netzwerk &amp; Internet → WLAN (oder Ethernet) → deine Verbindung → <strong>DNS-Serverzuweisung → Bearbeiten → Manuell</strong> → IPv4 an → bevorzugter DNS-Server: <strong>die IP deines Pi</strong>. Speichern.</li>
+<li>Öffne eine Zeitungsseite mit viel Werbung. Es sollten weniger Anzeigen erscheinen.</li>
+<li>Schau ins Dashboard: Die Zahl „Blocked Queries“ sollte steigen.</li>
+<li>Wenn etwas kaputt geht, setze die DNS-Einstellung am PC wieder auf „Automatisch (DHCP)“.</li>
+</ol>
+
+<h2>Schritt 5: Für das ganze Netz einschalten (FritzBox)</h2>
+<ol class="schritte">
+<li><code>fritz.box</code> → <strong>Heimnetz → Netzwerk → Netzwerkeinstellungen → IPv4-Adressen</strong>.</li>
+<li>Trage bei <strong>„Lokaler DNS-Server“</strong> die IP deines Pi ein. Speichern.</li>
+<li>Die Geräte übernehmen die Einstellung, wenn sie sich neu mit dem WLAN verbinden (manchmal erst nach einigen Stunden). Ein WLAN-Aus/Ein am Handy beschleunigt das.</li>
+<li><strong>Notausgang:</strong> Wenn irgendetwas nicht funktioniert, trage dort die Router-Adresse (<code>192.168.178.1</code>) oder lösche den Eintrag. Alles läuft dann wieder ohne Pi.</li>
+</ol>
+<div class="box info"><p>Bei anderen Routern heißt der Eintrag oft „DNS-Server“ im DHCP-Bereich. Suche im Handbuch nach „DNS“ und „DHCP“. Manche Handys und Programme nutzen eigene DNS-Server („Private DNS“, „DNS over HTTPS“) und umgehen Pi-hole. Das ist Absicht und kann ausgeschaltet werden.</p></div>
+
+<h2>Wenn eine Seite nicht geht</h2>
+<ol class="schritte">
+<li>Öffne das Pi-hole-Dashboard → <strong>Query Log</strong> (Abfrageprotokoll).</li>
+<li>Suche die rot markierten, blockierten Einträge der Seite, die nicht funktioniert.</li>
+<li>Klicke bei dem betroffenen Eintrag auf <strong>Allow</strong> (Erlauben).</li>
+</ol>
+
+<h2>Pflege</h2>
+<pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+pihole -up</code></pre>
+<p>Die Blocklisten aktualisiert Pi-hole wöchentlich von allein.</p>
+
+<div class="box tipp"><span class="titel">Das Ergebnis</span>
+<p>Du siehst im Dashboard live, welche Geräte im Haus wie viel „telefonieren“. Das ist oft eine Überraschung: Ein Smart-TV sendet zum Beispiel hunderte Anfragen am Tag.</p></div>
+
+<div class="nav-unten"><a href="p4-retro.html">← Projekt 4</a><a href="p6-kodi.html">Projekt 6 →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

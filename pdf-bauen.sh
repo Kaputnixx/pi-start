@@ -1,0 +1,9 @@
+#!/bin/sh
+# Baut Seite und PDFs neu (Edge headless). Aufruf: sh pdf-bauen.sh
+cd "$(dirname "$0")" || exit 1
+.venv/Scripts/python build.py || exit 1
+EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+HERE="$(pwd -W)"
+"$EDGE" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$HERE/anleitung.pdf" "file:///$HERE/anleitung.html" >/dev/null 2>&1
+"$EDGE" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$HERE/kurzblatt.pdf" "file:///$HERE/kurzblatt.html" >/dev/null 2>&1
+ls -la anleitung.pdf kurzblatt.pdf
