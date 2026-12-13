@@ -53,7 +53,7 @@ def seite(s, seiten, i):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(s["titel"])} – Raspberry-Pi-Start</title>
-<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und neun erste Projekte.">
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und zehn erste Projekte.">
 <meta name="theme-color" content="#b3123f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/stil.css">
@@ -76,7 +76,7 @@ def druckfassung(seiten):
     deck = f"""<section class="deckblatt kapitel">
 {SVGS["deckblatt"]()}
 <h1>Raspberry Pi 4<br>Das Starterbuch</h1>
-<p class="unter">Einrichten mit Monitor, ohne Monitor oder mit KI-Hilfe.<br>Dazu neun erste Projekte mit Licht, Spielen, Heimnetz und Smart Home.</p>
+<p class="unter">Einrichten mit Monitor, ohne Monitor oder mit KI-Hilfe.<br>Dazu zehn erste Projekte mit Licht, Spielen, Heimnetz und Smart Home.</p>
 <p>Online mit Updates, Links und Hilfe: <strong>{BASE_URL}</strong></p>
 </section>
 <section class="inhalt kapitel"><h1>Inhalt</h1><ol>{inhalt}</ol></section>
@@ -96,7 +96,7 @@ def druckfassung(seiten):
 
 def einzeldruck(p):
     b = ersetze(p["body"])
-    b = re.sub(r'<p><a href="projekt\d\.pdf">.*?</a></p>', "", b)
+    b = re.sub(r'<p><a href="projekt\d+\.pdf">.*?</a></p>', "", b)
     b = re.sub(r'href="([a-z0-9-]+\.html(?:#[\w-]+)?)"', rf'href="{BASE_URL}\1"', b)
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>{html.escape(p["titel"])}</title>
@@ -144,7 +144,7 @@ ul.check {{ margin: .2rem 0; }}
 <div><b>Weg 3</b><br>Mit KI als Lehrer, die dir bei jedem Schritt hilft.</div>
 </div>
 <h2>Erste Projekte (alle in der Anleitung)</h2>
-<p>Mini-PC · LEDs blinken lassen · Reaktionsspiel mit Licht · Retro-Spielekonsole · Werbeblocker fürs WLAN · Mediacenter · Tischtennis-Spiel in Scratch · Spielkiste für Kinder · Home Assistant mit Wärmepumpe</p>
+<p>Mini-PC · LEDs blinken lassen · Reaktionsspiel mit Licht · Retro-Spielekonsole · Werbeblocker fürs WLAN · Mediacenter · Tischtennis-Spiel in Scratch · Spielkiste für Kinder · Home Assistant mit Wärmepumpe · Handy-Spielesammlung</p>
 <p style="font-size:.85em;color:#5c5c66">Wichtig: Den Pi nie einfach ausstecken, sondern vorher herunterfahren. Ohne Schutz bitte nicht auf metallische Unterlagen legen.</p>
 </main></body></html>
 """
@@ -161,7 +161,7 @@ def main():
                 print(f"WARNUNG: {s['slug']} verlinkt auf fehlende Seite {l}")
     (ROOT / "anleitung.html").write_text(druckfassung(seiten), encoding="utf-8")
     for p in seiten:
-        for slug, nr in (("p8-kinder", 8), ("p9-homeassistant", 9)):
+        for slug, nr in (("p8-kinder", 8), ("p9-homeassistant", 9), ("p10-handyspiele", 10)):
             if p["slug"] == slug:
                 (ROOT / f"projekt{nr}.html").write_text(einzeldruck(p), encoding="utf-8")
     (ROOT / "kurzblatt.html").write_text(kurzblatt(), encoding="utf-8")

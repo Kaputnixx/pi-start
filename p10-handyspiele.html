@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 10: Handy-Spielesammlung (Ping-Pong, Memory, Malen, Buzzer) – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und zehn erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 10: Die Handy-Spielesammlung</h1>
+<p><span class="stufe">leicht</span> · Für die ganze Familie · <strong>keine Zusatzteile, kein Basteln, kein Programmieren</strong></p>
+
+<p>Der Pi liegt irgendwo am Strom, und alle Handys und Tablets im WLAN können darauf spielen. Keine App, keine Werbung, kein Konto.</p>
+<p><a href="projekt10.pdf">Nur dieses Projekt als PDF</a></p>
+
+<table>
+<tr><th>Spiel</th><th>So geht es</th><th>ab</th></tr>
+<tr><td><strong>Ping-Pong</strong></td><td>Zwei Handys, jedes zeigt das Feld. Der eigene Schläger ist unten. Allein spielst du gegen den Computer.</td><td>5</td></tr>
+<tr><td><strong>Memory</strong></td><td>Ein Tablet oder Handy, abwechselnd zwei Tierkarten aufdecken.</td><td>4</td></tr>
+<tr><td><strong>Malen</strong></td><td>Alle malen gleichzeitig auf dasselbe Blatt.</td><td>4</td></tr>
+<tr><td><strong>Buzzer</strong></td><td>Jedes Handy wählt ein Tier. Du stellst eine Frage, wer zuerst drückt, darf antworten.</td><td>4</td></tr>
+</table>
+
+<h2>Das brauchst du</h2>
+<ul class="check">
+<li>Pi 4, <strong>Netzteil</strong> und <strong>microSD-Karte</strong></li>
+<li>Dein WLAN und Handys oder Tablets, die ihr schon habt</li>
+<li>Einmalig einen Laptop oder PC</li>
+</ul>
+
+<h2>Einrichten (einmalig, etwa 20 Minuten)</h2>
+<ol class="schritte">
+<li>Die Speicherkarte genauso vorbereiten wie bei der Spielkiste: <a href="p8-kinder.html">Projekt 8</a>, Abschnitt 2, Schritte 1 bis 5. Wichtig: das <strong>WLAN eintragen, in dem auch eure Handys sind</strong> (kein Gast-WLAN).</li>
+<li>Diese Zeile kopieren, einfügen und Enter drücken:
+<pre><code>curl -fsSL https://kaputnixx.github.io/pi-start/handy/install.sh | sh</code></pre></li>
+<li>Warten, bis <strong>„Fertig!“</strong> erscheint. Darunter steht die Adresse.</li>
+</ol>
+<p>Du hast die <strong>Spielkiste</strong> schon? Dann reicht Schritt 2 auf derselben Karte. Beides läuft gleichzeitig.</p>
+
+<h2>Spielen</h2>
+<ol class="schritte">
+<li>Pi an den Strom, eine Minute warten.</li>
+<li>Am Handy (im selben WLAN) den Browser öffnen und <code>http://spielkiste.local</code> eingeben.</li>
+<li>Die Seite als Lesezeichen oder „Zum Home-Bildschirm“ speichern. Dann reicht den Kindern ein Fingertipp.</li>
+</ol>
+
+<div class="box info"><span class="titel">Ausschalten</span>
+<p>Am Laptop <code>ssh</code> wie beim Einrichten, dann <code>sudo shutdown -h now</code> und eine Minute warten. Mit der Spielkiste: Gelb und Grün 5 Sekunden halten.</p></div>
+
+<div class="box stopp"><span class="titel">Nur zu Hause</span>
+<p>Die Spiele haben keine Anmeldung. Richte im Router <strong>keine Portfreigabe</strong> für den Pi ein.</p></div>
+
+<div class="box warnung"><span class="titel">Wenn es nicht geht</span>
+<ul>
+<li><strong>Seite lädt nicht:</strong> Ist das Handy im gleichen WLAN (nicht im Mobilfunk oder Gast-WLAN)? Statt <code>spielkiste.local</code> die Adresse mit Zahlen aus der Installation nehmen, sie steht auch im Router.</li>
+<li><strong>Ping-Pong ruckelt:</strong> näher an den Router gehen, andere Downloads pausieren.</li>
+<li><strong>„Zwei spielen schon“:</strong> Auf einem anderen Gerät ist Ping-Pong noch offen. Dort zurückgehen.</li>
+</ul></div>
+
+<div class="nav-unten"><a href="p9-homeassistant.html">← Projekt 9</a><a href="hilfe.html">Hilfe →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

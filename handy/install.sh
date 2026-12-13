@@ -1,0 +1,39 @@
+#!/bin/sh
+# Installiert die Handy-Spielesammlung und startet sie bei jedem Einschalten.
+# Aufruf auf dem Pi:  curl -fsSL https://kaputnixx.github.io/pi-start/handy/install.sh | sh
+set -e
+QUELLE="https://kaputnixx.github.io/pi-start/handy"
+WER=$(id -un)
+[ "$WER" != root ] || { echo "Bitte ohne sudo starten."; exit 1; }
+ORDNER="$HOME/handyspiele"
+
+echo "1/2 Spiele holen ..."
+mkdir -p "$ORDNER"
+curl -fsSL "$QUELLE/server.py" -o "$ORDNER/server.py"
+curl -fsSL "$QUELLE/index.html" -o "$ORDNER/index.html"
+
+echo "2/2 Automatischen Start einrichten ..."
+sudo tee /etc/systemd/system/handyspiele.service >/dev/null <<ENDE
+[Unit]
+Description=Handy-Spielesammlung
+After=network.target
+
+[Service]
+User=$WER
+ExecStart=/usr/bin/python3 $ORDNER/server.py
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+ENDE
+sudo systemctl daemon-reload
+sudo systemctl enable --quiet handyspiele
+sudo systemctl restart handyspiele
+echo "Fertig! Am Handy im selben WLAN oeffnen:  http://$(hostname).local"
+echo "Falls das nicht geht:                     http://$(hostname -I | cut -d' ' -f1)"

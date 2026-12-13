@@ -1,6 +1,6 @@
 # Pi-Start: Anleitung für den Raspberry Pi 4
 
-Webseite und PDF für die Tischtennis-Tombola-Pis (Pi 4 Modell B, 4 GB). Drei Wege (Monitor, ohne Monitor, mit KI) und neun erste Projekte.
+Webseite und PDF für die Tischtennis-Tombola-Pis (Pi 4 Modell B, 4 GB). Drei Wege (Monitor, ohne Monitor, mit KI) und zehn erste Projekte.
 
 - Quellen: `src/NN-name.html` (erste Zeile `<!--titel: ...|kurz: ...-->`), Grafiken in `svg.py`, Stil `css/stil.css`
 - Bauen: `sh pdf-bauen.sh` (Python-venv mit `segno`, Edge für die PDFs)
