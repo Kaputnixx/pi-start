@@ -1,147 +1,96 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>Projekt 8: Die Spielkiste (Licht und Töne für Kinder)</title>
 <link rel="stylesheet" href="css/stil.css"></head>
-<body><main><h1>Projekt 8: Die Spielkiste (Licht und Töne für Kinder)</h1>
-<p><span class="stufe">leicht</span> · Für Erwachsene mit Kindern ab etwa 4 Jahren · Aufbau: 1–2 Stunden (einmalig) · braucht: einen laufenden Pi mit Bildschirm (<a href="https://kaputnixx.github.io/pi-start/weg1.html">Weg 1</a>)</p>
+<body><main><h1>Projekt 8: Die Spielkiste</h1>
+<p><span class="stufe">leicht</span> · Für Eltern mit Kindern ab etwa 4 Jahren · <strong>ohne Bildschirm, ohne Programmieren</strong></p>
 
-<p>Aus einem Schuhkarton wird ein Spielgerät mit großen Knöpfen, bunten Lichtern und Tönen. <strong>Du baust und startest die Programme, die Kinder drücken, raten und staunen.</strong> Löten musst du nicht.</p>
+<p>Am Ende habt ihr einen Schuhkarton mit <strong>vier großen bunten Knöpfen und vier Lichtern</strong>. Strom einstecken, kurz warten, spielen. Die Lichter laufen im Kreis, und ein Knopfdruck startet ein Spiel.</p>
 
+
+<div class="box info"><span class="titel">Was du dafür tun musst</span>
+<ol>
+<li>Ein paar Teile kaufen.</li>
+<li><strong>Einmal</strong> die Speicherkarte vorbereiten, mit einem Laptop oder PC (etwa 30 Minuten, das meiste ist Warten). Du tippst eine einzige Zeile ab oder kopierst sie.</li>
+<li>Die Kiste basteln.</li>
+</ol>
+<p>Kein Laptop oder keine Lust auf Schritt 2? Frag die Person, von der du den Pi hast, ob sie die Karte vorbereitet.</p></div>
 
 <div class="box stopp"><span class="titel">Sicherheit mit kleinen Kindern</span>
 <ul>
-<li>LEDs, Widerstände und Kabel sind <strong>Kleinteile, die verschluckt werden können</strong>. Sie gehören in die <strong>zugeklebte Kiste</strong>. Außen sind nur die großen Knöpfe und die Köpfe der LEDs.</li>
-<li>LEDs von innen gut festkleben. Lose Teile räumst du weg, bevor die Kinder kommen.</li>
-<li>Nur ein <strong>ordentliches Netzteil</strong> verwenden, und die Kinder spielen nicht unbeaufsichtigt.</li>
-<li>Kabel nur umstecken, wenn der Pi <strong>heruntergefahren und vom Strom getrennt</strong> ist.</li>
+<li>LEDs, Widerstände und Kabel sind <strong>Kleinteile, die verschluckt werden können</strong>. Sie gehören in die <strong>zugeklebte Kiste</strong>.</li>
+<li>Lose Teile räumst du weg, bevor die Kinder kommen, und die Kinder spielen nicht unbeaufsichtigt.</li>
+<li>Kabel nur umstecken, wenn der Pi <strong>ausgeschaltet und vom Strom getrennt</strong> ist.</li>
 </ul></div>
 
-<h2>Einkaufsliste (Richtwerte, Stand Ende 2026)</h2>
+<h2>1. Einkaufen (Richtwerte, Stand Ende 2026)</h2>
 <table>
 <tr><th>Teil</th><th>Worauf achten</th><th>ca.</th></tr>
-<tr><td>4 große Taster („Arcade-Buttons“, 30 oder 60 mm)</td><td>rot, gelb, grün, blau</td><td>6–12 €</td></tr>
+<tr><td>Netzteil für den Pi 4</td><td>USB-C, 5 V / 3 A. Falls noch keins da ist</td><td>10–15 €</td></tr>
+<tr><td>microSD-Karte</td><td>16 oder 32 GB, Markenkarte (mit Kartenleser, falls der Laptop keinen hat)</td><td>8–15 €</td></tr>
+<tr><td>4 große Taster („Arcade-Buttons“)</td><td>rot, gelb, grün, blau</td><td>6–12 €</td></tr>
 <tr><td>Kabel für die Taster</td><td>„Arcade-Kabel“: Flachstecker auf <strong>Dupont-Buchse</strong>. Die Breite (2,8 oder 4,8 mm) muss zum Taster passen</td><td>4–8 €</td></tr>
-<tr><td>LED-Starterset</td><td>mit LEDs in 4 Farben, Widerständen 330 Ω, Steckbrett, Jumper-Kabeln (Stecker–Buchse <em>und</em> Stecker–Stecker)</td><td>10–15 €</td></tr>
-<tr><td>Kleiner Lautsprecher mit 3,5-mm-Klinke</td><td>nur nötig, wenn dein Bildschirm keinen Ton hat</td><td>0–12 €</td></tr>
-<tr><td>Schuhkarton, Klebeband</td><td>habt ihr sicher</td><td>0 €</td></tr>
+<tr><td>LED-Starterset</td><td>LEDs in 4 Farben, Widerstände 330 Ω, Steckbrett, Kabel Stecker–Buchse <em>und</em> Stecker–Stecker</td><td>10–15 €</td></tr>
+<tr><td>Lautsprecher (für die Töne)</td><td>mit 3,5-mm-Klinkenstecker und eigenem Strom (USB oder Batterie). Ein alter PC-Lautsprecher reicht</td><td>0–12 €</td></tr>
+<tr><td>Schuhkarton, Klebeband</td><td></td><td>0 €</td></tr>
 </table>
-<p>Zusammen etwa <strong>20 bis 45 €</strong>.</p>
+<p>Zusammen etwa <strong>40 bis 75 €</strong>, ohne Netzteil und Karte etwa 20 bis 50 €. Ein Bildschirm, eine Tastatur und eine Maus sind <strong>nicht</strong> nötig.</p>
 
-<h2>Verkabeln</h2>
-<p>Die GPIO-Nummer steht im Programm, die Pin-Nummer zählst du am Pi ab (Zeichnung bei den <a href="https://kaputnixx.github.io/pi-start/grundlagen.html">Grundlagen</a>).</p>
+<h2>2. Speicherkarte vorbereiten (einmalig)</h2>
+<ol class="schritte">
+<li>Am Laptop den <strong>Raspberry Pi Imager</strong> von <code>raspberrypi.com/software</code> installieren und die microSD-Karte einstecken.</li>
+<li>Auswählen: Gerät <strong>Raspberry Pi 4</strong>, System <strong>Raspberry Pi OS (other) → Raspberry Pi OS Lite (64-bit)</strong>, Ziel: deine Karte. Die Karte wird gelöscht.</li>
+<li>Bei den Einstellungen eintragen: Name des Pi <code>spielkiste</code>, ein Benutzername (z.&nbsp;B. <code>mama</code>) mit Passwort, dein <strong>WLAN</strong> mit Passwort, und <strong>SSH einschalten</strong> (Anmeldung mit Passwort).</li>
+<li>Schreiben lassen. Danach die Karte in den Pi stecken, Strom anschließen und <strong>5 Minuten warten</strong>.</li>
+<li>Am Laptop <strong>PowerShell</strong> (Windows) oder <strong>Terminal</strong> (Mac) öffnen und eingeben, mit deinem Benutzernamen:
+<pre><code>ssh mama@spielkiste.local</code></pre>
+Die Frage mit <code>yes</code> beantworten und das Passwort eintippen. Dabei erscheinen keine Zeichen, das ist normal.</li>
+<li>Diese Zeile kopieren, einfügen (Rechtsklick) und Enter drücken:
+<pre><code>curl -fsSL https://kaputnixx.github.io/pi-start/kiste/install.sh | sh</code></pre>
+Falls nach dem Passwort gefragt wird, gib es noch einmal ein. Warten, bis <strong>„Fertig!“</strong> erscheint.</li>
+<li>Ausschalten: <code>sudo shutdown -h now</code> eingeben, eine Minute warten, Strom ziehen.</li>
+</ol>
+<p>Das WLAN braucht die Kiste danach zum Spielen nicht mehr.</p>
+
+<h2>3. Die Kiste basteln</h2>
 <table>
 <tr><th>Farbe</th><th>Taster an</th><th>LED an</th></tr>
-<tr><td>Rot</td><td>GPIO 5 (Pin 29)</td><td>GPIO 17 (Pin 11)</td></tr>
-<tr><td>Gelb</td><td>GPIO 6 (Pin 31)</td><td>GPIO 27 (Pin 13)</td></tr>
-<tr><td>Grün</td><td>GPIO 13 (Pin 33)</td><td>GPIO 22 (Pin 15)</td></tr>
-<tr><td>Blau</td><td>GPIO 19 (Pin 35)</td><td>GPIO 23 (Pin 16)</td></tr>
+<tr><td>Rot</td><td>Pin 29</td><td>Pin 11</td></tr>
+<tr><td>Gelb</td><td>Pin 31</td><td>Pin 13</td></tr>
+<tr><td>Grün</td><td>Pin 33</td><td>Pin 15</td></tr>
+<tr><td>Blau</td><td>Pin 35</td><td>Pin 16</td></tr>
 </table>
+<p>So zählst du die Pins: Zeichnung bei den <a href="https://kaputnixx.github.io/pi-start/grundlagen.html">Grundlagen</a>.</p>
 <ol class="schritte">
-<li><strong>Pi herunterfahren, Netzteil ziehen.</strong></li>
-<li>Verbinde <strong>Pin 39 (GND)</strong> mit der blauen Schiene des Steckbretts. Dort laufen alle Minus-Leitungen zusammen.</li>
-<li><strong>Jeder Taster hat zwei Anschlüsse</strong> (bei dreien: die mit „COM“ und „NO“ beschrifteten). Einer kommt an seinen GPIO-Pin, der andere an die blaue Schiene.</li>
-<li><strong>Jede LED:</strong> GPIO-Pin → Widerstand → langes LED-Bein, kurzes Bein → blaue Schiene. Genau wie in <a href="https://kaputnixx.github.io/pi-start/p2-led.html">Projekt 2</a>. Die blaue LED darf 100 Ω bekommen, sie leuchtet sonst schwach.</li>
-<li>Teste alles <strong>offen auf dem Tisch</strong>. Erst wenn es geht: Löcher in den Kartondeckel schneiden, Knöpfe und LEDs einsetzen, LEDs über Stecker-Buchse-Kabel verlängern, Kiste schließen.</li>
+<li><strong>Strom ist abgezogen?</strong> Dann los.</li>
+<li><strong>Pin 39</strong> mit der blauen Leiste des Steckbretts verbinden. Das ist der gemeinsame Rückweg für alles.</li>
+<li><strong>Jeder Taster hat zwei Anschlüsse</strong> (bei dreien: die mit „COM“ und „NO“). Einer kommt an seinen Pin, der andere an die blaue Leiste.</li>
+<li><strong>Jede LED:</strong> Pin → Widerstand → langes LED-Bein, kurzes Bein → blaue Leiste. Ein Bild dazu gibt es in <a href="https://kaputnixx.github.io/pi-start/p2-led.html">Projekt 2</a>. Leuchtet Blau nur schwach, nimm dort 100 Ω.</li>
+<li>Lautsprecher in die Kopfhörerbuchse stecken.</li>
+<li><strong>Erst auf dem Tisch testen</strong> (Strom an, 1 Minute warten). Dann Strom ab, Löcher in den Deckel schneiden, Knöpfe und LEDs einsetzen, LEDs gut festkleben, Kiste schließen. Hinten eine Öffnung für Kabel und Luft lassen.</li>
 </ol>
-<p>Lass am Karton hinten eine Öffnung für Strom, Bildschirm und Luft. Der Pi soll nicht mit Stoff oder Papier zugedeckt sein.</p>
 
-<h2>Programm 1: Zauberknöpfe (ab 4)</h2>
-<p>Zuerst die <strong>Grunddatei</strong>. Öffne Thonny, tippe den Code ab und speichere ihn als <code>kiste.py</code>. Die anderen Programme benutzen ihn, darum speicherst du <strong>alle im selben Ordner</strong>.</p>
-<pre><code>import math, struct, subprocess, wave
-from gpiozero import LED, Button
-
-FARBEN = ["rot", "gelb", "gruen", "blau"]
-led = {"rot": LED(17), "gelb": LED(27), "gruen": LED(22), "blau": LED(23)}
-knopf = {"rot": Button(5), "gelb": Button(6), "gruen": Button(13), "blau": Button(19)}
-HOEHE = {"rot": 262, "gelb": 330, "gruen": 392, "blau": 523}  # C E G C
-
-def ton(hz, dauer=0.3):
-    datei = f"/tmp/ton_{hz}_{int(dauer * 100)}.wav"
-    with wave.open(datei, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(22050)
-        for i in range(int(22050 * dauer)):
-            wert = int(9000 * math.sin(2 * math.pi * hz * i / 22050))
-            w.writeframes(struct.pack("&lt;h", wert))
-    subprocess.run(["aplay", "-q", datei])
-
-def zeige(farbe, dauer=0.4):
-    led[farbe].on()
-    ton(HOEHE[farbe], dauer)
-    led[farbe].off()
-
-def jubel():
-    for farbe in FARBEN:
-        zeige(farbe, 0.12)
-
-def gedrueckt():
-    """Wartet auf einen Knopf und sagt, welche Farbe es war."""
-    while True:
-        for farbe in FARBEN:
-            if knopf[farbe].is_pressed:
-                knopf[farbe].wait_for_release()
-                return farbe</code></pre>
-<p>Dann das erste Spiel, gespeichert als <code>zauber.py</code>:</p>
-<pre><code>from kiste import *
-
-jubel()                  # "Ich bin bereit!"
-while True:
-    zeige(gedrueckt())   # Licht und Ton zum gedrückten Knopf</code></pre>
-<p>Starten mit der grünen Taste „Run“, beenden mit „Stop“. <strong>Spielideen:</strong> Farben benennen, ein eigenes Lied drücken, „Drück Rot, Rot, Blau!“.</p>
-
-<h2>Programm 2: Finde die Farbe (ab 4)</h2>
-<p>Ein Licht geht an, das Kind drückt den passenden Knopf. Falsch drücken macht nichts, das Licht wartet einfach.</p>
-<pre><code>import random
-from time import sleep
-from kiste import *
-
-while True:
-    ziel = random.choice(FARBEN)
-    led[ziel].on()
-    while gedrueckt() != ziel:
-        ton(150, 0.2)        # leiser Hinweis: nochmal schauen
-    led[ziel].off()
-    jubel()
-    sleep(1)</code></pre>
-
-<h2>Programm 3: Merk dir die Reihe (ab 6)</h2>
-<p>Die Kiste spielt Farben vor, das Kind drückt sie nach. Jede Runde kommt eine dazu. Für zwei Geschwister: abwechselnd, oder eine Person merkt und die andere hilft.</p>
-<pre><code>import random
-from time import sleep
-from kiste import *
-
-while True:
-    reihe = []
-    richtig = True
-    while richtig:
-        reihe.append(random.choice(FARBEN))
-        sleep(1)
-        for farbe in reihe:
-            zeige(farbe, 0.5)
-            sleep(0.2)
-        for farbe in reihe:
-            druck = gedrueckt()
-            zeige(druck, 0.25)
-            if druck != farbe:
-                richtig = False
-                break
-        if richtig:
-            jubel()
-    ton(150, 0.8)            # neue Runde</code></pre>
-
-<h2>Ohne Basteln: noch mehr Ideen</h2>
+<h2>4. Spielen</h2>
+<p>Strom einstecken. Nach etwa einer Minute blinken die Lichter der Reihe nach im Kreis. Drück einen Knopf:</p>
+<table>
+<tr><th>Knopf</th><th>Spiel</th><th>ab</th></tr>
+<tr><td>Rot</td><td><strong>Zauberknöpfe:</strong> Jeder Knopf macht Licht und Ton. Farben benennen, eigene Lieder drücken.</td><td>4</td></tr>
+<tr><td>Gelb</td><td><strong>Finde die Farbe:</strong> Ein Licht geht an, das Kind drückt den passenden Knopf.</td><td>4</td></tr>
+<tr><td>Grün</td><td><strong>Merk dir die Reihe:</strong> Die Kiste spielt Farben vor, ihr drückt sie nach. Jede Runde eine mehr.</td><td>6</td></tr>
+<tr><td>Blau</td><td><strong>Disco:</strong> Knopf drücken, wilde Lichtshow.</td><td>4</td></tr>
+</table>
 <ul class="check">
-<li><strong>Fußgängerampel:</strong> die Ampel aus <a href="https://kaputnixx.github.io/pi-start/p2-led.html">Projekt 2</a> aufbauen, mit Bobby-Car oder Stofftieren Straßenverkehr spielen.</li>
-<li><strong>Malen</strong> am Pi: <code>sudo apt install tuxpaint</code>. Tux Paint ist für kleine Kinder gemacht und gut, um die Maus zu üben.</li>
-<li><strong>Lernspiele:</strong> <code>sudo apt install gcompris-qt</code> bringt viele kleine Spiele ab dem Vorschulalter.</li>
-<li><strong>Für später:</strong> mit <a href="https://kaputnixx.github.io/pi-start/p7-scratch.html">Scratch</a> (Projekt 7) eigene Figuren bewegen, gemeinsam ab etwa 6.</li>
+<li><strong>Anderes Spiel:</strong> Rot und Blau zusammen 3 Sekunden halten.</li>
+<li><strong>Ausschalten:</strong> Gelb und Grün zusammen 5 Sekunden halten, 30 Sekunden warten, dann erst den Strom ziehen.</li>
 </ul>
 
 <div class="box warnung"><span class="titel">Wenn es nicht geht</span>
 <ul>
-<li><strong>Kein Ton:</strong> Rechtsklick auf das Lautsprecher-Symbol oben rechts und den richtigen Ausgang wählen (HDMI oder Kopfhörerbuchse).</li>
-<li><strong>Knopf reagiert nicht:</strong> Steckt sein zweites Kabel an der blauen Schiene, und ist die Schiene mit Pin 39 verbunden?</li>
-<li><strong>LED bleibt dunkel:</strong> umdrehen (Strom aus!), siehe die Prüfliste in <a href="https://kaputnixx.github.io/pi-start/p2-led.html">Projekt 2</a>.</li>
-<li><strong>„No module named kiste“:</strong> Die Dateien liegen nicht im selben Ordner.</li>
+<li><strong>Nichts leuchtet:</strong> Länger warten. Ist Pin 39 mit der blauen Leiste verbunden? Kam in Schritt 2 „Fertig!“?</li>
+<li><strong>Eine LED bleibt dunkel:</strong> Strom ab, LED umdrehen.</li>
+<li><strong>Ein Knopf reagiert nicht:</strong> beide Kabel prüfen.</li>
+<li><strong>Kein Ton:</strong> Lautsprecher an und laut? Steckt er in der runden Buchse am Pi? Die Spiele laufen auch ohne Ton.</li>
+<li><strong><code>spielkiste.local</code> wird nicht gefunden:</strong> noch ein paar Minuten warten, WLAN-Passwort prüfen (sonst Karte neu schreiben) oder die IP-Adresse aus dem Router nehmen.</li>
 </ul></div>
+
+<p>Neugierig, wie das Programm aussieht? Es liegt offen unter <a href="https://kaputnixx.github.io/pi-start/kiste/spielkiste.py">kiste/spielkiste.py</a>. Ändern und ausprobieren ist ein guter nächster Schritt.</p>
 <p>Mehr Anleitungen: https://kaputnixx.github.io/pi-start/</p></main></body></html>
