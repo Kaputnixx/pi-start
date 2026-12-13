@@ -127,6 +127,7 @@ def zahl(w):
 
 class Anfrage(BaseHTTPRequestHandler):
     timeout = 20
+    disable_nagle_algorithm = True     # sonst stockt Ping-Pong
 
     def log_message(self, *args):
         pass
