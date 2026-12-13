@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 8: Die Spielkiste (Licht und Töne für Kinder) – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und neun erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 8: Die Spielkiste (Licht und Töne für Kinder)</h1>
+<p><span class="stufe">leicht</span> · Für Erwachsene mit Kindern ab etwa 4 Jahren · Aufbau: 1–2 Stunden (einmalig) · braucht: einen laufenden Pi mit Bildschirm (<a href="weg1.html">Weg 1</a>)</p>
+
+<p>Aus einem Schuhkarton wird ein Spielgerät mit großen Knöpfen, bunten Lichtern und Tönen. <strong>Du baust und startest die Programme, die Kinder drücken, raten und staunen.</strong> Löten musst du nicht.</p>
+<p><a href="projekt8.pdf">Nur dieses Projekt als PDF</a></p>
+
+<div class="box stopp"><span class="titel">Sicherheit mit kleinen Kindern</span>
+<ul>
+<li>LEDs, Widerstände und Kabel sind <strong>Kleinteile, die verschluckt werden können</strong>. Sie gehören in die <strong>zugeklebte Kiste</strong>. Außen sind nur die großen Knöpfe und die Köpfe der LEDs.</li>
+<li>LEDs von innen gut festkleben. Lose Teile räumst du weg, bevor die Kinder kommen.</li>
+<li>Nur ein <strong>ordentliches Netzteil</strong> verwenden, und die Kinder spielen nicht unbeaufsichtigt.</li>
+<li>Kabel nur umstecken, wenn der Pi <strong>heruntergefahren und vom Strom getrennt</strong> ist.</li>
+</ul></div>
+
+<h2>Einkaufsliste (Richtwerte, Stand Ende 2026)</h2>
+<table>
+<tr><th>Teil</th><th>Worauf achten</th><th>ca.</th></tr>
+<tr><td>4 große Taster („Arcade-Buttons“, 30 oder 60 mm)</td><td>rot, gelb, grün, blau</td><td>6–12 €</td></tr>
+<tr><td>Kabel für die Taster</td><td>„Arcade-Kabel“: Flachstecker auf <strong>Dupont-Buchse</strong>. Die Breite (2,8 oder 4,8 mm) muss zum Taster passen</td><td>4–8 €</td></tr>
+<tr><td>LED-Starterset</td><td>mit LEDs in 4 Farben, Widerständen 330 Ω, Steckbrett, Jumper-Kabeln (Stecker–Buchse <em>und</em> Stecker–Stecker)</td><td>10–15 €</td></tr>
+<tr><td>Kleiner Lautsprecher mit 3,5-mm-Klinke</td><td>nur nötig, wenn dein Bildschirm keinen Ton hat</td><td>0–12 €</td></tr>
+<tr><td>Schuhkarton, Klebeband</td><td>habt ihr sicher</td><td>0 €</td></tr>
+</table>
+<p>Zusammen etwa <strong>20 bis 45 €</strong>.</p>
+
+<h2>Verkabeln</h2>
+<p>Die GPIO-Nummer steht im Programm, die Pin-Nummer zählst du am Pi ab (Zeichnung bei den <a href="grundlagen.html">Grundlagen</a>).</p>
+<table>
+<tr><th>Farbe</th><th>Taster an</th><th>LED an</th></tr>
+<tr><td>Rot</td><td>GPIO 5 (Pin 29)</td><td>GPIO 17 (Pin 11)</td></tr>
+<tr><td>Gelb</td><td>GPIO 6 (Pin 31)</td><td>GPIO 27 (Pin 13)</td></tr>
+<tr><td>Grün</td><td>GPIO 13 (Pin 33)</td><td>GPIO 22 (Pin 15)</td></tr>
+<tr><td>Blau</td><td>GPIO 19 (Pin 35)</td><td>GPIO 23 (Pin 16)</td></tr>
+</table>
+<ol class="schritte">
+<li><strong>Pi herunterfahren, Netzteil ziehen.</strong></li>
+<li>Verbinde <strong>Pin 39 (GND)</strong> mit der blauen Schiene des Steckbretts. Dort laufen alle Minus-Leitungen zusammen.</li>
+<li><strong>Jeder Taster hat zwei Anschlüsse</strong> (bei dreien: die mit „COM“ und „NO“ beschrifteten). Einer kommt an seinen GPIO-Pin, der andere an die blaue Schiene.</li>
+<li><strong>Jede LED:</strong> GPIO-Pin → Widerstand → langes LED-Bein, kurzes Bein → blaue Schiene. Genau wie in <a href="p2-led.html">Projekt 2</a>. Die blaue LED darf 100 Ω bekommen, sie leuchtet sonst schwach.</li>
+<li>Teste alles <strong>offen auf dem Tisch</strong>. Erst wenn es geht: Löcher in den Kartondeckel schneiden, Knöpfe und LEDs einsetzen, LEDs über Stecker-Buchse-Kabel verlängern, Kiste schließen.</li>
+</ol>
+<p>Lass am Karton hinten eine Öffnung für Strom, Bildschirm und Luft. Der Pi soll nicht mit Stoff oder Papier zugedeckt sein.</p>
+
+<h2>Programm 1: Zauberknöpfe (ab 4)</h2>
+<p>Zuerst die <strong>Grunddatei</strong>. Öffne Thonny, tippe den Code ab und speichere ihn als <code>kiste.py</code>. Die anderen Programme benutzen ihn, darum speicherst du <strong>alle im selben Ordner</strong>.</p>
+<pre><code>import math, struct, subprocess, wave
+from gpiozero import LED, Button
+
+FARBEN = ["rot", "gelb", "gruen", "blau"]
+led = {"rot": LED(17), "gelb": LED(27), "gruen": LED(22), "blau": LED(23)}
+knopf = {"rot": Button(5), "gelb": Button(6), "gruen": Button(13), "blau": Button(19)}
+HOEHE = {"rot": 262, "gelb": 330, "gruen": 392, "blau": 523}  # C E G C
+
+def ton(hz, dauer=0.3):
+    datei = f"/tmp/ton_{hz}_{int(dauer * 100)}.wav"
+    with wave.open(datei, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(22050)
+        for i in range(int(22050 * dauer)):
+            wert = int(9000 * math.sin(2 * math.pi * hz * i / 22050))
+            w.writeframes(struct.pack("&lt;h", wert))
+    subprocess.run(["aplay", "-q", datei])
+
+def zeige(farbe, dauer=0.4):
+    led[farbe].on()
+    ton(HOEHE[farbe], dauer)
+    led[farbe].off()
+
+def jubel():
+    for farbe in FARBEN:
+        zeige(farbe, 0.12)
+
+def gedrueckt():
+    """Wartet auf einen Knopf und sagt, welche Farbe es war."""
+    while True:
+        for farbe in FARBEN:
+            if knopf[farbe].is_pressed:
+                knopf[farbe].wait_for_release()
+                return farbe</code></pre>
+<p>Dann das erste Spiel, gespeichert als <code>zauber.py</code>:</p>
+<pre><code>from kiste import *
+
+jubel()                  # "Ich bin bereit!"
+while True:
+    zeige(gedrueckt())   # Licht und Ton zum gedrückten Knopf</code></pre>
+<p>Starten mit der grünen Taste „Run“, beenden mit „Stop“. <strong>Spielideen:</strong> Farben benennen, ein eigenes Lied drücken, „Drück Rot, Rot, Blau!“.</p>
+
+<h2>Programm 2: Finde die Farbe (ab 4)</h2>
+<p>Ein Licht geht an, das Kind drückt den passenden Knopf. Falsch drücken macht nichts, das Licht wartet einfach.</p>
+<pre><code>import random
+from time import sleep
+from kiste import *
+
+while True:
+    ziel = random.choice(FARBEN)
+    led[ziel].on()
+    while gedrueckt() != ziel:
+        ton(150, 0.2)        # leiser Hinweis: nochmal schauen
+    led[ziel].off()
+    jubel()
+    sleep(1)</code></pre>
+
+<h2>Programm 3: Merk dir die Reihe (ab 6)</h2>
+<p>Die Kiste spielt Farben vor, das Kind drückt sie nach. Jede Runde kommt eine dazu. Für zwei Geschwister: abwechselnd, oder eine Person merkt und die andere hilft.</p>
+<pre><code>import random
+from time import sleep
+from kiste import *
+
+while True:
+    reihe = []
+    richtig = True
+    while richtig:
+        reihe.append(random.choice(FARBEN))
+        sleep(1)
+        for farbe in reihe:
+            zeige(farbe, 0.5)
+            sleep(0.2)
+        for farbe in reihe:
+            druck = gedrueckt()
+            zeige(druck, 0.25)
+            if druck != farbe:
+                richtig = False
+                break
+        if richtig:
+            jubel()
+    ton(150, 0.8)            # neue Runde</code></pre>
+
+<h2>Ohne Basteln: noch mehr Ideen</h2>
+<ul class="check">
+<li><strong>Fußgängerampel:</strong> die Ampel aus <a href="p2-led.html">Projekt 2</a> aufbauen, mit Bobby-Car oder Stofftieren Straßenverkehr spielen.</li>
+<li><strong>Malen</strong> am Pi: <code>sudo apt install tuxpaint</code>. Tux Paint ist für kleine Kinder gemacht und gut, um die Maus zu üben.</li>
+<li><strong>Lernspiele:</strong> <code>sudo apt install gcompris-qt</code> bringt viele kleine Spiele ab dem Vorschulalter.</li>
+<li><strong>Für später:</strong> mit <a href="p7-scratch.html">Scratch</a> (Projekt 7) eigene Figuren bewegen, gemeinsam ab etwa 6.</li>
+</ul>
+
+<div class="box warnung"><span class="titel">Wenn es nicht geht</span>
+<ul>
+<li><strong>Kein Ton:</strong> Rechtsklick auf das Lautsprecher-Symbol oben rechts und den richtigen Ausgang wählen (HDMI oder Kopfhörerbuchse).</li>
+<li><strong>Knopf reagiert nicht:</strong> Steckt sein zweites Kabel an der blauen Schiene, und ist die Schiene mit Pin 39 verbunden?</li>
+<li><strong>LED bleibt dunkel:</strong> umdrehen (Strom aus!), siehe die Prüfliste in <a href="p2-led.html">Projekt 2</a>.</li>
+<li><strong>„No module named kiste“:</strong> Die Dateien liegen nicht im selben Ordner.</li>
+</ul></div>
+
+<div class="nav-unten"><a href="p7-scratch.html">← Projekt 7</a><a href="p9-homeassistant.html">Projekt 9 →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>

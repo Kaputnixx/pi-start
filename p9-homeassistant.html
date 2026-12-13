@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt 9: Home Assistant mit Wärmepumpe und Anwesenheit – Raspberry-Pi-Start</title>
+<meta name="description" content="Schritt-für-Schritt-Anleitung für den Raspberry Pi 4: Einrichten mit und ohne Monitor, mit KI-Hilfe, und neun erste Projekte.">
+<meta name="theme-color" content="#b3123f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav><a href="index.html">Start</a><a href="einkaufsliste.html">Einkaufsliste</a><a href="weg1.html">Weg 1</a><a href="weg2.html">Weg 2</a><a href="weg3.html">Weg 3</a><a href="grundlagen.html">Grundlagen</a><a href="projekte.html">Projekte</a><a href="hilfe.html">Hilfe</a><a href="glossar.html">Glossar</a></nav></div></header>
+<main>
+<h1>Projekt 9: Home Assistant mit Wärmepumpe und Anwesenheit</h1>
+<p><span class="stufe">anspruchsvoll</span> · Dauer: ein Wochenende · braucht: Pi 4, LAN-Kabel, eigene SD-Karte oder SSD</p>
+
+<p><strong>Home Assistant</strong> ist eine Zentrale für dein Zuhause, die bei dir läuft. Hier richtest du sie ein, sicherst sie ab, bindest die Wärmepumpe ein und lässt die Heizung auf Abwesenheit reagieren.</p>
+<p><a href="projekt9.pdf">Nur dieses Projekt als PDF</a></p>
+
+<h2>1. Das brauchst du</h2>
+<ul class="check">
+<li>Raspberry Pi 4 mit offiziellem <strong>Netzteil</strong></li>
+<li>Am besten eine <strong>USB-SSD</strong> (Home Assistant schreibt ständig). Zum Testen reicht eine gute SD-Karte ab 32 GB</li>
+<li><strong>LAN-Kabel</strong> zum Router (stabiler als WLAN)</li>
+</ul>
+
+<h2>2. Installieren</h2>
+<div class="box stopp"><span class="titel">Die Karte wird gelöscht</span>
+<p>Home Assistant OS ersetzt Raspberry Pi OS. Nimm eine eigene Karte oder SSD, wenn du das bisherige System behalten willst.</p></div>
+<ol class="schritte">
+<li>Am PC den <strong>Raspberry Pi Imager</strong> öffnen und als Gerät <strong>Raspberry Pi 4</strong> wählen.</li>
+<li>Betriebssystem: <em>Other specific-purpose OS → Home automation → Home Assistant → Home Assistant OS (RPi 4)</em>.</li>
+<li>Karte bzw. SSD als Ziel wählen und schreiben.</li>
+<li>In den Pi stecken, LAN-Kabel und Strom anschließen.</li>
+<li>Nach ein paar Minuten im Browser <code>http://homeassistant.local:8123</code> öffnen (sonst die IP-Adresse aus dem Router mit <code>:8123</code>).</li>
+<li>Konto anlegen und den <strong>Wohnort genau setzen</strong>. Er ist später die Zone „Zuhause“.</li>
+</ol>
+
+<h2>3. Zuerst absichern</h2>
+<p>Wer die Heizung steuern kann, sollte nicht jeder sein.</p>
+<ul class="check">
+<li><strong>Langes, eigenes Passwort</strong> und <strong>Zwei-Faktor-Anmeldung</strong> (Profil → Sicherheit).</li>
+<li><strong>Keine Portfreigabe</strong> im Router. Zugriff von unterwegs über <strong>VPN</strong> (z.&nbsp;B. WireGuard in der FritzBox) oder den Bezahldienst <strong>Home Assistant Cloud</strong> (Nabu Casa).</li>
+<li><strong>Updates</strong> zeitnah einspielen (Einstellungen → System → Updates).</li>
+<li><strong>Automatische Backups</strong> einschalten, den <strong>Schlüssel</strong> sicher aufbewahren und eine Kopie außerhalb des Pi ablegen. Einmal das Wiederherstellen ausprobieren.</li>
+<li><strong>HACS</strong> (Erweiterungen aus der Community) nur gezielt nutzen: Der Code läuft mit vollen Rechten in Home Assistant.</li>
+<li><strong>Modbus</strong> hat keine Anmeldung. Wärmepumpen-Gateways nie aus dem Internet erreichbar machen, wenn möglich in ein eigenes Netz legen.</li>
+</ul>
+
+<h2>4. Die Wärmepumpe einbinden</h2>
+<p>Zuerst herausfinden: <strong>Hersteller und Modell</strong> (Typenschild oder Unterlagen), welche <strong>App</strong> dazugehört und ob es ein Netzwerk- oder Modbus-Modul gibt. Dann in Home Assistant unter <em>Einstellungen → Geräte &amp; Dienste → Integration hinzufügen</em> suchen.</p>
+<table>
+<tr><th>Hersteller</th><th>Üblicher Weg</th><th>Art</th></tr>
+<tr><td>Viessmann</td><td><strong>ViCare</strong> (eingebaut), siehe unten</td><td>Cloud</td></tr>
+<tr><td>NIBE</td><td><strong>myUplink</strong> oder <strong>Nibe Heat Pump</strong> (beide eingebaut)</td><td>Cloud / lokal</td></tr>
+<tr><td>Stiebel Eltron</td><td><strong>Stiebel Eltron</strong> über das ISG-Gateway mit Modbus</td><td>lokal</td></tr>
+<tr><td>Mitsubishi Electric</td><td><strong>MELCloud</strong> (eingebaut)</td><td>Cloud</td></tr>
+<tr><td>LG / Samsung</td><td><strong>LG ThinQ</strong> / <strong>SmartThings</strong> (eingebaut)</td><td>Cloud</td></tr>
+<tr><td>Vaillant</td><td><strong>myVAILLANT</strong> über HACS</td><td>Cloud</td></tr>
+<tr><td>Daikin</td><td>je nach Adapter: eingebaute Daikin-Integration oder <strong>Daikin Onecta</strong> über HACS</td><td>lokal / Cloud</td></tr>
+<tr><td>Bosch, Buderus, Junkers</td><td>Gateway <strong>EMS-ESP</strong> am EMS-Bus, Anbindung per MQTT</td><td>lokal</td></tr>
+<tr><td>Panasonic Aquarea</td><td>Zusatzplatine <strong>HeishaMon</strong>, per MQTT</td><td>lokal</td></tr>
+<tr><td>andere</td><td><strong>Modbus</strong> (eingebaut) mit der Registerliste des Herstellers</td><td>lokal</td></tr>
+</table>
+<p>Die Tabelle ist eine Orientierung (Stand Dezember 2026). Ob dein Modell unterstützt wird, steht auf <code>home-assistant.io/integrations</code> oder auf der Seite der jeweiligen Erweiterung. Prüfe das <strong>vor</strong> dem Kauf eines Gateways.</p>
+
+<h3>Beispiel Viessmann</h3>
+<ol class="schritte">
+<li>Im Viessmann-Entwicklerportal einen eigenen <strong>API-Client</strong> anlegen. Redirect-Adresse: <code>https://my.home-assistant.io/redirect/oauth</code>, reCAPTCHA aus.</li>
+<li>Die Integration ViCare hinzufügen und die <strong>Client-ID</strong> eintragen. Ein Client Secret wird nicht benutzt, das Feld darf beliebig gefüllt werden.</li>
+<li>Ein neuer Client kann bis zu eine Stunde brauchen. Erlaubt sind <strong>1450 Abfragen pro Tag</strong>.</li>
+</ol>
+
+<div class="box warnung"><span class="titel">Vorsicht mit der Heizung</span>
+<ul>
+<li>Erst <strong>nur lesen</strong> (Temperaturen, Verbrauch), ein paar Tage beobachten, dann steuern.</li>
+<li>Keine Heizkurve oder unbekannte Modbus-Register „einfach mal“ ändern. Im Zweifel den Heizungsbauer fragen, auch wegen der Garantie.</li>
+<li>Arbeiten am Elektroanschluss oder an den SG-Ready-Kontakten macht eine <strong>Elektrofachkraft</strong>.</li>
+</ul></div>
+
+<h2>5. Anwesenheit erkennen</h2>
+<ol class="schritte">
+<li>Auf jedem Handy die App <strong>Home Assistant Companion</strong> installieren, anmelden und den Standort „immer“ erlauben.</li>
+<li>Unter <em>Einstellungen → Personen</em> jeder Person ihr Handy zuordnen.</li>
+<li>Die Zone <code>zone.home</code> zählt nun, <strong>wie viele Personen zu Hause sind</strong>. 0 bedeutet: niemand da.</li>
+</ol>
+<p>Damit der Standort auch unterwegs ankommt, braucht die App den Fernzugriff aus Abschnitt 3.</p>
+
+<h2>6. Die Heizung steuern</h2>
+<p>Eine Wärmepumpe ist <strong>träge</strong>, vor allem mit Fußbodenheizung. Darum: nur <strong>1 bis 2 Grad</strong> absenken, erst bei <strong>längerer</strong> Abwesenheit und nie ganz ausschalten. Starkes Absenken und schnelles Aufheizen kann mehr Strom kosten als es spart.</p>
+<p>Neue Automation anlegen, oben rechts auf <em>⋮ → Als YAML bearbeiten</em> und einfügen. <code>climate.heizkreis</code> und die Temperaturen an deine Anlage anpassen:</p>
+<pre><code>alias: Heizung bei Abwesenheit
+triggers:
+  - trigger: numeric_state
+    entity_id: zone.home
+    below: 1
+    for: "04:00:00"
+    id: weg
+  - trigger: numeric_state
+    entity_id: zone.home
+    above: 0
+    id: da
+actions:
+  - action: climate.set_temperature
+    target:
+      entity_id: climate.heizkreis
+    data:
+      temperature: "{{ 19.5 if trigger.id == 'weg' else 21 }}"</code></pre>
+<p>Teste sie, indem du kurz die Wartezeit auf eine Minute stellst. Manche Anlagen bieten statt einer <code>climate</code>-Entität einen Zahlenwert oder ein Programm („Eco“, „Abwesend“, Ferien). Dann nimmst du in der Aktion diese Entität.</p>
+
+<h2>7. Weitere Möglichkeiten</h2>
+<ul class="check">
+<li><strong>Urlaubsschalter:</strong> ein Umschalter-Helfer, der länger absenkt und Warmwasser reduziert. Den Legionellenschutz nicht abschalten.</li>
+<li><strong>Vorheizen auf dem Heimweg</strong> mit der Integration <em>Entfernung</em> (Proximity).</li>
+<li><strong>Kalender</strong>: geplante Reisen steuern die Absenkung.</li>
+<li><strong>Meldung aufs Handy</strong> bei Störung der Wärmepumpe oder wenn ein Wert ausbleibt.</li>
+<li><strong>Stromverbrauch messen</strong> (Zwischenzähler durch die Elektrofachkraft) und im Energie-Dashboard ansehen.</li>
+<li>Mit <strong>Solaranlage</strong> oder variablem Stromtarif: Warmwasser dann erzeugen, wenn Strom günstig ist.</li>
+</ul>
+
+<div class="nav-unten"><a href="p8-kinder.html">← Projekt 8</a><a href="hilfe.html">Hilfe →</a></div>
+</main>
+<footer class="fuss">Diese Anleitung ist ein privates Hobbyprojekt ohne Gewähr. Die Seite nutzt keine Cookies, kein Tracking und lädt nichts von fremden Servern. <a href="datenschutz.html">Datenschutz</a> · <a href="anleitung.pdf">Alles als PDF</a></footer>
+</body>
+</html>
