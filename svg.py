@@ -36,23 +36,20 @@ def pi4():
              (232, 28, "HDMI 1", "micro-HDMI", "#2b2b2b"), (332, 22, "Audio", "3,5 mm", "#2b2b2b")]
     for x, pw, name, sub, col in ports:
         o.append(f'<rect x="{x}" y="316" width="{pw}" height="22" rx="3" fill="{col}" stroke="#111"/>')
-    o.append(_t(158, 366, "Strom", 12, weight="bold")); o.append(_t(158, 380, "USB-C 5 V / 3 A", 11))
+    o.append(_t(158, 366, "Strom", 12, weight="bold")); o.append(_t(158, 380, "USB-C 5 V / 3 A", 11, "end"))
     o.append('<path d="M158 340 L158 354" stroke="#222" stroke-width="2"/>')
-    o.append(_t(206, 354, "HDMI 0", 12, weight="bold")); o.append(_t(206, 368, "micro-HDMI", 11))
+    o.append(_t(206, 354, "HDMI 0", 12, weight="bold")); o.append(_t(234, 368, "beide micro-HDMI", 11))
     o.append(_t(206, 382, "(hier Monitor!)", 11, fill="#b3123f", weight="bold"))
     o.append('<path d="M206 340 L206 342" stroke="#222" stroke-width="2"/>')
-    o.append(_t(262, 354, "HDMI 1", 12, weight="bold")); o.append(_t(262, 368, "micro-HDMI", 11))
+    o.append(_t(262, 354, "HDMI 1", 12, weight="bold"))
     o.append(_t(343, 366, "Audio", 12, weight="bold")); o.append(_t(343, 380, "3,5 mm", 11))
     # Rechts: Ethernet, USB
     o.append('<rect x="480" y="100" width="48" height="56" fill="#b8bcc4" stroke="#111" rx="3"/>')
     o.append('<rect x="472" y="172" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/>')
-    o.append('<rect x="472" y="226" width="56" height="42" fill="#3a6ee8" stroke="#111" rx="3"/>')
-    o.append('<rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/>')
-    o.append('<rect x="472" y="280" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/>')
+    o.append('<rect x="472" y="226" width="56" height="42" fill="#2b2b2b" stroke="#111" rx="3"/>')
     o.append(_t(580, 124, "Netzwerk", 12, weight="bold")); o.append(_t(580, 138, "(LAN-Kabel)", 11))
     o.append(_t(580, 190, "2× USB 3", 12, weight="bold")); o.append(_t(580, 204, "(blau)", 11))
-    o.append(_t(580, 244, "2× USB 3", 12, weight="bold")); o.append(_t(580, 258, "(blau)", 11))
-    o.append(_t(580, 298, "2× USB 2", 12, weight="bold")); o.append(_t(580, 312, "(schwarz)", 11))
+    o.append(_t(580, 244, "2× USB 2", 12, weight="bold")); o.append(_t(580, 258, "(schwarz)", 11))
     o.append('</svg>')
     return "".join(o)
 
