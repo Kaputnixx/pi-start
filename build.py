@@ -87,6 +87,8 @@ def druckfassung(seiten):
         teile.append(f'<section class="kapitel" id="{p["slug"]}">{b}</section>')
     gesamt = "\n".join(teile)
     gesamt = re.sub(r'href="([a-z0-9-]+)\.html(?:#[\w-]+)?"', r'href="#\1"', gesamt)
+    # im PDF würden relative Links auf den Ordner des Baurechners zeigen
+    gesamt = re.sub(r'href="(projekt\d+\.pdf)"', rf'href="{BASE_URL}\1"', gesamt)
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>Raspberry Pi 4 – Das Starterbuch</title>
 <link rel="stylesheet" href="css/stil.css"></head>
