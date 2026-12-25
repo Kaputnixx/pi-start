@@ -224,12 +224,29 @@ class Anfrage(BaseHTTPRequestHandler):
                 else:
                     return self.json({"fehler": "nicht gefunden"}, 404)
             self.json(ergebnis)
-        except (ValueError, KeyError, TypeError, AttributeError):
+        except (ValueError, KeyError, TypeError, AttributeError, RecursionError):
             self.json({"fehler": "ungueltig"}, 400)
 
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+    offen = threading.BoundedSemaphore(64)   # mehr Verbindungen gleichzeitig nimmt der Pi nicht an
+
+    def process_request(self, request, client_address):
+        if not self.offen.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.offen.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.offen.release()
 
 
 if __name__ == "__main__":

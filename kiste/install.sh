@@ -2,6 +2,15 @@
 # Installiert die Spielkiste und startet sie bei jedem Einschalten.
 # Aufruf auf dem Pi:  curl -fsSL https://kaputnixx.github.io/pi-start/kiste/install.sh | sh
 set -e
+
+# Erst vollstaendig laden, dann ersetzen: ein Abbruch laesst die alte Datei heil.
+hole() {
+  curl -fsSL "$1" -o "$2.neu"
+  mv "$2.neu" "$2"
+}
+
+# Alles in einer Funktion: bricht der Download ab, wird nichts halb ausgefuehrt.
+main() {
 QUELLE="https://kaputnixx.github.io/pi-start/kiste/spielkiste.py"
 WER=$(id -un)
 [ "$WER" != root ] || { echo "Bitte ohne sudo starten."; exit 1; }
@@ -13,11 +22,15 @@ sudo apt-get install -y -qq python3-gpiozero python3-lgpio alsa-utils curl >/dev
 
 echo "2/3 Spiele speichern ..."
 mkdir -p "$ORDNER"
-curl -fsSL "$QUELLE" -o "$ORDNER/spielkiste.py"
+hole "$QUELLE" "$ORDNER/spielkiste.py"
 
 echo "3/3 Automatischen Start einrichten ..."
-echo "$WER ALL=(root) NOPASSWD: /usr/sbin/shutdown -h now" | sudo tee /etc/sudoers.d/spielkiste >/dev/null
-sudo chmod 440 /etc/sudoers.d/spielkiste
+# Regel erst pruefen, dann einsetzen: eine kaputte Datei wuerde sudo sperren.
+REGEL=$(mktemp)
+echo "$WER ALL=(root) NOPASSWD: /usr/sbin/shutdown -h now" > "$REGEL"
+sudo visudo -cq -f "$REGEL"
+sudo install -m 440 -o root -g root "$REGEL" /etc/sudoers.d/spielkiste
+rm -f "$REGEL"
 sudo tee /etc/systemd/system/spielkiste.service >/dev/null <<ENDE
 [Unit]
 Description=Spielkiste
@@ -38,3 +51,6 @@ sudo systemctl daemon-reload
 sudo systemctl enable --quiet spielkiste
 sudo systemctl restart spielkiste
 echo "Fertig! Die Kiste spielt jetzt bei jedem Einschalten von selbst."
+}
+
+main
