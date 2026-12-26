@@ -44,6 +44,13 @@ ENDE
 sudo systemctl daemon-reload
 sudo systemctl enable --quiet handyspiele
 sudo systemctl restart handyspiele
+# Ein Fehler beim Start zeigt sich erst nach ein paar Sekunden (dann startet der Dienst immer wieder neu).
+sleep 8
+if ! systemctl is-active --quiet handyspiele || [ "$(systemctl show -p NRestarts --value handyspiele)" != 0 ]; then
+  echo "Das Programm startet nicht richtig. Die letzten Meldungen:"
+  sudo journalctl -u handyspiele -n 8 --no-pager
+  exit 1
+fi
 echo "Fertig! Am Handy im selben WLAN oeffnen:  http://$(hostname).local"
 echo "Falls das nicht geht:                     http://$(hostname -I | cut -d' ' -f1)"
 }
