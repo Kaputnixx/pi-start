@@ -50,6 +50,13 @@ ENDE
 sudo systemctl daemon-reload
 sudo systemctl enable --quiet spielkiste
 sudo systemctl restart spielkiste
+# Ein Fehler beim Start zeigt sich erst nach ein paar Sekunden (dann startet der Dienst immer wieder neu).
+sleep 8
+if ! systemctl is-active --quiet spielkiste || [ "$(systemctl show -p NRestarts --value spielkiste)" != 0 ]; then
+  echo "Das Programm startet nicht richtig. Die letzten Meldungen:"
+  sudo journalctl -u spielkiste -n 8 --no-pager
+  exit 1
+fi
 echo "Fertig! Die Kiste spielt jetzt bei jedem Einschalten von selbst."
 }
 
