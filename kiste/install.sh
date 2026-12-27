@@ -27,6 +27,7 @@ hole "$QUELLE" "$ORDNER/spielkiste.py"
 echo "3/3 Automatischen Start einrichten ..."
 # Regel erst pruefen, dann einsetzen: eine kaputte Datei wuerde sudo sperren.
 REGEL=$(mktemp)
+trap 'rm -f "$REGEL"' EXIT
 echo "$WER ALL=(root) NOPASSWD: /usr/sbin/shutdown -h now" > "$REGEL"
 sudo visudo -cq -f "$REGEL"
 sudo install -m 440 -o root -g root "$REGEL" /etc/sudoers.d/spielkiste

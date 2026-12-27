@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spielkiste</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -26,10 +26,13 @@ canvas{background:#fff;border-radius:12px;touch-action:none;display:block;margin
 #knopf:active{transform:translateY(8px);box-shadow:0 4px 0 #9b1c1c}
 .info{min-height:2.2rem;font-size:1.3rem;padding:6px}
 [hidden]{display:none!important}
+button{touch-action:manipulation}
+#netz{background:#b71c1c;color:#fff;margin:0;padding:8px;text-align:center}
 </style>
 </head>
 <body>
-<header><button id="zurueck" hidden>←</button><span id="titel">Spielkiste</span></header>
+<header><button id="zurueck" aria-label="Zurück" hidden>←</button><span id="titel">Spielkiste</span></header>
+<p id="netz" role="status" hidden>Keine Verbindung zur Spielkiste. Ist das WLAN an?</p>
 <main>
 <section id="menue" class="kacheln">
 <button data-s="pong"><span>🏓</span>Ping-Pong</button>
@@ -46,10 +49,12 @@ canvas{background:#fff;border-radius:12px;touch-action:none;display:block;margin
 const $ = id => document.getElementById(id);
 const ID = Math.random().toString(36).slice(2);
 let quelle = null, takt = null;
-const sende = (pfad, daten) => fetch(pfad, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(daten)}).then(a => a.json()).catch(() => ({}));
-function hoere(raum, tu) { quelle = new EventSource('/live/' + raum); quelle.onmessage = e => tu(JSON.parse(e.data)); }
+const netz = ok => { $('netz').hidden = ok; };
+const sende = (pfad, daten) => fetch(pfad, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(daten)}).then(a => { netz(true); return a.json(); }, () => { netz(false); return {}; }).catch(() => ({}));
+function hoere(raum, tu) { quelle = new EventSource('/live/' + raum); quelle.onopen = () => netz(true); quelle.onerror = () => netz(false); quelle.onmessage = e => tu(JSON.parse(e.data)); }
 function zeige(seite) {
   if (quelle) quelle.close();
+  netz(true);
   clearInterval(takt); quelle = takt = null;
   for (const s of ['menue','pong','memory','malen','buzzer']) $(s).hidden = s !== seite;
   $('zurueck').hidden = seite === 'menue';
@@ -71,7 +76,7 @@ function startePong() {
   melde(); takt = setInterval(melde, 50);
   hoere('pong', maleFeld);
 }
-function bewege(e) { let p = Math.max(0, Math.min(1, stelle(e, $('feld'))[0])); x = platz === 1 ? 1 - p : p; }
+function bewege(e) { if (!e.isPrimary) return; let p = Math.max(0, Math.min(1, stelle(e, $('feld'))[0])); x = platz === 1 ? 1 - p : p; }
 $('feld').onpointerdown = $('feld').onpointermove = bewege;
 function maleFeld(s) {
   const c = $('feld').getContext('2d'), dreh = platz === 1, ich = dreh ? 1 : 0;
@@ -95,7 +100,7 @@ function mischen() {
   offen = []; paare = [0, 0]; dran = 0; gesperrt = false; runde++;
   const stapel = [...BILDER, ...BILDER];
   for (let i = stapel.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [stapel[i], stapel[j]] = [stapel[j], stapel[i]]; }
-  $('karten').replaceChildren(...stapel.map(bild => { const k = document.createElement('button'); k.onclick = () => decke(k, bild); return k; }));
+  $('karten').replaceChildren(...stapel.map(bild => { const k = document.createElement('button'); k.setAttribute('aria-label', 'Verdeckte Karte'); k.onclick = () => decke(k, bild); return k; }));
   stand();
 }
 function stand() {
@@ -104,16 +109,17 @@ function stand() {
 }
 function decke(k, bild) {
   if (gesperrt || k.textContent) return;
-  k.textContent = bild; k.className = 'offen'; offen.push(k);
+  k.textContent = bild; k.removeAttribute('aria-label'); k.className = 'offen'; offen.push(k);
   if (offen.length < 2) return;
   if (offen[0].textContent === offen[1].textContent) { paare[dran]++; offen = []; stand(); return; }
   gesperrt = true; const r = runde;
-  setTimeout(() => { if (r !== runde) return; offen.forEach(o => { o.textContent = ''; o.className = ''; }); offen = []; dran = 1 - dran; gesperrt = false; stand(); }, 1300);
+  setTimeout(() => { if (r !== runde) return; offen.forEach(o => { o.textContent = ''; o.setAttribute('aria-label', 'Verdeckte Karte'); o.className = ''; }); offen = []; dran = 1 - dran; gesperrt = false; stand(); }, 1300);
 }
 $('mneu').onclick = mischen;
 
 /* Malen: alle auf demselben Blatt */
 const FARBEN = ['#222222','#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ffffff'];
+const FARBNAMEN = ['Schwarz','Rot','Orange','Gelb','Grün','Blau','Lila','Radierer'];
 let farbe = FARBEN[1], stift = null;
 const blatt = $('blatt'), bc = blatt.getContext('2d');
 function leere() { bc.fillStyle = '#fff'; bc.fillRect(0, 0, 600, 750); }
@@ -125,10 +131,10 @@ function strich(f, p) {
 }
 function male(d) { if (d.neu) leere(); d.striche.forEach(s => strich(s.f, s.p)); }
 function abschicken() { if (stift && stift.p.length) { sende('/malen', {f:stift.f, p:stift.p}); stift.p = stift.p.slice(-1); } }
-blatt.onpointerdown = e => { blatt.setPointerCapture(e.pointerId); stift = {f:farbe, p:[stelle(e, blatt)]}; strich(farbe, stift.p); };
-blatt.onpointermove = e => { if (!stift) return; stift.p.push(stelle(e, blatt)); strich(stift.f, stift.p.slice(-2)); if (stift.p.length > 12) abschicken(); };
-blatt.onpointerup = blatt.onpointercancel = () => { abschicken(); stift = null; };
-FARBEN.forEach(f => { const b = document.createElement('button'); b.style.background = f; b.onclick = () => { farbe = f; [...$('farben').children].forEach(k => k.className = k === b ? 'an' : ''); }; if (f === farbe) b.className = 'an'; $('farben').append(b); });
+blatt.onpointerdown = e => { if (stift) return; blatt.setPointerCapture(e.pointerId); stift = {id:e.pointerId, f:farbe, p:[stelle(e, blatt)]}; strich(farbe, stift.p); };
+blatt.onpointermove = e => { if (!stift || e.pointerId !== stift.id) return; stift.p.push(stelle(e, blatt)); strich(stift.f, stift.p.slice(-2)); if (stift.p.length > 12) abschicken(); };
+blatt.onpointerup = blatt.onpointercancel = e => { if (!stift || e.pointerId !== stift.id) return; abschicken(); stift = null; };
+FARBEN.forEach((f, i) => { const b = document.createElement('button'); b.style.background = f; b.setAttribute('aria-label', FARBNAMEN[i]); if (f === '#ffffff') b.textContent = '🧽'; const an = (k, ja) => { k.className = ja ? 'an' : ''; k.setAttribute('aria-pressed', ja); }; b.onclick = () => { farbe = f; [...$('farben').children].forEach(k => an(k, k === b)); }; an(b, f === farbe); $('farben').append(b); });
 $('leeren').onclick = () => { if (confirm('Wirklich alles löschen?')) sende('/malen', {loeschen:true}); };
 
 /* Buzzer: erst Tier waehlen, dann druecken */
@@ -139,6 +145,7 @@ function zeigeSieger(d) {
   document.body.style.background = d.sieger && d.sieger === tier ? '#2e7d32' : '';
 }
 $('knopf').onpointerdown = () => sende('/buzzer', {tier});
+$('knopf').onclick = e => { if (e.detail === 0) sende('/buzzer', {tier}); };   // Tastatur; Finger und Maus zählen schon beim Drücken
 $('bneu').onclick = () => sende('/buzzer', {neu:true});
 const alteSeite = zeige;
 zeige = s => { document.body.style.background = ''; if (s === 'buzzer') { $('tiere').hidden = false; $('spiel').hidden = true; tier = null; } alteSeite(s); };

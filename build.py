@@ -59,8 +59,9 @@ def seite(s, seiten, i):
 <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
-<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav>{nav}</nav></div></header>
-<main>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="zeile"><a class="marke" href="index.html">Raspberry-Pi-Start</a><nav aria-label="Hauptmenü">{nav}</nav></div></header>
+<main id="inhalt">
 {ersetze(s["body"])}
 {unten}
 </main>
