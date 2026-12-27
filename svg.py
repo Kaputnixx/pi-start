@@ -63,10 +63,10 @@ GPIO = {1: "3V3", 2: "5V", 3: "GPIO 2", 4: "5V", 5: "GPIO 3", 6: "GND", 7: "GPIO
 
 
 def gpio(hervor=None):
-    """Die ersten 26 Pins (13 Paare) der GPIO-Leiste, liegend gezeichnet (Pin 1 links, Ecke zur SD-Karte)."""
+    """Alle 40 Pins (20 Paare) der GPIO-Leiste, liegend gezeichnet (Pin 1 links, Ecke zur SD-Karte)."""
     hervor = hervor or {}
-    n = 13
-    step = 44
+    n = 20
+    step = 33
     w, h = 40 + n * step + 20, 300
     o = [f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" role="img" '
          f'aria-label="GPIO-Leiste mit Pin-Nummern">']
@@ -79,11 +79,12 @@ def gpio(hervor=None):
             name = GPIO[pin]
             col = "#e8c34a"
             if name == "GND": col = "#555"
+            if name == "ID": col = "#fff"
             if name in ("5V",): col = "#d33"
             if name == "3V3": col = "#e8892a"
             if pin in hervor: col = hervor[pin]
             o.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{col}" stroke="#000" stroke-width="1"/>')
-            o.append(_t(x, y + 4, pin, 10, fill="#000" if col in ("#e8c34a", "#e8892a") or pin in hervor else "#fff", weight="bold"))
+            o.append(_t(x, y + 4, pin, 10, fill="#000" if col in ("#e8c34a", "#e8892a", "#fff") or pin in hervor else "#fff", weight="bold"))
             ty = 108 if row == 0 else 206
             o.append(_t(x, ty, name.replace(" ", "&#160;"), 10, "start" if row == 0 else "end", rot=-60 if row == 0 else -60))
     o.append(_t(20, 24, "↑ Oberkante der Platine (hier sitzt die GPIO-Leiste außen)", 12, "start", "#5c5c66"))

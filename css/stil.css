@@ -13,7 +13,7 @@
   --stopp: #fde8e8; --stopp-rand: #c0392b;
 }
 * { box-sizing: border-box; }
-html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body {
   margin: 0; color: var(--text); background: var(--grund);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -27,8 +27,11 @@ a { color: var(--rot); }
 .kopf .zeile { max-width: 52rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; }
 .kopf .marke { font-weight: 700; font-size: 1.1rem; color: #fff; text-decoration: none; margin-right: auto; }
 .kopf nav { display: flex; flex-wrap: wrap; gap: .1rem .8rem; font-size: .85rem; }
-.kopf nav a { color: #fff; text-decoration: none; opacity: .92; }
+.kopf nav a { padding: .3rem 0; color: #fff; text-decoration: none; opacity: .92; }
 .kopf nav a:hover, .kopf nav a[aria-current] { text-decoration: underline; opacity: 1; }
+.sprung { position: absolute; left: -99rem; }
+.sprung:focus { left: .5rem; top: .5rem; z-index: 9; background: #fff; padding: .4rem .8rem; }
+@media (max-width: 40rem) { .kopf { position: static; } html { scroll-padding-top: 0; } }
 main { max-width: 52rem; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .6rem 0 1rem; color: var(--rot); }
 h2 { font-size: 1.5rem; margin: 2.2rem 0 .6rem; border-bottom: 2px solid var(--rot-hell); padding-bottom: .2rem; }

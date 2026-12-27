@@ -133,12 +133,15 @@ class Anfrage(BaseHTTPRequestHandler):
         pass
 
     def antwort(self, code, typ, inhalt):
-        self.send_response(code)
-        self.send_header("Content-Type", typ)
-        self.send_header("Content-Length", str(len(inhalt)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(inhalt)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", typ)
+            self.send_header("Content-Length", str(len(inhalt)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(inhalt)
+        except OSError:      # Handy hat schon aufgelegt
+            self.close_connection = True
 
     def json(self, daten, code=200):
         self.antwort(code, "application/json", json.dumps(daten).encode())
@@ -196,7 +199,7 @@ class Anfrage(BaseHTTPRequestHandler):
         try:
             laenge = int(self.headers.get("Content-Length", 0))
             # nur JSON: so kann keine fremde Webseite im Browser hier etwas ausloesen
-            if not 0 < laenge <= 8192 or self.headers.get("Content-Type") != "application/json":
+            if not 0 < laenge <= 8192 or self.headers.get_content_type() != "application/json":
                 raise ValueError("Anfrage")
             d = json.loads(self.rfile.read(laenge))
             with sperre:
@@ -217,9 +220,12 @@ class Anfrage(BaseHTTPRequestHandler):
                 elif self.path == "/buzzer":
                     if d.get("neu") is True:
                         buzzer["sieger"] = None
-                    elif buzzer["sieger"] is None and d["tier"] in TIERE:
+                        buzzer["version"] += 1
+                    elif d["tier"] not in TIERE:
+                        raise ValueError("Tier")
+                    elif buzzer["sieger"] is None:
                         buzzer["sieger"] = d["tier"]
-                    buzzer["version"] += 1
+                        buzzer["version"] += 1
                     ergebnis = {}
                 else:
                     return self.json({"fehler": "nicht gefunden"}, 404)

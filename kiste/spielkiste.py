@@ -7,8 +7,10 @@ import math
 import random
 import struct
 import subprocess
+import tempfile
 import time
 import wave
+from pathlib import Path
 
 from gpiozero import LED, Button
 
@@ -16,6 +18,7 @@ FARBEN = ["rot", "gelb", "gruen", "blau"]
 led = {"rot": LED(17), "gelb": LED(27), "gruen": LED(22), "blau": LED(23)}
 knopf = {"rot": Button(5), "gelb": Button(6), "gruen": Button(13), "blau": Button(19)}
 HOEHE = {"rot": 262, "gelb": 330, "gruen": 392, "blau": 523}  # C E G C
+TOENE = Path(tempfile.mkdtemp(prefix="kiste_"))   # jeder Ton wird nur einmal berechnet
 AUSGANG = "plughw:CARD=Headphones"  # Kopfhoererbuchse des Pi 4
 
 
@@ -24,16 +27,22 @@ class ZurAuswahl(Exception):
 
 
 def ton(hz, dauer=0.3):
-    datei = f"/tmp/kiste_{hz}_{int(dauer * 100)}.wav"
-    with wave.open(datei, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(22050)
-        for i in range(int(22050 * dauer)):
-            wert = int(9000 * math.sin(2 * math.pi * hz * i / 22050))
-            w.writeframes(struct.pack("<h", wert))
-    # ohne Lautsprecher spielen die Lichter trotzdem weiter
-    subprocess.run(["aplay", "-q", "-D", AUSGANG, datei], check=False, stderr=subprocess.DEVNULL)
+    datei = TOENE / f"{hz}_{int(dauer * 100)}.wav"
+    if not datei.exists():
+        with wave.open(str(datei), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(22050)
+            for i in range(int(22050 * dauer)):
+                wert = int(9000 * math.sin(2 * math.pi * hz * i / 22050))
+                w.writeframes(struct.pack("<h", wert))
+    start = time.monotonic()
+    try:
+        subprocess.run(["aplay", "-q", "-D", AUSGANG, str(datei)], check=False, stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+    # ohne Lautsprecher spielen die Lichter trotzdem weiter und leuchten gleich lang
+    time.sleep(max(0, dauer - (time.monotonic() - start)))
 
 
 def zeige(farbe, dauer=0.4):
