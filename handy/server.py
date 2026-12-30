@@ -18,6 +18,7 @@ SCHLAEGER = 0.28    # Schlaegerbreite
 ZIEL = 7            # Punkte bis zum Sieg
 WEG = 4             # so viele Sekunden ohne Meldung, dann uebernimmt der Computer
 ZURUECK = 60        # so lange darf dasselbe Handy das Spiel danach fortsetzen
+VORRANG = 20        # so lange nimmt ein zuschauendes Handy den Platz nicht von selbst
 FARBEN = ["#222222", "#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5", "#8e24aa", "#ffffff"]
 TIERE = ["🐶", "🐱", "🦊", "🐸", "🦁", "🐼", "🐷", "🐵"]
 
@@ -29,6 +30,7 @@ class Pong:
     def __init__(self):
         self.spieler = [None, None]      # je [kennung, x, zuletzt_gesehen]
         self.frueher = [None, None]      # wer den freien Platz zuletzt hatte, gleicher Aufbau
+        self.zuschauer = {}              # kennung: zuletzt gesehen
         self.punkte = [0, 0]
         self.pause = 0
         self.sieger = None
@@ -55,13 +57,18 @@ class Pong:
                 self.spieler[i] = [kennung, f[1] if x is None else x, jetzt]
                 self.frueher[i] = None
                 return i
+        self.zuschauer = {k: t for k, t in self.zuschauer.items() if jetzt - t < 2}
         for i, s in enumerate(self.spieler):
+            f = self.frueher[i]
+            if kennung in self.zuschauer and f and jetzt - f[2] <= VORRANG:
+                continue
             if not s:
                 self.spieler[i] = [kennung, 0.5, jetzt]
                 self.frueher = [None, None]
                 self.punkte, self.sieger = [0, 0], None
                 self.ball(1 if i == 0 else -1)
                 return i
+        self.zuschauer[kennung] = jetzt
         return -1
 
     def schritt(self, dt, jetzt):

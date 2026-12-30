@@ -55,6 +55,21 @@ class PongTest(unittest.TestCase):
         self.assertEqual(self.p.melde("b", 0.5, 7), 1)
         self.assertEqual(self.p.punkte, [0, 0])
 
+    def test_zuschauer_laesst_kurz_den_platz_frei(self):
+        self.assertEqual(self.p.melde("c", 0.5, 4), -1)
+        self.b_ist_weg()
+        self.assertEqual(self.p.melde("c", 0.5, 5), -1)
+        self.assertEqual(self.p.melde("b", 0.5, 10), 1)
+        self.assertEqual(self.p.punkte, [6, 3])
+
+    def test_zuschauer_rueckt_nach(self):
+        self.p.melde("c", 0.5, 4)
+        self.b_ist_weg()
+        for t in range(5, 21):
+            self.assertEqual(self.p.melde("c", 0.5, t), -1)
+        self.assertEqual(self.p.melde("c", 0.5, 21), 1)
+        self.assertEqual(self.p.punkte, [0, 0])
+
 
 class BauTest(unittest.TestCase):
     def baue(self, zusatz=""):
@@ -72,6 +87,11 @@ class BauTest(unittest.TestCase):
         r, seiten = self.baue()
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("anleitung.html", seiten)
+
+    def test_link_auf_druckfassung_ist_erlaubt(self):
+        r, seiten = self.baue('<a href="projekt8.html">x</a><a href="anleitung.html">y</a><a href="kurzblatt.html">z</a>')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertLessEqual({"projekt8.html", "projekt9.html", "projekt10.html", "anleitung.html", "kurzblatt.html"}, set(seiten))
 
     def test_toter_link_bricht_vor_dem_schreiben_ab(self):
         r, seiten = self.baue('<a href="p99-fehlt.html">x</a>')
