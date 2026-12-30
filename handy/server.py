@@ -16,6 +16,8 @@ SEITE = pathlib.Path(__file__).with_name("index.html")
 HOCH = 1.5          # Feld: Breite 1, Hoehe 1.5
 SCHLAEGER = 0.28    # Schlaegerbreite
 ZIEL = 7            # Punkte bis zum Sieg
+WEG = 4             # so viele Sekunden ohne Meldung, dann uebernimmt der Computer
+ZURUECK = 60        # so lange darf dasselbe Handy das Spiel danach fortsetzen
 FARBEN = ["#222222", "#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5", "#8e24aa", "#ffffff"]
 TIERE = ["🐶", "🐱", "🦊", "🐸", "🦁", "🐼", "🐷", "🐵"]
 
@@ -26,6 +28,7 @@ plaetze = threading.BoundedSemaphore(24)   # hoechstens 24 offene Verbindungen
 class Pong:
     def __init__(self):
         self.spieler = [None, None]      # je [kennung, x, zuletzt_gesehen]
+        self.frueher = [None, None]      # wer den freien Platz zuletzt hatte, gleicher Aufbau
         self.punkte = [0, 0]
         self.pause = 0
         self.sieger = None
@@ -46,9 +49,16 @@ class Pong:
                     s[1] = x
                 s[2] = jetzt
                 return i
+        # Kurz weg (Bildschirm gesperrt, WLAN-Aussetzer): das Spiel geht weiter statt bei 0:0 neu anzufangen
+        for i, f in enumerate(self.frueher):
+            if f and f[0] == kennung and not self.spieler[i] and jetzt - f[2] <= ZURUECK:
+                self.spieler[i] = [kennung, f[1] if x is None else x, jetzt]
+                self.frueher[i] = None
+                return i
         for i, s in enumerate(self.spieler):
             if not s:
                 self.spieler[i] = [kennung, 0.5, jetzt]
+                self.frueher = [None, None]
                 self.punkte, self.sieger = [0, 0], None
                 self.ball(1 if i == 0 else -1)
                 return i
@@ -56,8 +66,8 @@ class Pong:
 
     def schritt(self, dt, jetzt):
         for i, s in enumerate(self.spieler):
-            if s and jetzt - s[2] > 4:
-                self.spieler[i] = None
+            if s and jetzt - s[2] > WEG:
+                self.frueher[i], self.spieler[i] = s, None
         if not any(self.spieler):
             return
         # Computergegner: folgt dem Ball nur langsam, damit Kinder gewinnen koennen
