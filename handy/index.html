@@ -47,7 +47,9 @@ button{touch-action:manipulation}
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const ID = Math.random().toString(36).slice(2);
+let ID = Math.random().toString(36).slice(2);
+/* bleibt beim Neuladen gleich, damit ein laufendes Ping-Pong weitergeht; weg, sobald der Tab zu ist */
+try { ID = sessionStorage.getItem('id') || ID; sessionStorage.setItem('id', ID); } catch (e) { /* Speicher gesperrt */ }
 let quelle = null, takt = null;
 const netz = ok => { $('netz').hidden = ok; };
 const sende = (pfad, daten) => fetch(pfad, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(daten)}).then(a => { netz(true); return a.json(); }, () => { netz(false); return {}; }).catch(() => ({}));

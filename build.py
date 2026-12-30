@@ -18,6 +18,8 @@ BASE_URL = "https://kaputnixx.github.io/pi-start/"
 
 MENU = ["index", "einkaufsliste", "weg1", "weg2", "weg3", "grundlagen", "projekte", "hilfe", "glossar"]
 
+EINZELN = {"p8-kinder": "projekt8", "p9-homeassistant": "projekt9", "p10-handyspiele": "projekt10"}   # eigene Druckseiten
+
 
 def lies_seiten():
     seiten = []
@@ -155,18 +157,19 @@ ul.check {{ margin: .2rem 0; }}
 
 def main():
     seiten = lies_seiten()
-    gueltig = {p["slug"] for p in seiten}
+    gueltig = {p["slug"] for p in seiten} | {"anleitung", "kurzblatt", *EINZELN.values()}
+    # vor dem ersten Schreiben: eine Warnung ginge zwischen den anderen Ausgaben unter
+    tot = [f"{s['slug']} verlinkt auf fehlende Seite {l}"
+           for s in seiten for l in re.findall(r'href="([a-z0-9-]+)\.html', s["body"]) if l not in gueltig]
+    if tot:
+        sys.exit("FEHLER, nichts gebaut:\n" + "\n".join(tot))
     for i, s in enumerate(seiten):
         out = ROOT / f'{s["slug"]}.html'
         out.write_text(seite(s, seiten, i), encoding="utf-8")
-        for l in re.findall(r'href="([a-z0-9-]+)\.html', s["body"]):
-            if l not in gueltig:
-                print(f"WARNUNG: {s['slug']} verlinkt auf fehlende Seite {l}")
     (ROOT / "anleitung.html").write_text(druckfassung(seiten), encoding="utf-8")
     for p in seiten:
-        for slug, nr in (("p8-kinder", 8), ("p9-homeassistant", 9), ("p10-handyspiele", 10)):
-            if p["slug"] == slug:
-                (ROOT / f"projekt{nr}.html").write_text(einzeldruck(p), encoding="utf-8")
+        if p["slug"] in EINZELN:
+            (ROOT / f"{EINZELN[p['slug']]}.html").write_text(einzeldruck(p), encoding="utf-8")
     (ROOT / "kurzblatt.html").write_text(kurzblatt(), encoding="utf-8")
     (ROOT / "favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#b3123f"/>'
